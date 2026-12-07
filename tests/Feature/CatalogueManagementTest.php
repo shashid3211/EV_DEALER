@@ -108,3 +108,23 @@ it('prevents deactivating a model while it has active variants', function () {
 
     $this->assertDatabaseHas('vehicle_models', ['id' => $model->id, 'is_active' => true]);
 });
+
+it('allows deactivating a variant that is already referenced by vehicle stock', function () {
+    $user = catalogueManager();
+    $brand = Brand::create(['name' => 'Brand D', 'code' => 'BRANDD']);
+    $model = VehicleModel::create([
+        'brand_id' => $brand->id, 'name' => 'Model D', 'code' => 'MODELD',
+        'vehicle_type' => 'electric_two_wheeler',
+    ]);
+    $variant = VehicleVariant::create([
+        'vehicle_model_id' => $model->id, 'name' => 'Standard', 'code' => 'STD',
+    ]);
+
+    $this->actingAs($user)
+        ->patch(route('catalogue.variants.deactivate', $variant))
+        ->assertRedirect();
+
+    $this->assertDatabaseHas('vehicle_variants', [
+        'id' => $variant->id, 'is_active' => false,
+    ]);
+});
