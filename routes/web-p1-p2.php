@@ -27,4 +27,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/settings/master-data', [MasterDataController::class, 'store'])->middleware('can:settings.manage')->name('settings.master-data.store');
     Route::put('/settings/master-data/{type}/{id}', [MasterDataController::class, 'update'])->middleware('can:settings.manage')->name('settings.master-data.update');
     Route::patch('/settings/master-data/{type}/{id}/deactivate', [MasterDataController::class, 'deactivate'])->middleware('can:settings.manage')->name('settings.master-data.deactivate');
+    Route::post('/settings/quotation-items', [MasterDataController::class, 'storeQuotationItem'])->middleware('can:settings.manage')->name('settings.quotation-items.store');
+    Route::put('/settings/quotation-items/{quotationItem}', [MasterDataController::class, 'updateQuotationItem'])->middleware('can:settings.manage')->name('settings.quotation-items.update');
+    Route::patch('/settings/quotation-items/{quotationItem}/deactivate', [MasterDataController::class, 'deactivateQuotationItem'])->middleware('can:settings.manage')->name('settings.quotation-items.deactivate');
 });
