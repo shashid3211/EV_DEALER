@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Enums\VehicleStatus;
 use App\Http\Requests\StoreVehicleRequest;
+use App\Http\Requests\UpdateVehicleRequest;
 use App\Models\Vehicle;
 use App\Models\VehicleMovement;
 use App\Models\Colour;
@@ -91,6 +92,19 @@ class VehicleController extends Controller
         });
 
         return back()->with('success', 'Vehicle stock location updated and movement recorded.');
+    }
+
+    public function update(UpdateVehicleRequest $request, Vehicle $vehicle, AuditLogger $audit): RedirectResponse
+    {
+        $data = $request->validated();
+        DB::transaction(function () use ($vehicle, $data, $audit) {
+            $locked = Vehicle::query()->lockForUpdate()->findOrFail($vehicle->id);
+            $before = $locked->only(['colour_id', 'motor_serial_number', 'manufacturing_month', 'manufacturing_year', 'purchase_date', 'purchase_cost', 'notes']);
+            $locked->update($data);
+            $audit->record('vehicle.updated', $locked, $before, $locked->only(array_keys($before)));
+        });
+
+        return back()->with('success', 'Vehicle details updated.');
     }
 
     public function store(StoreVehicleRequest $request, AuditLogger $audit): RedirectResponse
