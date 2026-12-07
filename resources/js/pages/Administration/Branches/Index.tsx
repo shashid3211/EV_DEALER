@@ -1,7 +1,7 @@
 import { Head, router, useForm } from '@inertiajs/react';
 import { FormEvent, useState } from 'react';
 
-type UserOption = { id: number; name: string; email: string };
+type UserOption = { id: number; name: string; email: string; is_default?: boolean; is_primary?: boolean };
 type BranchRow = {
   id: number; name: string; code: string; branch_type: string; phone: string | null;
   email: string | null; city: string | null; state: string | null; is_active: boolean;
