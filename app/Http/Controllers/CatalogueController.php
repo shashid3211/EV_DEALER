@@ -26,6 +26,7 @@ class CatalogueController extends Controller
 
         return Inertia::render('Catalogue/Index', [
             'brands' => Brand::query()->with(['models.variants'])->orderBy('name')->get(),
+            'canManage' => $request->user()->can('catalogue.manage'),
             'filters' => $request->only('search'),
         ]);
     }
