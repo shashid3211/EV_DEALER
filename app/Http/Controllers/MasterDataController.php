@@ -23,7 +23,7 @@ class MasterDataController extends Controller
             'stockLocations' => StockLocation::orderBy('name')->get(),
             'colours' => Colour::orderBy('name')->get(),
             'serviceCategories' => ServiceCategory::orderBy('name')->get(),
-            'paymentMethods' => PaymentMethod::orderBy('name')->get(),
+            'paymentMethods' => PaymentMethod::orderBy('name')->get(),\n            'quotationItems' => QuotationCatalogueItem::orderBy('name')->get(),
             'canManage' => $request->user()->can('settings.manage'),
         ]);
     }
@@ -97,6 +97,54 @@ class MasterDataController extends Controller
         $audit->record('master_data.updated', $record, $old, $record->only(array_keys($payload)));
 
         return back()->with('success', 'Master record updated.');
+    }
+
+    public function storeQuotationItem(Request $request, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:180'],
+            'code' => ['required', 'alpha_dash', 'max:40', Rule::unique('quotation_catalogue_items', 'code')],
+            'description' => ['required', 'string', 'max:240'],
+            'default_unit_price' => ['required', 'numeric', 'min:0', 'max:999999999'],
+            'default_tax_rate' => ['nullable', 'numeric', 'min:0', 'max:100'],
+        ]);
+
+        $record = QuotationCatalogueItem::create($data + ['is_active' => true]);
+        $audit->record('quotation_catalogue_item.created', $record, [], $record->toArray());
+
+        return back()->with('success', 'Quotation item created.');
+    }
+
+    public function updateQuotationItem(Request $request, QuotationCatalogueItem $quotationItem, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:180'],
+            'code' => ['required', 'alpha_dash', 'max:40', Rule::unique('quotation_catalogue_items', 'code')->ignore($quotationItem->id)],
+            'description' => ['required', 'string', 'max:240'],
+            'default_unit_price' => ['required', 'numeric', 'min:0', 'max:999999999'],
+            'default_tax_rate' => ['nullable', 'numeric', 'min:0', 'max:100'],
+        ]);
+
+        $old = $quotationItem->only(array_keys($data));
+        $quotationItem->update($data);
+        $audit->record('quotation_catalogue_item.updated', $quotationItem, $old, $quotationItem->only(array_keys($data)));
+
+        return back()->with('success', 'Quotation item updated.');
+    }
+
+    public function deactivateQuotationItem(Request $request, QuotationCatalogueItem $quotationItem, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+
+        $old = $quotationItem->only(['is_active']);
+        $quotationItem->update(['is_active' => false]);
+        $audit->record('quotation_catalogue_item.deactivated', $quotationItem, $old, $quotationItem->only(['is_active']));
+
+        return back()->with('success', 'Quotation item deactivated.');
     }
 
     public function deactivate(Request $request, string $type, int $id, AuditLogger $audit)
