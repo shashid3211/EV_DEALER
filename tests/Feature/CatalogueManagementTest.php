@@ -109,7 +109,7 @@ it('prevents deactivating a model while it has active variants', function () {
     $this->assertDatabaseHas('vehicle_models', ['id' => $model->id, 'is_active' => true]);
 });
 
-it('allows deactivating a variant that is already referenced by vehicle stock', function () {
+it('allows deactivating a variant without deleting its catalogue record', function () {
     $user = catalogueManager();
     $brand = Brand::create(['name' => 'Brand D', 'code' => 'BRANDD']);
     $model = VehicleModel::create([
