@@ -1,4 +1,4 @@
-# EV DMS — Consolidated Source Workspace (through P12.10)
+# EV DMS — Consolidated Source Workspace (source increments through December 2026)
 
 Target stack: Laravel 13 + MySQL 8.4 + Inertia.js + React 19 + TypeScript + Tailwind CSS 4.
 
@@ -55,3 +55,11 @@ This reconciled workspace contains the modular application source and dependency
 - Corrected vehicle ownership validation to use `vehicles.current_customer_id` and repaired role-seeder dependencies.
 - Static validation: 227 PHP files linted, 0 syntax errors; 51 TSX files syntax-checked, 0 syntax diagnostics.
 - Laravel boot, MySQL migrations, Pest, full typecheck/build and provider sandbox/live tests remain pending. See `docs/reconciliation/P12.13-IMPLEMENTATION-REPORT.md`.
+
+
+## Administration addenda — Branch foundation and user security
+
+- Branch master administration and user-to-branch membership management are implemented. Users can be assigned to multiple active branches and have one default branch. See `docs/reconciliation/BRANCH-FOUNDATION-STAFF-ASSIGNMENT.md`.
+- Branch membership is administrative metadata only. The approved single-dealership/single-database architecture remains unchanged; branch-level operational record or inventory isolation is not implemented.
+- Owner-role grants are restricted to existing Owner accounts for both user creation and role updates. See `docs/reconciliation/USER-ADMINISTRATION-SECURITY-ADDENDUM.md`.
+- Feature tests have been added for these changes but have not been executed. Runtime, database, full typecheck/build and browser verification remain release gates.
