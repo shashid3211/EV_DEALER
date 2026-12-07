@@ -19,7 +19,7 @@ class BranchManagementController extends Controller
         return Inertia::render('Administration/Branches/Index', [
             'branches' => Branch::query()
                 ->withCount('users')
-                ->with('users:id,name,email')
+                ->with(['users:id,name,email', 'users.defaultBranch:id'])
                 ->orderBy('name')
                 ->paginate(20)
                 ->through(fn (Branch $branch) => [
