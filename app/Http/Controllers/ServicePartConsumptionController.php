@@ -1,16 +1,16 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\ServiceJobCard;
-use App\\Models\\PartReservation;
-use App\\Models\\ServicePartConsumption;
-use App\\Models\\SparePart;
-use App\\Services\\AuditLogger;
-use App\\Services\\SparePartInventoryService;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Facades\\DB;
-use Illuminate\\Validation\\ValidationException;
+use App\Models\ServiceJobCard;
+use App\Models\PartReservation;
+use App\Models\ServicePartConsumption;
+use App\Models\SparePart;
+use App\Services\AuditLogger;
+use App\Services\SparePartInventoryService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class ServicePartConsumptionController extends Controller
 {
