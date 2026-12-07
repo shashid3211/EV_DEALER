@@ -2,8 +2,8 @@
 
 ## Implemented in this source slice
 - Operational master models: service categories, payment methods, suppliers.
-- Master-data listing/create/deactivate endpoints for stock locations, colours,
-  service categories and payment methods.
+- Master-data listing/create/update/deactivate endpoints and dedicated Inertia management UI for stock locations, colours, service categories and payment methods.
+- Unique-code validation and audit events for master-data create/update/deactivate; stock locations with active vehicle stock cannot be deactivated.
 - Brand, model and variant creation with per-parent code uniqueness.
 - Catalogue tree listing and safe deactivation rules.
 - Serialized vehicle registration with initial stock movement in one transaction.
@@ -12,10 +12,10 @@
 - Permission checks at request/controller level and audit events on material creates.
 
 ## Still required before P1/P2 can be certified complete
-- Edit/update forms and validation for every master and catalogue record.
-- Master-specific dependency checks before deactivation.
+- Complete edit/update forms and validation for every operational master and vehicle catalogue record (master-data CRUD and catalogue CRUD source is now present; runtime verification remains open).
+- Additional dependency checks for master deactivation beyond the active-vehicle stock-location guard.
 - User/role/permission management UI and endpoints.
-- React/Inertia pages, navigation, filters, forms, empty/error states and responsive layout.
+- Complete React/Inertia pages, navigation, filters, forms, empty/error states and responsive layout across the remaining P1/P2 workflows.
 - Variant and model deactivation endpoints and full audit coverage.
 - Vehicle edit, detail, transfer, quarantine, reservation and status-transition service.
 - Automated integration tests against MySQL and complete authorization matrix.
