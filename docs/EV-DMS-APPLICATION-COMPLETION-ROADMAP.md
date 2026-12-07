@@ -62,7 +62,7 @@ This is meaningful implementation progress, but the repository is still an integ
 6. Notification outbox → queue worker → provider → retries/idempotency → delivery log.
 7. Reports/export → canonical data, authorization and privacy controls.
 
-The P7 direct decrement and P9 ledger must not both mutate stock. The P9 ledger must become the single source of truth.
+P7 parts issue and full issue reversal now call the P9 inventory service and persist stock movement/location/bin traceability. Partial returns and reconciliation remain open. The P9 ledger must remain the single source of truth; no parallel aggregate mutation is permitted.
 
 ### D. Frontend completion
 - Complete every operational list/detail/create/edit workflow required by the product.
