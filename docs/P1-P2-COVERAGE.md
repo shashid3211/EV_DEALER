@@ -7,7 +7,8 @@
 - Brand, model and variant creation with per-parent code uniqueness.
 - Catalogue tree listing and safe deactivation rules.
 - Serialized vehicle registration with initial stock movement in one transaction.
-- Vehicle listing/search/status filtering.
+- Vehicle register UI with search/status filters, pagination, registration form and active catalogue/master selection.
+- Vehicle detail UI with serialized identity, customer/location context and stock movement history.
 - Supplier and purchase-order base schema/models for the next procurement slice.
 - Permission checks at request/controller level and audit events on material creates.
 
@@ -17,7 +18,7 @@
 - User/role/permission management UI and endpoints.
 - Complete React/Inertia pages, navigation, filters, forms, empty/error states and responsive layout across the remaining P1/P2 workflows.
 - Variant and model deactivation endpoints and full audit coverage.
-- Vehicle edit, detail, transfer, quarantine, reservation and status-transition service.
+- Vehicle edit, transfer, quarantine, reservation and status-transition service. Vehicle detail/history is now implemented; transfer and controlled status workflows remain open.
 - Automated integration tests against MySQL and complete authorization matrix.
 - Merge route file into the final route registry and resolve exact package compatibility.
 
