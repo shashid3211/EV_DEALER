@@ -1,0 +1,62 @@
+[
+  {
+    "phase": "P0",
+    "archive": "EV_DMS_P0_Foundation_Source.zip",
+    "path": "database/migrations/2026_12_04_000001_create_dealership_foundation_tables.php",
+    "sha256": "91d7a1ea3255070852b974de82c0d1051977b9798a4adccf01076c7f0f88b48e"
+  },
+  {
+    "phase": "P1_P2",
+    "archive": "EV_DMS_P1_P2_Source.zip",
+    "path": "database/migrations/2026_12_04_000002_create_operational_master_and_procurement_tables.php",
+    "sha256": "ce1cf8fe4c2dbce9035cb28f074de05db7e7688c42383189aa310921715e8afa"
+  },
+  {
+    "phase": "P3",
+    "archive": "EV_DMS_P3_CRM_Source.zip",
+    "path": "database/migrations/2026_12_04_000003_create_crm_test_ride_tables.php",
+    "sha256": "1a34105e22247ce11f02c5d140ff03a178547e96ed1b116eeba710212b1177f6"
+  },
+  {
+    "phase": "P4",
+    "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "path": "database/migrations/2026_12_04_000004_create_goods_receipts_and_inventory_control.php",
+    "sha256": "0c49a5b8771a5fa1164e819a481f731f58005055350fb5ca544cb686bbed9b95"
+  },
+  {
+    "phase": "P5",
+    "archive": "EV_DMS_P5_Sales_Source.zip",
+    "path": "database/migrations/2026_12_04_000005_create_sales_booking_tables.php",
+    "sha256": "8f9adc568c774017a04bc22ed56e2b1c267fe8046058b7c60c288c679f959abf"
+  },
+  {
+    "phase": "P6",
+    "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "path": "database/migrations/2026_12_04_000006_create_pdi_invoice_delivery_tables.php",
+    "sha256": "9c2a935c12df2f46e195e742aed9ecdb009f74bf4cad696bcd2b3d8512e1ecbc"
+  },
+  {
+    "phase": "P7",
+    "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "path": "database/migrations/2026_12_04_000007_create_service_workshop_tables.php",
+    "sha256": "4922745cabb86e3191abd8849225d0629a275499e1ad525e8ed9dfcd97f895eb"
+  },
+  {
+    "phase": "P8",
+    "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "path": "database/migrations/2026_12_04_000008_create_warranty_component_lifecycle_tables.php",
+    "sha256": "6b877ac0d827d8a04db8612e7d6030dbf9f9c821b86199b713aada4ad4054276"
+  },
+  {
+    "phase": "P9",
+    "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "path": "database/migrations/2026_12_04_000009_create_parts_inventory_control_tables.php",
+    "sha256": "e1d2e4bb146125d5ec457fde8e8d9395516cb002cc8b3f080ec4acd9289f01de"
+  },
+  {
+    "phase": "P10",
+    "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "path": "database/migrations/2026_12_04_000010_create_customer_support_experience_tables.php",
+    "sha256": "d7cc9afd66978b36b0059f2faf97baf3988e7238d32fedaf0557ac55372a3552"
+  }
+]

@@ -1,0 +1,2900 @@
+[
+  {
+    "path": "package.json",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "dc92ecfd707151a3a314b4421aeb37761e0cc72ce81877be00a2aaa6ba22378f",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "dc92ecfd707151a3a314b4421aeb37761e0cc72ce81877be00a2aaa6ba22378f"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P0-README.md",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "1ed9f260a52ff0aab7b4cc73ba7a4dfae9dee1c7c913e4c45dd0cea31a737308",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "1ed9f260a52ff0aab7b4cc73ba7a4dfae9dee1c7c913e4c45dd0cea31a737308"
+      }
+    ]
+  },
+  {
+    "path": "composer.require.json",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "83ab092549f58b5b9871a0ada0e8a0efb04efdaf1e37f813bc0f3184336efd27",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "83ab092549f58b5b9871a0ada0e8a0efb04efdaf1e37f813bc0f3184336efd27"
+      }
+    ]
+  },
+  {
+    "path": "routes/web.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "c0e4dff556d3d4c4e4ec422d24125dcfbb10d828aa95c8d017b1e1f352a67f2b",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "c0e4dff556d3d4c4e4ec422d24125dcfbb10d828aa95c8d017b1e1f352a67f2b"
+      }
+    ]
+  },
+  {
+    "path": "docs/DECISIONS.md",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "10d3072bc7ae6cf423c3c1dee2f0c1bcb28e82cb2f8de37cbe0621a0e048823b",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "10d3072bc7ae6cf423c3c1dee2f0c1bcb28e82cb2f8de37cbe0621a0e048823b"
+      }
+    ]
+  },
+  {
+    "path": "app/Policies/CustomerPolicy.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "83cf04c3ff61ba838766b42bbe7452d14eb5208cb2f23a283533418441508c09",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "83cf04c3ff61ba838766b42bbe7452d14eb5208cb2f23a283533418441508c09"
+      }
+    ]
+  },
+  {
+    "path": "app/Services/AuditLogger.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "23564daa907d47741f7cc4c21cc0d7e47d140645a424931cc35f3c549d2ddcb9",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "23564daa907d47741f7cc4c21cc0d7e47d140645a424931cc35f3c549d2ddcb9"
+      }
+    ]
+  },
+  {
+    "path": "app/Services/DocumentNumberService.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "ea55dc67537789656f3f64f871ccc71c7484a8753b52fdb0800a63ea709e14af",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "ea55dc67537789656f3f64f871ccc71c7484a8753b52fdb0800a63ea709e14af"
+      }
+    ]
+  },
+  {
+    "path": "app/Enums/LeadStatus.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "65d5ce60a638dd7989fccdae033f0c1a3e16700e189143a322b054efe7c708d0",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "65d5ce60a638dd7989fccdae033f0c1a3e16700e189143a322b054efe7c708d0"
+      }
+    ]
+  },
+  {
+    "path": "app/Enums/VehicleStatus.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "5ee99e1c2f3baa90f4ad0eec14503f152bd480a4fb2ed5c36d420610f5e10b2b",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "5ee99e1c2f3baa90f4ad0eec14503f152bd480a4fb2ed5c36d420610f5e10b2b"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/AuditLog.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "133175793966d8c2dbe48298cead61b263d779a2c02f5023e2231eaa326e301a",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "133175793966d8c2dbe48298cead61b263d779a2c02f5023e2231eaa326e301a"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/VehicleMovement.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "bae8a29fa2aa62d9b9405548afa970dffd612d39945ab68bc7ed90f3cf528a32",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "bae8a29fa2aa62d9b9405548afa970dffd612d39945ab68bc7ed90f3cf528a32"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/VehicleModel.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "5159f331c98599ee13f47c66ab996b5157f1f6b85a6ed161b76e61fa7202b2a0",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "5159f331c98599ee13f47c66ab996b5157f1f6b85a6ed161b76e61fa7202b2a0"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/Customer.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "87c026ce7ef8d101d21815769c319baaaec34c11816a2caed2712ced60cce366",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "87c026ce7ef8d101d21815769c319baaaec34c11816a2caed2712ced60cce366"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/DocumentSequence.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "8f2909b05db27b126f8dffad310fdd1d35c1ba2f12fad4995914ff87eae5788d",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "8f2909b05db27b126f8dffad310fdd1d35c1ba2f12fad4995914ff87eae5788d"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/LeadActivity.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "224192af412b9e47c11f3baf989509f8f5cad50a369dcc5486011f196e95c38d",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "224192af412b9e47c11f3baf989509f8f5cad50a369dcc5486011f196e95c38d"
+      },
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "224192af412b9e47c11f3baf989509f8f5cad50a369dcc5486011f196e95c38d"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/Vehicle.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "419587726a826f8695137c97ab2460d93cd24643e3b145fd229f6136932883ce",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "419587726a826f8695137c97ab2460d93cd24643e3b145fd229f6136932883ce"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/VehicleVariant.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "3c55fe593a8f23d941a29f5a6d14a13f1003be0e274973107886c43172f8b81b",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "3c55fe593a8f23d941a29f5a6d14a13f1003be0e274973107886c43172f8b81b"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/Lead.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "e68f49fb383c50ab21e7404885bf3f91b31582e5a6cc85d8938e159254ac6af6",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "9c847d8e65408452b9f1c34f11c18b6cd592a60fc6aaf9274dcb314d62440ca4"
+      },
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "e68f49fb383c50ab21e7404885bf3f91b31582e5a6cc85d8938e159254ac6af6"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/VehicleComponentInstallation.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "2ea20ebf701639f62e7c500165dc46ae958cdf22cdab68c06921c2a198d3c341",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "848978a1af2850b5d679406cb00b0ad07ea17e46a78690d5943dd8b6387b9569"
+      },
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "2ea20ebf701639f62e7c500165dc46ae958cdf22cdab68c06921c2a198d3c341"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/CustomerAddress.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "34ae84825e7502b68b150a42babed2d9526a5dfae29d73ac9cb9e7b84fb27053",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "34ae84825e7502b68b150a42babed2d9526a5dfae29d73ac9cb9e7b84fb27053"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/Brand.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "ebe8bdfffdb11257855d3968e2447234dff8ce29d65c05ff1e8e32482efed179",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "ebe8bdfffdb11257855d3968e2447234dff8ce29d65c05ff1e8e32482efed179"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/CustomerController.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "e6f695b26233396f59a1693e9333ba6f3b96e184faf596088edd809e11f9a6a8",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "e6f695b26233396f59a1693e9333ba6f3b96e184faf596088edd809e11f9a6a8"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreCustomerRequest.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "47b5d98f66edd3ca44456d5ceed2acabe1b550fcb968dff0dcea9f198b071906",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "47b5d98f66edd3ca44456d5ceed2acabe1b550fcb968dff0dcea9f198b071906"
+      }
+    ]
+  },
+  {
+    "path": "tests/Feature/CustomerAuthorizationTest.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "ac97e16412c67f7a8f02d10c911560d5c8741fb2124ad3d1ce8fb1770c903486",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "ac97e16412c67f7a8f02d10c911560d5c8741fb2124ad3d1ce8fb1770c903486"
+      }
+    ]
+  },
+  {
+    "path": "database/migrations/2026_12_04_000001_create_dealership_foundation_tables.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "91d7a1ea3255070852b974de82c0d1051977b9798a4adccf01076c7f0f88b48e",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "91d7a1ea3255070852b974de82c0d1051977b9798a4adccf01076c7f0f88b48e"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/RolePermissionSeeder.php",
+    "selected_phase": "P0",
+    "source_archive": "EV_DMS_P0_Foundation_Source.zip",
+    "sha256": "cd815ae2d67a0690fc55b2485d72bcc97614f05c30d3e2c14eda44c03db3fe54",
+    "variants": [
+      {
+        "phase": "P0",
+        "archive": "EV_DMS_P0_Foundation_Source.zip",
+        "sha256": "cd815ae2d67a0690fc55b2485d72bcc97614f05c30d3e2c14eda44c03db3fe54"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P1_P2-README.md",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "bcb84cc225b92fa59e1a745f1ce728b07b23bf7797b63a8e1daa27338ab901d4",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "bcb84cc225b92fa59e1a745f1ce728b07b23bf7797b63a8e1daa27338ab901d4"
+      }
+    ]
+  },
+  {
+    "path": "routes/web-p1-p2.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "5603b1dabb8abe54195efa3ce6914994fb5880599d5604f2a41ab24a515acd50",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "5603b1dabb8abe54195efa3ce6914994fb5880599d5604f2a41ab24a515acd50"
+      }
+    ]
+  },
+  {
+    "path": "docs/P1-P2-COVERAGE.md",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "4fbb97685cbf53b9c0860b8a73c4529700e3e659ddf2fc7654c9ed17508af915",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "4fbb97685cbf53b9c0860b8a73c4529700e3e659ddf2fc7654c9ed17508af915"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PurchaseOrderItem.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "e7676f690f4cb593b385386d642829ecb3a4a67373660ec28533eebb78e16ccb",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "432aa025a7e3ae02c724de15fa39f7a02ad0d887fdf484fc652d21ce5c137873"
+      },
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "e7676f690f4cb593b385386d642829ecb3a4a67373660ec28533eebb78e16ccb"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PurchaseOrder.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "06cd455094a02181a8815212bb267f97b7c6933766043ed54e98bf17bd29f72e",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "31358dacc33abda999c3eb72ee9d72d0b121fb4f3e1a49d126f5722169504871"
+      },
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "06cd455094a02181a8815212bb267f97b7c6933766043ed54e98bf17bd29f72e"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/Supplier.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "40465bc0aa39db653fd5b1d51a984ef9d0f1f8dd7290a0970bf362e9f8d225fc",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "40465bc0aa39db653fd5b1d51a984ef9d0f1f8dd7290a0970bf362e9f8d225fc"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/StockLocation.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "f45847f5e4fba19f5cc8c2e42d369df14ca9e5c4dc1b56b123d77e829ca0403e",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "f45847f5e4fba19f5cc8c2e42d369df14ca9e5c4dc1b56b123d77e829ca0403e"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PaymentMethod.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "42002e0235cc5c1adc59881d61bcbcfbbd456ac0fac8f5b9b5929fb23f7760ca",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "42002e0235cc5c1adc59881d61bcbcfbbd456ac0fac8f5b9b5929fb23f7760ca"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceCategory.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "51a7e8544ddd4abf6365202a5af884de479e6a43425c0b8b0ee9a05858397fa9",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "51a7e8544ddd4abf6365202a5af884de479e6a43425c0b8b0ee9a05858397fa9"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/Colour.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "7bb2b11b4d971358fc301728aff166b9ea3578c4d1b94d4c7be27016768723eb",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "7bb2b11b4d971358fc301728aff166b9ea3578c4d1b94d4c7be27016768723eb"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/VehicleController.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "76140d742fcbd697cb595f66edcee7bc5b0dd6312db04143fbfef4cde7ddf14c",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "76140d742fcbd697cb595f66edcee7bc5b0dd6312db04143fbfef4cde7ddf14c"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/CatalogueController.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "17034af110814a6e77527c219427b9690bd4ecf23b280bba337a7103ced8df33",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "17034af110814a6e77527c219427b9690bd4ecf23b280bba337a7103ced8df33"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/MasterDataController.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "49eb04db840ab9636b95a7f13a61a5efaeb5ce595dbb499d53e9d3855246d3da",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "49eb04db840ab9636b95a7f13a61a5efaeb5ce595dbb499d53e9d3855246d3da"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreVehicleVariantRequest.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "1008e6594185dff74165d9c9df30178a7afbd7bb0fe86ad0f1c230ce261cc9ef",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "1008e6594185dff74165d9c9df30178a7afbd7bb0fe86ad0f1c230ce261cc9ef"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreVehicleModelRequest.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "5b7449e8cd5d4bf41cf3648b64ef25c750a82ecdb30b02c73dc8d25ce610f7c9",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "5b7449e8cd5d4bf41cf3648b64ef25c750a82ecdb30b02c73dc8d25ce610f7c9"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreVehicleRequest.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "368e2d20f1f047532fc035b2cc56ea36b7883f31b5423271c8248f1795977b1f",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "368e2d20f1f047532fc035b2cc56ea36b7883f31b5423271c8248f1795977b1f"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreBrandRequest.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "b9e4318d20ac489fbb9fc3d53ab5776e0cbc6bb2b3e2f0ca6d65e9a61d3a7b76",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "b9e4318d20ac489fbb9fc3d53ab5776e0cbc6bb2b3e2f0ca6d65e9a61d3a7b76"
+      }
+    ]
+  },
+  {
+    "path": "tests/Feature/VehicleRegistrationTest.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "cedd12e8da30022eb3374a24dc80ea02ba043b4eb7aec89c6b963f4598221a6b",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "cedd12e8da30022eb3374a24dc80ea02ba043b4eb7aec89c6b963f4598221a6b"
+      }
+    ]
+  },
+  {
+    "path": "database/migrations/2026_12_04_000002_create_operational_master_and_procurement_tables.php",
+    "selected_phase": "P1_P2",
+    "source_archive": "EV_DMS_P1_P2_Source.zip",
+    "sha256": "ce1cf8fe4c2dbce9035cb28f074de05db7e7688c42383189aa310921715e8afa",
+    "variants": [
+      {
+        "phase": "P1_P2",
+        "archive": "EV_DMS_P1_P2_Source.zip",
+        "sha256": "ce1cf8fe4c2dbce9035cb28f074de05db7e7688c42383189aa310921715e8afa"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P3-README.md",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "e654f09a77fffbf17189079179a99cb41f2d026f4e0545c09d0377371dbca9ba",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "e654f09a77fffbf17189079179a99cb41f2d026f4e0545c09d0377371dbca9ba"
+      }
+    ]
+  },
+  {
+    "path": "routes/web-p3.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "6bdf0544d43ac41ce83da14142d21dd9c86ac738ea551a92d5c963ac6e2f934d",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "6bdf0544d43ac41ce83da14142d21dd9c86ac738ea551a92d5c963ac6e2f934d"
+      }
+    ]
+  },
+  {
+    "path": "docs/P3-CRM-COVERAGE.md",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "5a5e9354ee05013bdb4d5875b22df308313d35039662e5a251dd8ad3af9f3bd2",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "5a5e9354ee05013bdb4d5875b22df308313d35039662e5a251dd8ad3af9f3bd2"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/TestRide.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "a299d7bf1fd6a8cd7f413870030cb7660f0b9f744baae840f79dbe4dea72ab58",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "a299d7bf1fd6a8cd7f413870030cb7660f0b9f744baae840f79dbe4dea72ab58"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/TestRideController.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "e9094604fcdda0dc66b76a2751a1fdcc764b3afd2cc2171d95a23765bfa28fff",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "e9094604fcdda0dc66b76a2751a1fdcc764b3afd2cc2171d95a23765bfa28fff"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/LeadController.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "3f766be7797570d98cacb5b1cdfc6974e45d23a216727a7af2088d1caefdc763",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "3f766be7797570d98cacb5b1cdfc6974e45d23a216727a7af2088d1caefdc763"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreLeadRequest.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "21b78bc88611ced73f90918cb3506fe95bdbeb21570df6938b4a8f4b46cbf6a0",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "21b78bc88611ced73f90918cb3506fe95bdbeb21570df6938b4a8f4b46cbf6a0"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreLeadActivityRequest.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "08b1af5aae13fd0832394ea4d822a7a7b7a96fd1e044a6f2d217fc815c39e825",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "08b1af5aae13fd0832394ea4d822a7a7b7a96fd1e044a6f2d217fc815c39e825"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreTestRideRequest.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "17eb6ca10129dbe3d14211b6cc2f9fdd38e3c252d833e53da76454b4193d561b",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "17eb6ca10129dbe3d14211b6cc2f9fdd38e3c252d833e53da76454b4193d561b"
+      }
+    ]
+  },
+  {
+    "path": "tests/Feature/LeadWorkflowTest.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "e15d41a3acd4308942cb878327b66d0868fce1a46054394f5f845fb6bbfeda00",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "e15d41a3acd4308942cb878327b66d0868fce1a46054394f5f845fb6bbfeda00"
+      }
+    ]
+  },
+  {
+    "path": "database/migrations/2026_12_04_000003_create_crm_test_ride_tables.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "1a34105e22247ce11f02c5d140ff03a178547e96ed1b116eeba710212b1177f6",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "1a34105e22247ce11f02c5d140ff03a178547e96ed1b116eeba710212b1177f6"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/CrmPermissionSeeder.php",
+    "selected_phase": "P3",
+    "source_archive": "EV_DMS_P3_CRM_Source.zip",
+    "sha256": "80ec1d6468455b101a568f5fb8a5600297a75c161d3504f63bc0f3937501ce81",
+    "variants": [
+      {
+        "phase": "P3",
+        "archive": "EV_DMS_P3_CRM_Source.zip",
+        "sha256": "80ec1d6468455b101a568f5fb8a5600297a75c161d3504f63bc0f3937501ce81"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P4-README.md",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "f6993ee0faf4dbf9d7dafbda720b7f349b8fa6c695aa34c08ba3e03c8eb3002d",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "f6993ee0faf4dbf9d7dafbda720b7f349b8fa6c695aa34c08ba3e03c8eb3002d"
+      }
+    ]
+  },
+  {
+    "path": "routes/web-p4.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "960e831c035446e00c821d730928a4dc134189852afb6465331aaf9da6973893",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "960e831c035446e00c821d730928a4dc134189852afb6465331aaf9da6973893"
+      }
+    ]
+  },
+  {
+    "path": "docs/P4-COVERAGE.md",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "c12ff351f3662e388e0428f965e44dafce5f0ab597444441408eee5ecdf607bb",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "c12ff351f3662e388e0428f965e44dafce5f0ab597444441408eee5ecdf607bb"
+      }
+    ]
+  },
+  {
+    "path": "app/Services/DecimalAmount.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "d0ea15bcb3fd46356cadb98374e89d2b9fc078bf68ae08dfa5deb2977758a2a1",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "d0ea15bcb3fd46356cadb98374e89d2b9fc078bf68ae08dfa5deb2977758a2a1"
+      }
+    ]
+  },
+  {
+    "path": "app/Services/PurchaseOrderTotals.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "6d1770c37ba8a8bf1c0d2c983512b2fb083aabbec9df074261ee3ac2285251d9",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "6d1770c37ba8a8bf1c0d2c983512b2fb083aabbec9df074261ee3ac2285251d9"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/VehicleInventoryAdjustment.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "0a260597bc0a170e2205e3323eaeb49131c9e3c936d13c692a28937262e7c93f",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "0a260597bc0a170e2205e3323eaeb49131c9e3c936d13c692a28937262e7c93f"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/GoodsReceipt.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "7e57280d21145dfddeb2093d86ce6636ce012ab17d402b6fc3d4381d4c48b985",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "7e57280d21145dfddeb2093d86ce6636ce012ab17d402b6fc3d4381d4c48b985"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/GoodsReceiptItem.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "cce81bd85e4b8184435f46cdd91a68f1ca80bb12237201844dd41d80333f5b8d",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "cce81bd85e4b8184435f46cdd91a68f1ca80bb12237201844dd41d80333f5b8d"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/SupplierPaymentRecord.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "fae30b7e75ddae22b418248399a809b90f220aa91472f7169aa3754701b9ec3e",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "fae30b7e75ddae22b418248399a809b90f220aa91472f7169aa3754701b9ec3e"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/VehicleInventoryController.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "189c07b56a77d1b91005a13cc8abe23b01851ca616d6840a5a8edcfbe51c1d6c",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "189c07b56a77d1b91005a13cc8abe23b01851ca616d6840a5a8edcfbe51c1d6c"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/GoodsReceiptController.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "7b72fbbf69310f937f08aa04c70d83d0cba6cb46ed19bf9fd2d8189e0c08feaa",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "7b72fbbf69310f937f08aa04c70d83d0cba6cb46ed19bf9fd2d8189e0c08feaa"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/PurchaseOrderController.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "c6fbd9157e9716446dea96100dc055aee8ed28c3ecba4f24620ca80624c2944c",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "c6fbd9157e9716446dea96100dc055aee8ed28c3ecba4f24620ca80624c2944c"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/SupplierController.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "811762f5dd4c6a1d35a33767f12d4c7bb2762f5b138c8625a959c5d29ed14aca",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "811762f5dd4c6a1d35a33767f12d4c7bb2762f5b138c8625a959c5d29ed14aca"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreGoodsReceiptRequest.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "7f01248105b4affe7bfc2d68d5a2a3e5633c398a46953ea22efe48518421633a",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "7f01248105b4affe7bfc2d68d5a2a3e5633c398a46953ea22efe48518421633a"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreSupplierRequest.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "9efbee92ff2530ae244507d44e706f87a4c768c341a65edc0f95639d84e64e7a",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "9efbee92ff2530ae244507d44e706f87a4c768c341a65edc0f95639d84e64e7a"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StorePurchaseOrderRequest.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "47c9900fe05eb287ca346614e706c152cd6df3bb0c8c962248f60d9ffcf26d01",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "47c9900fe05eb287ca346614e706c152cd6df3bb0c8c962248f60d9ffcf26d01"
+      }
+    ]
+  },
+  {
+    "path": "database/migrations/2026_12_04_000004_create_goods_receipts_and_inventory_control.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "0c49a5b8771a5fa1164e819a481f731f58005055350fb5ca544cb686bbed9b95",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "0c49a5b8771a5fa1164e819a481f731f58005055350fb5ca544cb686bbed9b95"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/ProcurementInventoryPermissionSeeder.php",
+    "selected_phase": "P4",
+    "source_archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+    "sha256": "850af452bb442d8ece345daf56b5000f8c102ebc51d34d2f17a5472106bdd66d",
+    "variants": [
+      {
+        "phase": "P4",
+        "archive": "EV_DMS_P4_Procurement_Inventory_Source.zip",
+        "sha256": "850af452bb442d8ece345daf56b5000f8c102ebc51d34d2f17a5472106bdd66d"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P5-README.md",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "7a9ed42e6d299e27d1a6100875c1478f0fac70f4a6af9a7f7b461af6e7ad5d57",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "7a9ed42e6d299e27d1a6100875c1478f0fac70f4a6af9a7f7b461af6e7ad5d57"
+      }
+    ]
+  },
+  {
+    "path": "routes/web-p5.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "67e4f8d5f2e53c81c2828bdd00f5b1d31e71f6aa2c3edcc53931962e3781923e",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "67e4f8d5f2e53c81c2828bdd00f5b1d31e71f6aa2c3edcc53931962e3781923e"
+      }
+    ]
+  },
+  {
+    "path": "docs/P5-COVERAGE.md",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "b21848c95bbf7589e9eea8af4fe53941e681a65ebf4572b88f43ebe1eb4f73ad",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "b21848c95bbf7589e9eea8af4fe53941e681a65ebf4572b88f43ebe1eb4f73ad"
+      }
+    ]
+  },
+  {
+    "path": "app/Services/SalesPricingService.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "7a5e2f2ccd2af2cb407110d9bd22b0e56961ab141b6b996b44e12d410896e88a",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "7a5e2f2ccd2af2cb407110d9bd22b0e56961ab141b6b996b44e12d410896e88a"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/QuotationItem.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "4fbac0f812501a155ed622d3213e315e258365b540314c5fddb7f5f6a0626161",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "4fbac0f812501a155ed622d3213e315e258365b540314c5fddb7f5f6a0626161"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/SalesOrderItem.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "9a70f04c5f237567eccc78cce61cd1133a162604402d06efd4beb2784005942b",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "9a70f04c5f237567eccc78cce61cd1133a162604402d06efd4beb2784005942b"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/VehicleReservation.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "81fca57cb9a1bffa9fa0757fbbc99be8b642f5639bab79b160cce1386e4e3324",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "81fca57cb9a1bffa9fa0757fbbc99be8b642f5639bab79b160cce1386e4e3324"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/BookingPayment.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "6fc29b76f15896d315437a66d3cf44d72983ed4b3d72af55e443b92da81fe073",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "6fc29b76f15896d315437a66d3cf44d72983ed4b3d72af55e443b92da81fe073"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/SalesOrder.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "dc6e1623bd699d4127d11c8029e9c4cb385b9cf95ac696a4e1b5a6112c203427",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "dc6e1623bd699d4127d11c8029e9c4cb385b9cf95ac696a4e1b5a6112c203427"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/Booking.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "5c92d7b959151096bef190fef1fba2c8a6ca7d210888e28a53bafcf40d848840",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "5c92d7b959151096bef190fef1fba2c8a6ca7d210888e28a53bafcf40d848840"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/BookingRefund.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "cd48e2f68fd2f0b5f48762dbdd80bba36f0191ada1fadeda418973fbaebaf8dc",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "cd48e2f68fd2f0b5f48762dbdd80bba36f0191ada1fadeda418973fbaebaf8dc"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/Quotation.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "31105de404c076830a704d8e559bc1654eaa2777a91223d7ef2f55f137b321e8",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "31105de404c076830a704d8e559bc1654eaa2777a91223d7ef2f55f137b321e8"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/BookingController.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "591badd3c3887b20ad430f5b6b4541e8091362aef336a37311a8e0dbd7b918fa",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "591badd3c3887b20ad430f5b6b4541e8091362aef336a37311a8e0dbd7b918fa"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/QuotationController.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "458f180532d04971a876b78acf8009b8f9944be54be005ee3d6c909e3f1e8822",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "458f180532d04971a876b78acf8009b8f9944be54be005ee3d6c909e3f1e8822"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreQuotationRequest.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "2cf6901a7196dd9901af84ed7f9254f227a62f16e7f5ec52954e117c48161b0c",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "2cf6901a7196dd9901af84ed7f9254f227a62f16e7f5ec52954e117c48161b0c"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StoreBookingRequest.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "b2db399ba91c7404d102f7ef352b31e04896abb3662eb0778d82892906a296e9",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "b2db399ba91c7404d102f7ef352b31e04896abb3662eb0778d82892906a296e9"
+      }
+    ]
+  },
+  {
+    "path": "tests/Unit/SalesPricingServiceTest.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "6ebfc69327e4c6d12b5c3174d1fd2d13e0c2a2179ac57c00f87ce454fd2221d0",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "6ebfc69327e4c6d12b5c3174d1fd2d13e0c2a2179ac57c00f87ce454fd2221d0"
+      }
+    ]
+  },
+  {
+    "path": "database/migrations/2026_12_04_000005_create_sales_booking_tables.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "8f9adc568c774017a04bc22ed56e2b1c267fe8046058b7c60c288c679f959abf",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "8f9adc568c774017a04bc22ed56e2b1c267fe8046058b7c60c288c679f959abf"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/SalesDocumentSequenceSeeder.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "d666d463ed16dbee666e9c4eb641b1f3145b484923f2e8c01ccc7ab93dad6b4c",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "d666d463ed16dbee666e9c4eb641b1f3145b484923f2e8c01ccc7ab93dad6b4c"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/SalesPermissionSeeder.php",
+    "selected_phase": "P5",
+    "source_archive": "EV_DMS_P5_Sales_Source.zip",
+    "sha256": "03e9523c3bb11e81ddbfa3a4547f1b1dcfa55aaa41d21f32bf90270677ec75d4",
+    "variants": [
+      {
+        "phase": "P5",
+        "archive": "EV_DMS_P5_Sales_Source.zip",
+        "sha256": "03e9523c3bb11e81ddbfa3a4547f1b1dcfa55aaa41d21f32bf90270677ec75d4"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P6-README.md",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "56426e7aca2b44bc8cfbc5e2bb771504b4d93e399afe250877edbcd76af3c377",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "56426e7aca2b44bc8cfbc5e2bb771504b4d93e399afe250877edbcd76af3c377"
+      }
+    ]
+  },
+  {
+    "path": "routes/web-p6.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "868e0951703c40f692d0ee03953ae8d1b7344e1628af9a3132e07c57b7f7b8ed",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "868e0951703c40f692d0ee03953ae8d1b7344e1628af9a3132e07c57b7f7b8ed"
+      }
+    ]
+  },
+  {
+    "path": "docs/P6-COVERAGE.md",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "2a3f562d9c897dc98a95e7ea10cabae340c3d91adec0814974fe3ce47f7c7982",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "2a3f562d9c897dc98a95e7ea10cabae340c3d91adec0814974fe3ce47f7c7982"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/SalesInvoice.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "559ae2777f9fb795c1d786ab4f446b01b6a0b5d2cb9deaebd747b180cfe8e9b6",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "559ae2777f9fb795c1d786ab4f446b01b6a0b5d2cb9deaebd747b180cfe8e9b6"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/SalesInvoiceLine.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "18c3d80fadfe9fd3889729df7ef8792a00fce97290c2f603aa3ec2b67df3acc0",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "18c3d80fadfe9fd3889729df7ef8792a00fce97290c2f603aa3ec2b67df3acc0"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/VehicleWarranty.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "511e9ccf8fb003d53fb6013f9fd31989bffd11b8d97bd3f1c93dcf9e6effa228",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "511e9ccf8fb003d53fb6013f9fd31989bffd11b8d97bd3f1c93dcf9e6effa228"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/VehiclePdiResult.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "40b3c781df3644167986ba15eb215ae1ccacd9454529518be645485281b25235",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "40b3c781df3644167986ba15eb215ae1ccacd9454529518be645485281b25235"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PdiTemplate.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "e653decbefc1d6d16aa64ec42fb830d73d9c0b4aa78c42a94b9006a2acaa4cca",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "e653decbefc1d6d16aa64ec42fb830d73d9c0b4aa78c42a94b9006a2acaa4cca"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/VehiclePdi.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "fc0366b150eacf103e988ba4415c17876d63ec7664cc74fd313e7bd083d7e457",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "fc0366b150eacf103e988ba4415c17876d63ec7664cc74fd313e7bd083d7e457"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/VehicleDelivery.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "1e7da90f291cc25a4f0e528f01269cf1d13504b8ab43daf77bc240bebcdbffe4",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "1e7da90f291cc25a4f0e528f01269cf1d13504b8ab43daf77bc240bebcdbffe4"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/SalesInvoiceReceipt.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "66ea391261839013856e5d42473102017a8d30e146bd786dbae4d29ded5b0486",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "66ea391261839013856e5d42473102017a8d30e146bd786dbae4d29ded5b0486"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PdiTemplateItem.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "fa561d51450bf128c4446e02c124924c5562854e80fdd6e8d2f6fcac32d1e578",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "fa561d51450bf128c4446e02c124924c5562854e80fdd6e8d2f6fcac32d1e578"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/VehiclePdiController.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "7132677abe5170a93e14b7e19ff7d285f55e1ea17b69cb14242b2389a60e76e4",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "7132677abe5170a93e14b7e19ff7d285f55e1ea17b69cb14242b2389a60e76e4"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/VehicleDeliveryController.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "503dbf8d6458aecd92914e0808f6f1813e25765bb42cb0dc52c5165fe8461a21",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "503dbf8d6458aecd92914e0808f6f1813e25765bb42cb0dc52c5165fe8461a21"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/SalesInvoiceController.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "d8cc9ded712bb1d9b4603b7ec2d0e4c5cd7e1808bc1111c69dbf5a05239f8918",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "d8cc9ded712bb1d9b4603b7ec2d0e4c5cd7e1808bc1111c69dbf5a05239f8918"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/SavePdiResultsRequest.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "fff7f3ddc038edbf1e7f06921faa35974af94260db3ced067ec199b468095ffb",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "fff7f3ddc038edbf1e7f06921faa35974af94260db3ced067ec199b468095ffb"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/StorePdiRequest.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "18413636fe3020d948186105055c77a359103006b86b2ffdf976bd7c15214f94",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "18413636fe3020d948186105055c77a359103006b86b2ffdf976bd7c15214f94"
+      }
+    ]
+  },
+  {
+    "path": "database/migrations/2026_12_04_000006_create_pdi_invoice_delivery_tables.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "9c2a935c12df2f46e195e742aed9ecdb009f74bf4cad696bcd2b3d8512e1ecbc",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "9c2a935c12df2f46e195e742aed9ecdb009f74bf4cad696bcd2b3d8512e1ecbc"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/DeliveryDocumentSequenceSeeder.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "b55a2b1149613784fadff7cb82675728557ca852fab17b4d679ddc6754c7b55c",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "b55a2b1149613784fadff7cb82675728557ca852fab17b4d679ddc6754c7b55c"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/DeliverySalesPermissionSeeder.php",
+    "selected_phase": "P6",
+    "source_archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+    "sha256": "c0a5aa5c5e643aea96209e6606d9a244aa0a4b22f1deefe816949de5aeaadc84",
+    "variants": [
+      {
+        "phase": "P6",
+        "archive": "EV_DMS_P6_PDI_Invoicing_Delivery_Source.zip",
+        "sha256": "c0a5aa5c5e643aea96209e6606d9a244aa0a4b22f1deefe816949de5aeaadc84"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P7-README.md",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "2e53e384a02789c6e7fef04844ef43af90364feea652d4952b0bb743067dd15a",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "2e53e384a02789c6e7fef04844ef43af90364feea652d4952b0bb743067dd15a"
+      }
+    ]
+  },
+  {
+    "path": "routes/web-p7.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "112760d5ffa6051bd7421c565e337ec57395d3f296ae9fca8cbe361591dbb31e",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "112760d5ffa6051bd7421c565e337ec57395d3f296ae9fca8cbe361591dbb31e"
+      }
+    ]
+  },
+  {
+    "path": "docs/P7-COVERAGE.md",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "3666bc894ae4c69a1e24b8a42bea41b39eb3be1e99aaf75512bf4108b9ea82bc",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "3666bc894ae4c69a1e24b8a42bea41b39eb3be1e99aaf75512bf4108b9ea82bc"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceInvoiceReceipt.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "7467460713b291664bbe807ab6366442462bd48bf87ea06192ccc7c4a86f77ca",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "7467460713b291664bbe807ab6366442462bd48bf87ea06192ccc7c4a86f77ca"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceJobUpdate.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "15bc93c875d76b7b030c08ee4cec9cf2c5ae67e1341e773942c51eeeb4b88a02",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "15bc93c875d76b7b030c08ee4cec9cf2c5ae67e1341e773942c51eeeb4b88a02"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceJobComplaint.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "715f4e140f361832ef72feed7361d6a6a3b5e00e1a590163d071c793cf85f74c",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "715f4e140f361832ef72feed7361d6a6a3b5e00e1a590163d071c793cf85f74c"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceInvoice.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "57ea40ec2661f8901c2dd83f11e0be48b01613097956406e05c2c3441e95bb71",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "57ea40ec2661f8901c2dd83f11e0be48b01613097956406e05c2c3441e95bb71"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceJobCard.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "089e122f073bd553d0f24e6f7a87df91ff990b378475ee84ddcc3347cb26a866",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "089e122f073bd553d0f24e6f7a87df91ff990b378475ee84ddcc3347cb26a866"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServicePartConsumption.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "34b91c33cc8230fd5a3ea86bec497ee638f4d873b3d145aa54d96b6ce48245aa",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "34b91c33cc8230fd5a3ea86bec497ee638f4d873b3d145aa54d96b6ce48245aa"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceDiagnosisItem.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "6f36440eb24c10fbe64d3a0ff6584f1498cfe6d9d2884271d72bf4eca6c9b1e0",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "6f36440eb24c10fbe64d3a0ff6584f1498cfe6d9d2884271d72bf4eca6c9b1e0"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceInvoiceLine.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "39c2ad1b83c3d508211b845fd68f8320f0c3b053e36fc94fc5848b8bba427302",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "39c2ad1b83c3d508211b845fd68f8320f0c3b053e36fc94fc5848b8bba427302"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceAppointment.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "7a88c4dfb3783c6875746e20790376d7ec4033ac6f790ab8a418e0018563da10",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "7a88c4dfb3783c6875746e20790376d7ec4033ac6f790ab8a418e0018563da10"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceEstimateItem.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "76798af832e8ec2ab80a465495e15903ff129e6e946d9b47aa79eb436ef1d25b",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "76798af832e8ec2ab80a465495e15903ff129e6e946d9b47aa79eb436ef1d25b"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceLabourOperation.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "4ffa45837e3c886b40177bc0a56cc04b472ba472434bd68809015b16829eda2a",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "4ffa45837e3c886b40177bc0a56cc04b472ba472434bd68809015b16829eda2a"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/ServiceJobCardController.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "389ba8f2e930bf0a2c674c67268129f198faceacd24f7dc4f9822a3963d41bff",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "389ba8f2e930bf0a2c674c67268129f198faceacd24f7dc4f9822a3963d41bff"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/ServicePartConsumptionController.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "0b4c2fd25161708b07a88ad51c5c29bc51f3dcfd4d68c56429b66dd2bcc9b505",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "0b4c2fd25161708b07a88ad51c5c29bc51f3dcfd4d68c56429b66dd2bcc9b505"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/ServiceAppointmentController.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "dcd996600f475df9fd5d2f652a764ba47ff2695e022dc1f2d1cf110fa6031e55",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "dcd996600f475df9fd5d2f652a764ba47ff2695e022dc1f2d1cf110fa6031e55"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/ServiceInvoiceController.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "63e7bd710b5f4577c21c2e472a5bb376e68632749127e369bcf9cc29a68bc568",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "63e7bd710b5f4577c21c2e472a5bb376e68632749127e369bcf9cc29a68bc568"
+      }
+    ]
+  },
+  {
+    "path": "database/migrations/2026_12_04_000007_create_service_workshop_tables.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "4922745cabb86e3191abd8849225d0629a275499e1ad525e8ed9dfcd97f895eb",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "4922745cabb86e3191abd8849225d0629a275499e1ad525e8ed9dfcd97f895eb"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/ServicePermissionSeeder.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "49be553f95425324ec8136d2b49b3e5fad9d6c1c1a377b37d29be98f7322b9e1",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "49be553f95425324ec8136d2b49b3e5fad9d6c1c1a377b37d29be98f7322b9e1"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/ServiceDocumentSequenceSeeder.php",
+    "selected_phase": "P7",
+    "source_archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+    "sha256": "bea9ff73dfc6bc79b2d6c698b98ce44946ab31840b200d9deab7c7a596fc720d",
+    "variants": [
+      {
+        "phase": "P7",
+        "archive": "EV_DMS_P7_Service_Workshop_Source.zip",
+        "sha256": "bea9ff73dfc6bc79b2d6c698b98ce44946ab31840b200d9deab7c7a596fc720d"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P8-README.md",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "ccd1b604d83722039b6c26ca5437f9a606cb99ae71975f7b5ed6543b15b909bd",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "ccd1b604d83722039b6c26ca5437f9a606cb99ae71975f7b5ed6543b15b909bd"
+      }
+    ]
+  },
+  {
+    "path": "routes/web-p8.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "4dc2b3a0cbe1f7a59b1f7885bfb7a078d949750d30306bde0698d2a78e72d448",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "4dc2b3a0cbe1f7a59b1f7885bfb7a078d949750d30306bde0698d2a78e72d448"
+      }
+    ]
+  },
+  {
+    "path": "docs/P8-COVERAGE.md",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "c91307cdc0aea32175a70e39a06e342f10b18c5af2cf8db40101d7683b704625",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "c91307cdc0aea32175a70e39a06e342f10b18c5af2cf8db40101d7683b704625"
+      }
+    ]
+  },
+  {
+    "path": "app/Services/WarrantyEligibilityService.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "e31026ac5b76fc1b3fae150fd4b8f93f12f7757a0ea5aee7fd6fafe51ba1bcda",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "e31026ac5b76fc1b3fae150fd4b8f93f12f7757a0ea5aee7fd6fafe51ba1bcda"
+      }
+    ]
+  },
+  {
+    "path": "app/Services/ComponentLifecycleService.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "3b054126680a1f156e791f426d177e7d273a0a2c3b88b42c172bdeb657aaa401",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "3b054126680a1f156e791f426d177e7d273a0a2c3b88b42c172bdeb657aaa401"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/WarrantyClaimEvent.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "3e0b99eb7b3cf6ca50428d978dba84d54a36b729dbb82261c14f15e63b8f18a0",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "3e0b99eb7b3cf6ca50428d978dba84d54a36b729dbb82261c14f15e63b8f18a0"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/WarrantyPolicy.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "5633c0155327f6801b2515efa04a073db57f12bfd59a64d9a083e665436bf625",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "5633c0155327f6801b2515efa04a073db57f12bfd59a64d9a083e665436bf625"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/BatteryDiagnostic.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "64a9dc5c0fe319c821ff7761982e64b6a18877c7a10ef33366f2b8d1cf4d5e93",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "64a9dc5c0fe319c821ff7761982e64b6a18877c7a10ef33366f2b8d1cf4d5e93"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/VehicleComponent.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "c4d0228f94b8384a09b988fb99811f07fd879c3fd9ab1672a2b9b179b2ff4508",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "c4d0228f94b8384a09b988fb99811f07fd879c3fd9ab1672a2b9b179b2ff4508"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/WarrantyClaim.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "a3b8ab41d973daa747861852f72edb627ffec7ddca4d966bb441b53e1b70d01a",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "a3b8ab41d973daa747861852f72edb627ffec7ddca4d966bb441b53e1b70d01a"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/WarrantyClaimDocument.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "2040a37d0a75e07eafc0ee786a6be7acbf2d0b776312bad8879a1cb8245a3ce7",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "2040a37d0a75e07eafc0ee786a6be7acbf2d0b776312bad8879a1cb8245a3ce7"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/BatteryDiagnosticController.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "72d7a96fc7404f2ccc1501c944b4d995cbe24c8b029fe1cf91bbeea8dde85b8f",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "72d7a96fc7404f2ccc1501c944b4d995cbe24c8b029fe1cf91bbeea8dde85b8f"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/WarrantyClaimController.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "e1d762cc8d623e65f17ddc72a9914611bd3ca6697de1e0e357b7b381fca71130",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "e1d762cc8d623e65f17ddc72a9914611bd3ca6697de1e0e357b7b381fca71130"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/VehicleComponentController.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "e1f696b992d2de03afe210685993643cb132ac8d92e6415c2a4754fe80b0fe7d",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "e1f696b992d2de03afe210685993643cb132ac8d92e6415c2a4754fe80b0fe7d"
+      }
+    ]
+  },
+  {
+    "path": "database/migrations/2026_12_04_000008_create_warranty_component_lifecycle_tables.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "6b877ac0d827d8a04db8612e7d6030dbf9f9c821b86199b713aada4ad4054276",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "6b877ac0d827d8a04db8612e7d6030dbf9f9c821b86199b713aada4ad4054276"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/WarrantyDocumentSequenceSeeder.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "d446c0acef63a62fffcaf38c4647b22a6fc124bfde01e761e59caa16156f6c91",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "d446c0acef63a62fffcaf38c4647b22a6fc124bfde01e761e59caa16156f6c91"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/WarrantyComponentPermissionSeeder.php",
+    "selected_phase": "P8",
+    "source_archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+    "sha256": "8237e82ec9338d19d7695a8b74e7582edd84e7e578a930f3647df9d38bf85f47",
+    "variants": [
+      {
+        "phase": "P8",
+        "archive": "EV_DMS_P8_Warranty_Battery_Component_Source.zip",
+        "sha256": "8237e82ec9338d19d7695a8b74e7582edd84e7e578a930f3647df9d38bf85f47"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P9-README.md",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "2b884d7469d3971165762e39b417e06f48875410dae777b3f5dc1b4eff52b6cd",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "2b884d7469d3971165762e39b417e06f48875410dae777b3f5dc1b4eff52b6cd"
+      }
+    ]
+  },
+  {
+    "path": "routes/web-p9.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "ce700f8ab08bbc8f751c8a0b8662ef7c6b670287e40940afa8d9c0fc5c549b9f",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "ce700f8ab08bbc8f751c8a0b8662ef7c6b670287e40940afa8d9c0fc5c549b9f"
+      }
+    ]
+  },
+  {
+    "path": "docs/P9-COVERAGE.md",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "7c41802813568e41870d3a4c645e9ab9d59e27285c22fabdc08cfdbcdd879113",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "7c41802813568e41870d3a4c645e9ab9d59e27285c22fabdc08cfdbcdd879113"
+      }
+    ]
+  },
+  {
+    "path": "app/Services/SparePartInventoryService.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "b4e909d22825da05abfa3d45bdf84f892b3288f82d5103a4149a0fb26ce18945",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "b4e909d22825da05abfa3d45bdf84f892b3288f82d5103a4149a0fb26ce18945"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PartBin.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "3186c83868b1154646c6c8e9c1f22c0e8954b534b129d2c0f9e4dd15f807e816",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "3186c83868b1154646c6c8e9c1f22c0e8954b534b129d2c0f9e4dd15f807e816"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PartStockCount.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "fce18bf6df2a4a92b931a1b52e36a6c4e63765f9b25a424658b2b47c976bbdad",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "fce18bf6df2a4a92b931a1b52e36a6c4e63765f9b25a424658b2b47c976bbdad"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PartStockTransfer.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "c7346cac4bd4510cc9ec0920ddbbfae5ec3979ee0df67efa23393dd4c7938c8a",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "c7346cac4bd4510cc9ec0920ddbbfae5ec3979ee0df67efa23393dd4c7938c8a"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PartStockTransferLine.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "c97945878d10573817117a37aed3b2274bb8b439c031c37e48869dc52dfaa23f",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "c97945878d10573817117a37aed3b2274bb8b439c031c37e48869dc52dfaa23f"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PartStockBalance.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "5661370644868e56db0dcca4b0f0bfddc8d7a793a018fbb0d1dd4e8cb72bb0b8",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "5661370644868e56db0dcca4b0f0bfddc8d7a793a018fbb0d1dd4e8cb72bb0b8"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PartStockCountLine.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "2e4e208de404f359e4698fc13f5310f45c1d1e5750e771731edad7000bad37c4",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "2e4e208de404f359e4698fc13f5310f45c1d1e5750e771731edad7000bad37c4"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PartCompatibility.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "2b49a6460b4a5ac56504424e9d023c2efb03d830bd3603cb6dbbc5485acd1740",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "2b49a6460b4a5ac56504424e9d023c2efb03d830bd3603cb6dbbc5485acd1740"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PartReservation.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "8abf2ce0962fbe3d8db3c8408b9dd06cbf36dc259a08799dd85a1ded44d9fd27",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "8abf2ce0962fbe3d8db3c8408b9dd06cbf36dc259a08799dd85a1ded44d9fd27"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PartStockMovement.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "8c3ddacdaeeb8212f1205e99734daedcc4f4db667a4514078d290011bf0560ea",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "8c3ddacdaeeb8212f1205e99734daedcc4f4db667a4514078d290011bf0560ea"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/PartLocation.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "ba1d15b5931451446197b8b73710f0f25c5023958572b5e9aa100b09aff703ec",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "ba1d15b5931451446197b8b73710f0f25c5023958572b5e9aa100b09aff703ec"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/SupplierPartReturnController.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "27adaa845a9fb1efb58cb0fe4ddc8f1bcb05d5738f3f1e61099fdf34190b2537",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "27adaa845a9fb1efb58cb0fe4ddc8f1bcb05d5738f3f1e61099fdf34190b2537"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/PartStockTransferController.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "ac0d444ceea7e2ccda7be640f66b6933aeccf97c107487cc036cc0c5eeb61aaf",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "ac0d444ceea7e2ccda7be640f66b6933aeccf97c107487cc036cc0c5eeb61aaf"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/PartInventoryController.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "415733e8df2b0e752f0ae0079cf256800a89ef8a600f13cbf49f1cc465ad025e",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "415733e8df2b0e752f0ae0079cf256800a89ef8a600f13cbf49f1cc465ad025e"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/PartCompatibilityController.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "0e188c5546c82bb070d110450eea83fba32a74952ec9b0210b0a4f0c4f97218f",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "0e188c5546c82bb070d110450eea83fba32a74952ec9b0210b0a4f0c4f97218f"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/PartLocationController.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "b1f8ac52a4c9d94b3f903e7860f69b0e9e6fde6eb421a3887605f12d2646eba3",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "b1f8ac52a4c9d94b3f903e7860f69b0e9e6fde6eb421a3887605f12d2646eba3"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/PartReservationController.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "6b0762ce76def9318ba9294b0543cd9b45928849865d1beb00e0854ae89eeff2",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "6b0762ce76def9318ba9294b0543cd9b45928849865d1beb00e0854ae89eeff2"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/PartStockCountController.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "244acf26b501b5ae19bf12daf72fcbf63be96b5e84cabe7c9228762426e4b0f1",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "244acf26b501b5ae19bf12daf72fcbf63be96b5e84cabe7c9228762426e4b0f1"
+      }
+    ]
+  },
+  {
+    "path": "database/migrations/2026_12_04_000009_create_parts_inventory_control_tables.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "e1d2e4bb146125d5ec457fde8e8d9395516cb002cc8b3f080ec4acd9289f01de",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "e1d2e4bb146125d5ec457fde8e8d9395516cb002cc8b3f080ec4acd9289f01de"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/PartInventoryPermissionSeeder.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "bb5010b36f447c3a6a22744af90c5a845a45ac2c3a03ea3ae5a3a2851252864e",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "bb5010b36f447c3a6a22744af90c5a845a45ac2c3a03ea3ae5a3a2851252864e"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/PartInventoryDocumentSequenceSeeder.php",
+    "selected_phase": "P9",
+    "source_archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+    "sha256": "98289023f552cc9a42792ed7514b8842ed7ac3aa1dee43cea2c720bd7615892a",
+    "variants": [
+      {
+        "phase": "P9",
+        "archive": "EV_DMS_P9_Spare_Parts_Inventory_Source.zip",
+        "sha256": "98289023f552cc9a42792ed7514b8842ed7ac3aa1dee43cea2c720bd7615892a"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P10-README.md",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "5c8e54408ea9c127097dacbd3e4d539c6afe055150188b21fc7856d43eaed363",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "5c8e54408ea9c127097dacbd3e4d539c6afe055150188b21fc7856d43eaed363"
+      }
+    ]
+  },
+  {
+    "path": "routes/web-p10.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "1a235fe58210cf543ca5df14ca7d502822c36d3d6eedb6a76352022f275ca642",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "1a235fe58210cf543ca5df14ca7d502822c36d3d6eedb6a76352022f275ca642"
+      }
+    ]
+  },
+  {
+    "path": "docs/P10-COVERAGE.md",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "8b9c4dfa6e0f43848c6e5254c2e2979009e401fd9392d3a99e8610f5f798d027",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "8b9c4dfa6e0f43848c6e5254c2e2979009e401fd9392d3a99e8610f5f798d027"
+      }
+    ]
+  },
+  {
+    "path": "app/Services/SupportTicketWorkflow.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "89dbf14d3f7b9bc3c691df7439892891411205fd306b41975de72c1a1df3633d",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "89dbf14d3f7b9bc3c691df7439892891411205fd306b41975de72c1a1df3633d"
+      }
+    ]
+  },
+  {
+    "path": "app/Services/CustomerNotificationService.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "225024e0539c859abcb55d931595ae46374c79176d8233b08a300d4b2041d23c",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "225024e0539c859abcb55d931595ae46374c79176d8233b08a300d4b2041d23c"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/NotificationTemplate.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "e609c622064fc672a4c7a3035a0d078b35f0cb156ac550ec0d50b9561c2432eb",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "e609c622064fc672a4c7a3035a0d078b35f0cb156ac550ec0d50b9561c2432eb"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/ServiceReminder.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "6e63c98a320e1cd3eb3db3b3b4dfc027fc73fc4e5432e8002361e1be4a8316f0",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "6e63c98a320e1cd3eb3db3b3b4dfc027fc73fc4e5432e8002361e1be4a8316f0"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/SupportTicket.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "a7a966fdc4255640e084d7c8e1ee6df112f5bf05b962c2b08d749cdbe07f9bd0",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "a7a966fdc4255640e084d7c8e1ee6df112f5bf05b962c2b08d749cdbe07f9bd0"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/SupportTicketEvent.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "9a74fdb1bc76d4f4950c34573aed097fc6530ff07d6dacb50ab33488e10a83bb",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "9a74fdb1bc76d4f4950c34573aed097fc6530ff07d6dacb50ab33488e10a83bb"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/CustomerCommunication.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "b5542e4884cd2aa192665c4302b7a169e750ac63aa5392bb16548b3f6846acbc",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "b5542e4884cd2aa192665c4302b7a169e750ac63aa5392bb16548b3f6846acbc"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/CustomerFeedback.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "d21b8191156029b48a52e3153e5350e0fad6105f26cea0e77efa33f463837436",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "d21b8191156029b48a52e3153e5350e0fad6105f26cea0e77efa33f463837436"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/CustomerNotificationLog.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "0bd80216c462870edf2bc491f6681efc3b4b9e682aab381ec01907770b199d3d",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "0bd80216c462870edf2bc491f6681efc3b4b9e682aab381ec01907770b199d3d"
+      }
+    ]
+  },
+  {
+    "path": "app/Models/SupportTicketMessage.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "91f7e43d407c0bae59db4bcbe770c9a3aa6de0e93d325d6e4fb12eb25df4f10d",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "91f7e43d407c0bae59db4bcbe770c9a3aa6de0e93d325d6e4fb12eb25df4f10d"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/ServiceReminderController.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "b5edb4479b368c35cbe9a2e4219e7a609dec289072be3e3d67cbd01b2313f872",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "b5edb4479b368c35cbe9a2e4219e7a609dec289072be3e3d67cbd01b2313f872"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/SupportTicketController.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "c849e0883cbb6bec5e91b42d0b70014bb6581d9cbf9435822e5b0e8b4bae06d6",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "c849e0883cbb6bec5e91b42d0b70014bb6581d9cbf9435822e5b0e8b4bae06d6"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/CustomerCommunicationController.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "9c79fd8af2012095263fc369f06b1640a91b2690b5c29023d3532136ee6de5a6",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "9c79fd8af2012095263fc369f06b1640a91b2690b5c29023d3532136ee6de5a6"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/CustomerFeedbackController.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "b08462d8fc2286fdb83fb73a6b2702a26acc7c031acc51b32eeaf92c4ecb4dba",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "b08462d8fc2286fdb83fb73a6b2702a26acc7c031acc51b32eeaf92c4ecb4dba"
+      }
+    ]
+  },
+  {
+    "path": "database/migrations/2026_12_04_000010_create_customer_support_experience_tables.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "d7cc9afd66978b36b0059f2faf97baf3988e7238d32fedaf0557ac55372a3552",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "d7cc9afd66978b36b0059f2faf97baf3988e7238d32fedaf0557ac55372a3552"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/CustomerSupportPermissionSeeder.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "2746f2c3b73aa045c3ea312f19bbfe4aea3100733dc2670279694e08e1bf686b",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "2746f2c3b73aa045c3ea312f19bbfe4aea3100733dc2670279694e08e1bf686b"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/CustomerNotificationTemplateSeeder.php",
+    "selected_phase": "P10",
+    "source_archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+    "sha256": "bc38d1d65ca41061b5858a1394fd4e07d58b95b3cd7344a1df1f7545b13a135b",
+    "variants": [
+      {
+        "phase": "P10",
+        "archive": "EV_DMS_P10_Customer_Support_Notifications_Source.zip",
+        "sha256": "bc38d1d65ca41061b5858a1394fd4e07d58b95b3cd7344a1df1f7545b13a135b"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P11-README.md",
+    "selected_phase": "P11",
+    "source_archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+    "sha256": "f2cf9d7f958c99b76b2d9c96be3d6dca4767ed749ab19254b0f8134b0aa7df2f",
+    "variants": [
+      {
+        "phase": "P11",
+        "archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+        "sha256": "f2cf9d7f958c99b76b2d9c96be3d6dca4767ed749ab19254b0f8134b0aa7df2f"
+      }
+    ]
+  },
+  {
+    "path": "routes/web-p11.php",
+    "selected_phase": "P11",
+    "source_archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+    "sha256": "935045433a088ab53adafa768ec0ba6c23d229e8a0cc960455be3e6d45387593",
+    "variants": [
+      {
+        "phase": "P11",
+        "archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+        "sha256": "935045433a088ab53adafa768ec0ba6c23d229e8a0cc960455be3e6d45387593"
+      }
+    ]
+  },
+  {
+    "path": "docs/P11-COVERAGE.md",
+    "selected_phase": "P11",
+    "source_archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+    "sha256": "c54fd5f95c675b43bc221d17b8defda3ed2aec8e25d6e37c47f203b43c932101",
+    "variants": [
+      {
+        "phase": "P11",
+        "archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+        "sha256": "c54fd5f95c675b43bc221d17b8defda3ed2aec8e25d6e37c47f203b43c932101"
+      }
+    ]
+  },
+  {
+    "path": "app/Services/OperationalReportService.php",
+    "selected_phase": "P11",
+    "source_archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+    "sha256": "ec7da16b81cf35693c083098c79a1348f497a68a14fd1a63aa0d80a66888aadb",
+    "variants": [
+      {
+        "phase": "P11",
+        "archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+        "sha256": "ec7da16b81cf35693c083098c79a1348f497a68a14fd1a63aa0d80a66888aadb"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Controllers/OperationalReportController.php",
+    "selected_phase": "P11",
+    "source_archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+    "sha256": "fa42c6f6ae46d8b60baf2add5b9427abcde35d22d3b0e92c4f7692d8fb84cc93",
+    "variants": [
+      {
+        "phase": "P11",
+        "archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+        "sha256": "fa42c6f6ae46d8b60baf2add5b9427abcde35d22d3b0e92c4f7692d8fb84cc93"
+      }
+    ]
+  },
+  {
+    "path": "app/Http/Requests/ReportFilterRequest.php",
+    "selected_phase": "P11",
+    "source_archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+    "sha256": "dc216252c968202d3fcd433f6751dabdf0fb4f7dfe454a19c32caf357a630b41",
+    "variants": [
+      {
+        "phase": "P11",
+        "archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+        "sha256": "dc216252c968202d3fcd433f6751dabdf0fb4f7dfe454a19c32caf357a630b41"
+      }
+    ]
+  },
+  {
+    "path": "database/seeders/OperationalReportPermissionSeeder.php",
+    "selected_phase": "P11",
+    "source_archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+    "sha256": "733e4ced8e49977de75842014006f48a5e6954ecff5d5e4e75e275c9db6cc4d2",
+    "variants": [
+      {
+        "phase": "P11",
+        "archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+        "sha256": "733e4ced8e49977de75842014006f48a5e6954ecff5d5e4e75e275c9db6cc4d2"
+      }
+    ]
+  },
+  {
+    "path": "resources/js/types/reports.ts",
+    "selected_phase": "P11",
+    "source_archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+    "sha256": "92a3d9e4c7da846986f646bbb9b693a6f56950653973803dd20c84331f0ba9c6",
+    "variants": [
+      {
+        "phase": "P11",
+        "archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+        "sha256": "92a3d9e4c7da846986f646bbb9b693a6f56950653973803dd20c84331f0ba9c6"
+      }
+    ]
+  },
+  {
+    "path": "resources/js/pages/Reports/Dashboard.tsx",
+    "selected_phase": "P11",
+    "source_archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+    "sha256": "8cf90d82dd9431b0588cbb9a9bf8befe9e4eee54ac6ca14732301522215ebc6e",
+    "variants": [
+      {
+        "phase": "P11",
+        "archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+        "sha256": "8cf90d82dd9431b0588cbb9a9bf8befe9e4eee54ac6ca14732301522215ebc6e"
+      }
+    ]
+  },
+  {
+    "path": "resources/js/pages/Reports/Show.tsx",
+    "selected_phase": "P11",
+    "source_archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+    "sha256": "38545c88956f21cc73368d9e9c94b605d3fce4574c80650fa17745c29e3b55ab",
+    "variants": [
+      {
+        "phase": "P11",
+        "archive": "EV_DMS_P11_Reports_Analytics_Source.zip",
+        "sha256": "38545c88956f21cc73368d9e9c94b605d3fce4574c80650fa17745c29e3b55ab"
+      }
+    ]
+  },
+  {
+    "path": "docs/phase-readmes/P12-README.md",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "2ccab9418ba6b908c774ca854346629dad68fce02954b2edfc8703dc40107295",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "2ccab9418ba6b908c774ca854346629dad68fce02954b2edfc8703dc40107295"
+      }
+    ]
+  },
+  {
+    "path": "docs/P12-IMPLEMENTATION-STATUS.md",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "f575b0b3b9b9a725a2facd035faac14d31cc34556a24fc31ee761df9fd10e909",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "f575b0b3b9b9a725a2facd035faac14d31cc34556a24fc31ee761df9fd10e909"
+      }
+    ]
+  },
+  {
+    "path": "docs/P12-INTEGRATION-GATES.md",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "2a615d6a29bac9641b80729518aeeb0bcb5a724e5b09b6322eb5509b40add6e3",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "2a615d6a29bac9641b80729518aeeb0bcb5a724e5b09b6322eb5509b40add6e3"
+      }
+    ]
+  },
+  {
+    "path": "docs/ARCHITECTURE-LOCK.md",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "24394b742fffc61e7c77018c55e63350fdde01918dd290f1e9b86fdf81b3c9b0",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "24394b742fffc61e7c77018c55e63350fdde01918dd290f1e9b86fdf81b3c9b0"
+      }
+    ]
+  },
+  {
+    "path": "docs/FRONTEND-COMPLETENESS-MATRIX.md",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "8a05745113f86f994e5d2396a6bc27f44d41f7961e969a4592b0cc99383ab622",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "8a05745113f86f994e5d2396a6bc27f44d41f7961e969a4592b0cc99383ab622"
+      }
+    ]
+  },
+  {
+    "path": "resources/js/layouts/app-layout.tsx",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "68e1d44e19d7eef2925f10d71da2ed063cea85e03c2c2d23480f77bce4f676e1",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "68e1d44e19d7eef2925f10d71da2ed063cea85e03c2c2d23480f77bce4f676e1"
+      }
+    ]
+  },
+  {
+    "path": "resources/js/types/navigation.ts",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "ef9aba1b66fd302ef3aabcd15d9743abda787654c328c19a3351751c5401878c",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "ef9aba1b66fd302ef3aabcd15d9743abda787654c328c19a3351751c5401878c"
+      }
+    ]
+  },
+  {
+    "path": "resources/js/pages/Support/Tickets/Index.tsx",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "9201ff0e0506b5feacf67e3fbef793c96f98c8dd07509bba26d555f12b205c97",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "9201ff0e0506b5feacf67e3fbef793c96f98c8dd07509bba26d555f12b205c97"
+      }
+    ]
+  },
+  {
+    "path": "resources/js/pages/Service/Reminders/Index.tsx",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "d194d25d89717617058e695576ab67ed8b8fe63e96c84ad232e2219c7ec2d082",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "d194d25d89717617058e695576ab67ed8b8fe63e96c84ad232e2219c7ec2d082"
+      }
+    ]
+  },
+  {
+    "path": "resources/js/pages/Customers/Feedback/Index.tsx",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "94119eab7d7d8405c308f841270dc95ada98ad66729037cb1fa93c1842445d6f",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "94119eab7d7d8405c308f841270dc95ada98ad66729037cb1fa93c1842445d6f"
+      }
+    ]
+  },
+  {
+    "path": "resources/js/components/app/page-header.tsx",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "254b3781a0b47e0262399899492130342218e2b252f90edd107d82432d67fd5d",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "254b3781a0b47e0262399899492130342218e2b252f90edd107d82432d67fd5d"
+      }
+    ]
+  },
+  {
+    "path": "resources/js/components/app/status-badge.tsx",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "ed2f1e97e5482c1703c26a79a58c1cb34cf01c45f7fdaead82afbc282c5a2fe8",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "ed2f1e97e5482c1703c26a79a58c1cb34cf01c45f7fdaead82afbc282c5a2fe8"
+      }
+    ]
+  },
+  {
+    "path": "resources/js/components/app/app-navigation.tsx",
+    "selected_phase": "P12",
+    "source_archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+    "sha256": "b62c24aaa96d8193920f115381441b4f9d4b5ca7217a39af887a00417a45fb77",
+    "variants": [
+      {
+        "phase": "P12",
+        "archive": "EV_DMS_P12_Fullstack_Laravel_Inertia_React_Source.zip",
+        "sha256": "b62c24aaa96d8193920f115381441b4f9d4b5ca7217a39af887a00417a45fb77"
+      }
+    ]
+  }
+]

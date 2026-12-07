@@ -1,0 +1,25 @@
+{
+  "package": "EV DMS P12.11 \u2014 Warranty & EV Component Lifecycle",
+  "includes": "Consolidated P0\u2013P12.11 source workspace",
+  "validation": {
+    "php_files_linted": 198,
+    "php_syntax_errors": 0,
+    "tsx_ts_files_syntax_checked": 49,
+    "tsx_ts_syntax_diagnostics": 0,
+    "inertia_render_targets": 41,
+    "missing_inertia_pages": [],
+    "pest_executable_present": false,
+    "composer_json_present": false,
+    "node_modules_present": false
+  },
+  "not_production_certified": true,
+  "limitations": [
+    "No complete composer.json or Laravel bootstrap/configuration scaffold in this workspace",
+    "Composer dependencies and frontend node_modules are not installed",
+    "MySQL migrations and database integration were not executed",
+    "Pest tests were not executed",
+    "TypeScript full typecheck and Vite production build were not executed",
+    "Browser and end-to-end tests were not executed",
+    "Malware scanning and OEM portal integration are not implemented"
+  ]
+}

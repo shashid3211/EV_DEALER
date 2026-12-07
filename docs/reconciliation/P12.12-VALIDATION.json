@@ -1,0 +1,15 @@
+{
+  "milestone": "P12.12 Customer Support, Communications, Reminders & Feedback",
+  "php_files_linted": 209,
+  "php_syntax_errors": 0,
+  "php_errors": [],
+  "tsx_files_syntax_checked": 47,
+  "tsx_syntax_error_files": 0,
+  "tsx_errors": [],
+  "full_typescript_typecheck": "not run; dependencies/node_modules not installed",
+  "laravel_boot": "not run; complete Laravel application scaffold/dependencies unavailable",
+  "mysql_migrations": "not run",
+  "pest_tests": "not run",
+  "browser_e2e": "not run",
+  "production_certified": false
+}

@@ -1,0 +1,22 @@
+<?php
+
+use App\Http\Controllers\CatalogueController;
+use App\Http\Controllers\MasterDataController;
+use App\Http\Controllers\VehicleController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/catalogue', [CatalogueController::class, 'index'])->middleware('can:catalogue.view')->name('catalogue.index');
+    Route::post('/catalogue/brands', [CatalogueController::class, 'storeBrand'])->middleware('can:catalogue.manage')->name('catalogue.brands.store');
+    Route::post('/catalogue/models', [CatalogueController::class, 'storeModel'])->middleware('can:catalogue.manage')->name('catalogue.models.store');
+    Route::post('/catalogue/variants', [CatalogueController::class, 'storeVariant'])->middleware('can:catalogue.manage')->name('catalogue.variants.store');
+    Route::patch('/catalogue/brands/{brand}/deactivate', [CatalogueController::class, 'deactivateBrand'])->middleware('can:catalogue.manage')->name('catalogue.brands.deactivate');
+    Route::patch('/catalogue/variants/{variant}/deactivate', [CatalogueController::class, 'deactivateVariant'])->middleware('can:catalogue.manage')->name('catalogue.variants.deactivate');
+
+    Route::get('/vehicles', [VehicleController::class, 'index'])->middleware('can:vehicles.view')->name('vehicles.index');
+    Route::post('/vehicles', [VehicleController::class, 'store'])->middleware('can:vehicles.create')->name('vehicles.store');
+
+    Route::get('/settings/master-data', [MasterDataController::class, 'index'])->middleware('can:settings.manage')->name('settings.master-data.index');
+    Route::post('/settings/master-data', [MasterDataController::class, 'store'])->middleware('can:settings.manage')->name('settings.master-data.store');
+    Route::patch('/settings/master-data/{type}/{id}/deactivate', [MasterDataController::class, 'deactivate'])->middleware('can:settings.manage')->name('settings.master-data.deactivate');
+});

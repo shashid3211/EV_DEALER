@@ -1,0 +1,99 @@
+<?php
+namespace App\Http\Controllers;
+
+use App\Models\PartStockBalance;
+use App\Models\PartStockCount;
+use App\Models\PartStockMovement;
+use App\Models\SparePart;
+use App\Services\AuditLogger;
+use App\Services\DocumentNumberService;
+use App\Services\SparePartInventoryService;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class PartStockCountController extends Controller
+{
+    public function store(Request $request, DocumentNumberService $numbers, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('parts.stock-counts.manage'), 403);
+        $data = $request->validate([
+            'part_location_id' => ['required', 'exists:part_locations,id'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ]);
+        $count = PartStockCount::create([
+            'count_number' => $numbers->next('part_stock_count', 'PSC-'),
+            'part_location_id' => $data['part_location_id'],
+            'status' => 'counting', 'counted_by' => $request->user()->id,
+            'notes' => $data['notes'] ?? null,
+        ]);
+        $balances = PartStockBalance::where('part_location_id', $count->part_location_id)->get();
+        foreach ($balances as $balance) {
+            $count->lines()->create([
+                'spare_part_id' => $balance->spare_part_id, 'part_bin_id' => $balance->part_bin_id,
+                'system_quantity' => $balance->quantity_on_hand,
+                'counted_quantity' => null, 'variance_quantity' => null,
+            ]);
+        }
+        $audit->record('part_stock_count.created', $count, [], $count->toArray());
+        return back()->with('success', "Stock count {$count->count_number} opened.");
+    }
+
+    public function show(Request $request, PartStockCount $count): \Inertia\Response
+    {
+        abort_unless($request->user()->can('parts.stock-counts.manage'), 403);
+        return \Inertia\Inertia::render('Parts/Operations/StockCount', [
+            'count' => $count->load(['location', 'lines.sparePart:id,sku,name']),
+        ]);
+    }
+
+    public function recordLines(Request $request, PartStockCount $count)
+    {
+        abort_unless($request->user()->can('parts.stock-counts.manage'), 403);
+        abort_unless($count->status === 'counting', 422);
+        $data = $request->validate([
+            'lines' => ['required', 'array', 'min:1'],
+            'lines.*.id' => ['required', 'integer'],
+            'lines.*.counted_quantity' => ['required', 'numeric', 'min:0'],
+            'lines.*.notes' => ['nullable', 'string', 'max:500'],
+        ]);
+        DB::transaction(function () use ($count, $data) {
+            foreach ($data['lines'] as $row) {
+                $line = $count->lines()->lockForUpdate()->findOrFail($row['id']);
+                $line->update([
+                    'counted_quantity' => $row['counted_quantity'],
+                    'variance_quantity' => (float) $row['counted_quantity'] - (float) $line->system_quantity,
+                    'notes' => $row['notes'] ?? null,
+                ]);
+            }
+        });
+        return back()->with('success', 'Physical count quantities saved.');
+    }
+
+    public function approve(Request $request, PartStockCount $count, AuditLogger $audit, SparePartInventoryService $inventory)
+    {
+        abort_unless($request->user()->can('parts.stock-counts.approve'), 403);
+        DB::transaction(function () use ($request, $count, $audit, $inventory) {
+            $locked = PartStockCount::with('lines')->lockForUpdate()->findOrFail($count->id);
+            abort_unless($locked->status === 'counting', 422);
+            abort_if($locked->lines->contains(fn ($line) => $line->counted_quantity === null), 422,
+                'Every stock count line must be counted.');
+            foreach ($locked->lines as $line) {
+                SparePart::query()->lockForUpdate()->findOrFail($line->spare_part_id);
+                $variance = (float) $line->variance_quantity;
+                if ($variance == 0.0) continue;
+                $inventory->move(
+                    (int) $line->spare_part_id,
+                    (int) $locked->part_location_id,
+                    $line->part_bin_id ? (int) $line->part_bin_id : null,
+                    $variance,
+                    'stocktake_adjustment', (int) $request->user()->id,
+                    PartStockCount::class, (int) $locked->id,
+                    null, 'Approved physical stock count variance',
+                );
+            }
+            $locked->update(['status' => 'approved', 'approved_by' => $request->user()->id, 'approved_at' => now()]);
+            $audit->record('part_stock_count.approved', $locked, ['status' => 'counting'], ['status' => 'approved']);
+        });
+        return back()->with('success', 'Stock count approved and variances posted.');
+    }
+}

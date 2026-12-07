@@ -1,0 +1,20 @@
+<?php
+
+use App\Http\Controllers\BookingController;
+use App\Http\Controllers\QuotationController;
+use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth'])->group(function () {
+    Route::get('/sales/quotations', [QuotationController::class, 'index'])->middleware('can:sales.view')->name('quotations.index');
+    Route::post('/sales/quotations', [QuotationController::class, 'store'])->middleware('can:sales.create')->name('quotations.store');
+    Route::get('/sales/quotations/{quotation}', [QuotationController::class, 'show'])->middleware('can:sales.view')->name('quotations.show');
+    Route::patch('/sales/quotations/{quotation}/submit', [QuotationController::class, 'submitForApproval'])->middleware('can:sales.create')->name('quotations.submit');
+    Route::patch('/sales/quotations/{quotation}/approve', [QuotationController::class, 'approve'])->middleware('can:sales.discount.approve')->name('quotations.approve');
+
+    Route::get('/sales/bookings', [BookingController::class, 'index'])->middleware('can:sales.view')->name('bookings.index');
+    Route::post('/sales/bookings', [BookingController::class, 'store'])->middleware('can:sales.create')->name('bookings.store');
+    Route::get('/sales/bookings/{booking}', [BookingController::class, 'show'])->middleware('can:sales.view')->name('bookings.show');
+    Route::patch('/sales/bookings/{booking}/allocate', [BookingController::class, 'allocate'])->middleware('can:sales.allocate')->name('bookings.allocate');
+    Route::patch('/sales/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->middleware('can:sales.cancel')->name('bookings.cancel');
+    Route::post('/sales/bookings/{booking}/sales-order', [BookingController::class, 'convertToSalesOrder'])->middleware('can:sales.create')->name('bookings.sales-order');
+});

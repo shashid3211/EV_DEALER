@@ -1,0 +1,45 @@
+{
+  "milestone": "P12.15",
+  "name": "Application Bootstrap and Authentication Foundation",
+  "workspace": "EV_DMS_P12_12_Customer_Support_Workspace",
+  "validation": {
+    "php_lint": {
+      "status": "passed",
+      "files": 240,
+      "syntax_errors": 0
+    },
+    "composer_json": "passed",
+    "package_json": "passed",
+    "phpunit_xml": "passed",
+    "zip_integrity": "pending",
+    "composer_dependency_resolution": "not_run_composer_unavailable",
+    "laravel_boot": "not_run_dependencies_not_installed",
+    "route_registration": "not_run_dependencies_not_installed",
+    "mysql_migrations": "not_run_no_mysql_runtime",
+    "pest_tests": "not_run_dependencies_not_installed",
+    "typescript_typecheck": "not_run_dependencies_not_installed",
+    "vite_build": "not_run_dependencies_not_installed",
+    "browser_e2e": "not_run",
+    "tsx_transpile": {
+      "status": "passed",
+      "files": 54,
+      "syntax_errors": 0
+    }
+  },
+  "environment_blockers": [
+    "Composer is not installed in the build environment.",
+    "No vendor directory or node_modules directory is present.",
+    "No MySQL service or credentials are configured."
+  ],
+  "known_integration_gates": [
+    "Existing migration files share timestamp prefixes; exact filename sorting is deterministic but full dependency-aware ordering and clean MySQL execution remain to be proven.",
+    "Inertia Laravel 3 and React adapter compatibility is unresolved until Composer/npm dependency resolution and build.",
+    "Password reset, account recovery, user administration, session revocation and email verification remain incomplete.",
+    "Business workflow modules are not certified by this bootstrap milestone."
+  ],
+  "notes": [
+    "Operational routes remain behind auth middleware. The verified middleware was removed until a complete email verification workflow exists.",
+    "Initial Owner provisioning requires EVDMS_OWNER_EMAIL and EVDMS_OWNER_PASSWORD; no insecure default password is provided.",
+    "No finance/accounting module was added."
+  ]
+}

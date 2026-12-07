@@ -1,0 +1,20 @@
+{
+  "milestone": "P12.13 Notification Delivery Engine",
+  "php_files_linted": 227,
+  "php_syntax_error_count": 0,
+  "php_errors": [],
+  "tsx_files_syntax_checked": 51,
+  "tsx_syntax_error_count": 0,
+  "tsx_errors": [],
+  "new_feature_tests_added": 1,
+  "full_typescript_typecheck": "not run; node_modules are not installed",
+  "vite_production_build": "not run; node_modules are not installed",
+  "laravel_boot_and_route_registration": "not run; artisan and composer.json are absent from this source workspace",
+  "mysql_migrations": "not run; no Laravel runtime/database test environment is present",
+  "pest_tests": "not run; artisan/phpunit.xml are absent",
+  "browser_e2e": "not run",
+  "production_provider_certification": false,
+  "provider_notes": "Email uses Laravel Mail; SMS and WhatsApp use a generic configurable bearer-token JSON HTTP adapter, not a vendor-certified integration.",
+  "migration_file_count": 18,
+  "application_ready_for_local_installation": false
+}

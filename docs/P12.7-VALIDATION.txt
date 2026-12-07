@@ -1,0 +1,7 @@
+P12.7 static validation
+Date: 2026-12-04
+PHP lint: 142 PHP files checked; no syntax errors.
+Frontend review: procurement and inventory pages mapped to existing controller routes and request field names.
+TypeScript: NOT RUN (node_modules absent).
+Vite production build: NOT RUN (node_modules absent).
+Pest / MySQL migrations / browser tests: NOT RUN (application dependencies and configured MySQL environment absent).

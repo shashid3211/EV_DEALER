@@ -1,0 +1,122 @@
+[
+  {
+    "sequence": 0,
+    "original_filename": "2026_12_04_000000_create_users_and_auth_tables.php",
+    "ordered_filename": "2026_12_04_000000_create_users_and_auth_tables.php",
+    "purpose": "create_users_and_auth_tables.php"
+  },
+  {
+    "sequence": 1,
+    "original_filename": "2026_12_04_000000_500000_create_permission_tables.php",
+    "ordered_filename": "2026_12_04_000001_500000_create_permission_tables.php",
+    "purpose": "500000_create_permission_tables.php"
+  },
+  {
+    "sequence": 2,
+    "original_filename": "2026_12_04_000001_create_dealership_foundation_tables.php",
+    "ordered_filename": "2026_12_04_000002_create_dealership_foundation_tables.php",
+    "purpose": "create_dealership_foundation_tables.php"
+  },
+  {
+    "sequence": 3,
+    "original_filename": "2026_12_04_000002_create_operational_master_and_procurement_tables.php",
+    "ordered_filename": "2026_12_04_000003_create_operational_master_and_procurement_tables.php",
+    "purpose": "create_operational_master_and_procurement_tables.php"
+  },
+  {
+    "sequence": 4,
+    "original_filename": "2026_12_04_000002_500000_create_missing_catalogue_masters.php",
+    "ordered_filename": "2026_12_04_000004_500000_create_missing_catalogue_masters.php",
+    "purpose": "500000_create_missing_catalogue_masters.php"
+  },
+  {
+    "sequence": 5,
+    "original_filename": "2026_12_04_000003_create_crm_test_ride_tables.php",
+    "ordered_filename": "2026_12_04_000005_create_crm_test_ride_tables.php",
+    "purpose": "create_crm_test_ride_tables.php"
+  },
+  {
+    "sequence": 6,
+    "original_filename": "2026_12_04_000004_create_goods_receipts_and_inventory_control.php",
+    "ordered_filename": "2026_12_04_000006_create_goods_receipts_and_inventory_control.php",
+    "purpose": "create_goods_receipts_and_inventory_control.php"
+  },
+  {
+    "sequence": 7,
+    "original_filename": "2026_12_04_000005_create_sales_booking_tables.php",
+    "ordered_filename": "2026_12_04_000007_create_sales_booking_tables.php",
+    "purpose": "create_sales_booking_tables.php"
+  },
+  {
+    "sequence": 8,
+    "original_filename": "2026_12_04_000006_create_pdi_invoice_delivery_tables.php",
+    "ordered_filename": "2026_12_04_000008_create_pdi_invoice_delivery_tables.php",
+    "purpose": "create_pdi_invoice_delivery_tables.php"
+  },
+  {
+    "sequence": 9,
+    "original_filename": "2026_12_04_000007_create_service_workshop_tables.php",
+    "ordered_filename": "2026_12_04_000009_create_service_workshop_tables.php",
+    "purpose": "create_service_workshop_tables.php"
+  },
+  {
+    "sequence": 10,
+    "original_filename": "2026_12_04_000008_create_warranty_component_lifecycle_tables.php",
+    "ordered_filename": "2026_12_04_000010_create_warranty_component_lifecycle_tables.php",
+    "purpose": "create_warranty_component_lifecycle_tables.php"
+  },
+  {
+    "sequence": 11,
+    "original_filename": "2026_12_04_000009_create_parts_inventory_control_tables.php",
+    "ordered_filename": "2026_12_04_000011_create_parts_inventory_control_tables.php",
+    "purpose": "create_parts_inventory_control_tables.php"
+  },
+  {
+    "sequence": 12,
+    "original_filename": "2026_12_04_000009_900000_fix_part_stock_balance_nullable_unique.php",
+    "ordered_filename": "2026_12_04_000012_900000_fix_part_stock_balance_nullable_unique.php",
+    "purpose": "900000_fix_part_stock_balance_nullable_unique.php"
+  },
+  {
+    "sequence": 13,
+    "original_filename": "2026_12_04_000010_add_spare_part_procurement_and_receipts.php",
+    "ordered_filename": "2026_12_04_000013_add_spare_part_procurement_and_receipts.php",
+    "purpose": "add_spare_part_procurement_and_receipts.php"
+  },
+  {
+    "sequence": 14,
+    "original_filename": "2026_12_04_000010_create_customer_support_experience_tables.php",
+    "ordered_filename": "2026_12_04_000014_create_customer_support_experience_tables.php",
+    "purpose": "create_customer_support_experience_tables.php"
+  },
+  {
+    "sequence": 15,
+    "original_filename": "2026_12_04_000011_add_part_reservation_issue_tracking.php",
+    "ordered_filename": "2026_12_04_000015_add_part_reservation_issue_tracking.php",
+    "purpose": "add_part_reservation_issue_tracking.php"
+  },
+  {
+    "sequence": 16,
+    "original_filename": "2026_12_04_000012_add_bin_aware_part_transfer_lines.php",
+    "ordered_filename": "2026_12_04_000016_add_bin_aware_part_transfer_lines.php",
+    "purpose": "add_bin_aware_part_transfer_lines.php"
+  },
+  {
+    "sequence": 17,
+    "original_filename": "2026_12_04_000012_add_notification_delivery_and_consent.php",
+    "ordered_filename": "2026_12_04_000017_add_notification_delivery_and_consent.php",
+    "purpose": "add_notification_delivery_and_consent.php"
+  },
+  {
+    "sequence": 18,
+    "original_filename": "2026_12_04_000012_add_odometer_to_warranty_claims.php",
+    "ordered_filename": "2026_12_04_000018_add_odometer_to_warranty_claims.php",
+    "purpose": "add_odometer_to_warranty_claims.php"
+  },
+  {
+    "sequence": 19,
+    "original_filename": "2026_12_04_000013_create_notification_queue_infrastructure.php",
+    "ordered_filename": "2026_12_04_000019_create_notification_queue_infrastructure.php",
+    "purpose": "create_notification_queue_infrastructure.php"
+  }
+]

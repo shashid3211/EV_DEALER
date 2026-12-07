@@ -1,0 +1,21 @@
+{
+  "milestone": "P12.10",
+  "scope": "Service and workshop frontend workflows with vehicle lifecycle integrity fixes",
+  "php_lint": {
+    "status": "passed",
+    "files_checked": 189,
+    "syntax_errors": 0
+  },
+  "typescript_tsx_syntax": {
+    "status": "passed",
+    "files_checked": 48,
+    "syntax_diagnostics": 0
+  },
+  "laravel_boot": "not_run_vendor_dependencies_absent",
+  "mysql_migrations": "not_run",
+  "pest_tests": "not_run",
+  "typescript_typecheck": "blocked_vite_client_and_project_dependencies_absent",
+  "vite_build": "not_run",
+  "browser_tests": "not_run",
+  "production_certification": false
+}

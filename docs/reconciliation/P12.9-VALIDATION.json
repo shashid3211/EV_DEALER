@@ -1,0 +1,10 @@
+{
+  "milestone": "P12.9",
+  "php_files_linted": 194,
+  "php_syntax_errors": 0,
+  "typescript_check": "blocked: vite/client type definitions unavailable; node_modules not installed",
+  "mysql_migrations": "not run",
+  "pest_tests": "not run",
+  "browser_tests": "not run",
+  "production_certification": false
+}

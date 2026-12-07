@@ -1,0 +1,82 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Colour;
+use App\Models\PaymentMethod;
+use App\Models\ServiceCategory;
+use App\Models\StockLocation;
+use App\Services\AuditLogger;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
+use Inertia\Inertia;
+use Inertia\Response;
+
+class MasterDataController extends Controller
+{
+    public function index(Request $request): Response
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+
+        return Inertia::render('Settings/MasterData/Index', [
+            'stockLocations' => StockLocation::orderBy('name')->get(),
+            'colours' => Colour::orderBy('name')->get(),
+            'serviceCategories' => ServiceCategory::orderBy('name')->get(),
+            'paymentMethods' => PaymentMethod::orderBy('name')->get(),
+        ]);
+    }
+
+    public function store(Request $request, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+
+        $data = $request->validate([
+            'type' => ['required', Rule::in(['stock_location', 'colour', 'service_category', 'payment_method'])],
+            'name' => ['required', 'string', 'max:120'],
+            'code' => ['required', 'alpha_dash', 'max:30'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'hex_code' => ['nullable', 'regex:/^#[0-9A-Fa-f]{6}$/'],
+            'default_labour_rate' => ['nullable', 'numeric', 'min:0'],
+            'requires_reference' => ['nullable', 'boolean'],
+        ]);
+
+        $model = match ($data['type']) {
+            'stock_location' => StockLocation::class,
+            'colour' => Colour::class,
+            'service_category' => ServiceCategory::class,
+            'payment_method' => PaymentMethod::class,
+        };
+
+        $payload = match ($data['type']) {
+            'stock_location' => ['name' => $data['name'], 'code' => $data['code'], 'address' => $data['description'] ?? null],
+            'colour' => ['name' => $data['name'], 'code' => $data['code'], 'hex_code' => $data['hex_code'] ?? null],
+            'service_category' => ['name' => $data['name'], 'code' => $data['code'], 'description' => $data['description'] ?? null, 'default_labour_rate' => $data['default_labour_rate'] ?? 0],
+            'payment_method' => ['name' => $data['name'], 'code' => $data['code'], 'requires_reference' => $data['requires_reference'] ?? false],
+        };
+
+        $record = $model::create($payload + ['is_active' => true]);
+        $audit->record('master_data.created', $record, [], $record->toArray());
+
+        return back()->with('success', 'Master record created.');
+    }
+
+    public function deactivate(Request $request, string $type, int $id, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+
+        $model = match ($type) {
+            'stock-location' => StockLocation::class,
+            'colour' => Colour::class,
+            'service-category' => ServiceCategory::class,
+            'payment-method' => PaymentMethod::class,
+            default => abort(404),
+        };
+
+        $record = $model::findOrFail($id);
+        $old = $record->only(['is_active']);
+        $record->update(['is_active' => false]);
+        $audit->record('master_data.deactivated', $record, $old, $record->only(['is_active']));
+
+        return back()->with('success', 'Master record deactivated.');
+    }
+}
