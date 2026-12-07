@@ -7,6 +7,7 @@ use App\Models\VehicleVariant;
 use App\Models\StockLocation;
 use App\Models\Vehicle;
 use App\Models\VehicleMovement;
+use App\Models\Colour;
 use Spatie\Permission\Models\Permission;
 
 it('registers a serialized vehicle and records its initial stock movement', function () {
@@ -226,4 +227,70 @@ it('rejects transfer to the current or an inactive stock location', function () 
 
     $this->assertDatabaseHas('vehicles', ['id' => $vehicle->id, 'stock_location_id' => $source->id]);
     $this->assertDatabaseMissing('vehicle_movements', ['vehicle_id' => $vehicle->id, 'movement_type' => 'stock_transfer']);
+});
+
+it('updates editable vehicle details without changing serialized identity or stock location', function () {
+    $permission = Permission::findOrCreate('vehicles.update', 'web');
+    $user = User::factory()->create();
+    $user->givePermissionTo($permission);
+
+    $brand = Brand::create(['name' => 'Edit Brand', 'code' => 'EDIT']);
+    $model = VehicleModel::create([
+        'brand_id' => $brand->id, 'name' => 'Edit Model', 'code' => 'EDIT-MODEL',
+        'vehicle_type' => 'electric_two_wheeler',
+    ]);
+    $variant = VehicleVariant::create([
+        'vehicle_model_id' => $model->id, 'name' => 'Edit Variant', 'code' => 'EDIT-V',
+    ]);
+    $location = StockLocation::create(['name' => 'Edit Location', 'code' => 'EDIT-LOC', 'location_type' => 'warehouse']);
+    $colour = Colour::create(['name' => 'Blue', 'code' => 'BLUE', 'hex_code' => '#0000FF', 'is_active' => true]);
+    $vehicle = Vehicle::create([
+        'vehicle_variant_id' => $variant->id, 'stock_location_id' => $location->id,
+        'chassis_number' => 'EDIT-CHASSIS-001', 'vin' => 'EDIT-VIN-001',
+        'status' => 'in_stock',
+    ]);
+
+    $this->actingAs($user)->put(route('vehicles.update', $vehicle), [
+        'colour_id' => $colour->id,
+        'motor_serial_number' => 'MOTOR-EDIT-001',
+        'manufacturing_month' => 7,
+        'manufacturing_year' => 2026,
+        'purchase_date' => '2026-12-01',
+        'purchase_cost' => '125000.00',
+        'notes' => 'Verified vehicle record',
+    ])->assertRedirect();
+
+    $this->assertDatabaseHas('vehicles', [
+        'id' => $vehicle->id,
+        'chassis_number' => 'EDIT-CHASSIS-001',
+        'vin' => 'EDIT-VIN-001',
+        'stock_location_id' => $location->id,
+        'colour_id' => $colour->id,
+        'motor_serial_number' => 'MOTOR-EDIT-001',
+        'manufacturing_month' => 7,
+        'manufacturing_year' => 2026,
+        'purchase_cost' => '125000.00',
+    ]);
+    $this->assertDatabaseHas('audit_logs', [
+        'event' => 'vehicle.updated',
+        'auditable_id' => $vehicle->id,
+    ]);
+});
+
+it('forbids vehicle detail updates without vehicles update permission', function () {
+    $user = User::factory()->create();
+    $vehicle = Vehicle::create([
+        'vehicle_variant_id' => VehicleVariant::query()->value('id'),
+        'chassis_number' => 'EDIT-FORBIDDEN-001',
+        'status' => 'in_stock',
+    ]);
+
+    $this->actingAs($user)->put(route('vehicles.update', $vehicle), [
+        'notes' => 'Unauthorized change attempt',
+    ])->assertForbidden();
+
+    $this->assertDatabaseHas('vehicles', [
+        'id' => $vehicle->id,
+        'chassis_number' => 'EDIT-FORBIDDEN-001',
+    ]);
 });
