@@ -10,13 +10,13 @@
 - Repair start and customer-visible/internal progress updates.
 - QC submission, pass or rework decision.
 - Spare-part issue through the P9 location/bin ledger, with stock movement traceability.
-- Full issue reversal to the original location/bin, blocked after QC/invoicing and protected against duplicate reversal.
+- Partial/full issue returns to the original location/bin, with cumulative returned quantity, remaining-quantity validation, stock movement traceability, audit records and QC/invoice state restrictions.
 - Service invoice issuance only after QC pass and approved estimate.
 - Service invoice receipts and outstanding balance update under row lock.
 - Role permission declarations and document sequences.
 
 ## Explicitly incomplete
-- Partial returns, quantity-specific return records, approval controls and financial/cost reconciliation remain incomplete. The current reversal action returns the full original issue quantity only.
+- Return approval controls, return condition/disposition, and financial/cost reconciliation remain incomplete.
 - Labour catalogue CRUD, labour time clock, warranty-covered labour, service packages,
   periodic maintenance schedule, free-service entitlement and OEM labour standards.
 - Customer-facing estimate acceptance link/OTP/signature and immutable approval evidence.
