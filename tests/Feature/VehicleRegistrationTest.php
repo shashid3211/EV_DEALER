@@ -195,3 +195,35 @@ it('rejects vehicle transfer for users without the move permission', function ()
         'reason' => 'No permission transfer attempt',
     ])->assertForbidden();
 });
+
+it('rejects transfer to the current or an inactive stock location', function () {
+    $move = Permission::findOrCreate('vehicles.move', 'web');
+    $user = User::factory()->create();
+    $user->givePermissionTo($move);
+
+    $brand = Brand::create(['name' => 'Location Guard Brand', 'code' => 'LOC-GUARD']);
+    $model = VehicleModel::create([
+        'brand_id' => $brand->id, 'name' => 'Location Guard Model', 'code' => 'LOC-GUARD-MODEL',
+        'vehicle_type' => 'electric_two_wheeler',
+    ]);
+    $variant = VehicleVariant::create([
+        'vehicle_model_id' => $model->id, 'name' => 'Location Guard Variant', 'code' => 'LOC-GUARD-V',
+    ]);
+    $source = StockLocation::create(['name' => 'Guard Source', 'code' => 'GUARD-SRC', 'location_type' => 'warehouse']);
+    $inactive = StockLocation::create(['name' => 'Inactive Destination', 'code' => 'GUARD-INACTIVE', 'location_type' => 'warehouse', 'is_active' => false]);
+    $vehicle = Vehicle::create([
+        'vehicle_variant_id' => $variant->id, 'stock_location_id' => $source->id,
+        'chassis_number' => 'GUARD-CHASSIS-001', 'status' => 'in_stock',
+    ]);
+
+    $this->actingAs($user)->post(route('vehicles.transfer', $vehicle), [
+        'destination_location_id' => $source->id, 'reason' => 'Attempt same location transfer',
+    ])->assertSessionHasErrors('destination_location_id');
+
+    $this->post(route('vehicles.transfer', $vehicle), [
+        'destination_location_id' => $inactive->id, 'reason' => 'Attempt inactive destination',
+    ])->assertSessionHasErrors('destination_location_id');
+
+    $this->assertDatabaseHas('vehicles', ['id' => $vehicle->id, 'stock_location_id' => $source->id]);
+    $this->assertDatabaseMissing('vehicle_movements', ['vehicle_id' => $vehicle->id, 'movement_type' => 'stock_transfer']);
+});
