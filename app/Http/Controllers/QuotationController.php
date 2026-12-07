@@ -3,7 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreQuotationRequest;
-use App\Models\Quotation;\nuse App\Models\QuotationCatalogueItem;
+use App\Models\Quotation;
+use App\Models\QuotationCatalogueItem;
 use App\Models\Customer;
 use App\Models\VehicleVariant;
 use App\Services\AuditLogger;
@@ -38,7 +39,8 @@ class QuotationController extends Controller
             'quotations' => $quotations,
             'filters' => $request->only('status', 'search'),
             'customers' => Customer::query()->where('is_active', true)->orderBy('first_name')->limit(500)->get(['id', 'first_name', 'last_name', 'business_name', 'phone']),
-            'variants' => VehicleVariant::query()->with('vehicleModel.brand')->where('is_active', true)->orderBy('name')->get(['id', 'vehicle_model_id', 'name', 'code', 'ex_showroom_price']),\n            'quotationItems' => QuotationCatalogueItem::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'description', 'default_unit_price', 'default_tax_rate']),
+            'variants' => VehicleVariant::query()->with('vehicleModel.brand')->where('is_active', true)->orderBy('name')->get(['id', 'vehicle_model_id', 'name', 'code', 'ex_showroom_price']),
+            'quotationItems' => QuotationCatalogueItem::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'description', 'default_unit_price', 'default_tax_rate']),
         ]);
     }
 
