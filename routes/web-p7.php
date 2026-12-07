@@ -24,7 +24,8 @@ Route::middleware(['auth'])->prefix('service')->group(function () {
     Route::patch('/job-cards/{jobCard}/qc-decision', [ServiceJobCardController::class, 'completeQc'])->middleware('can:service.job-cards.qc-approve')->name('service.job-cards.qc-decision');
     Route::patch('/job-cards/{jobCard}/close', [ServiceJobCardController::class, 'close'])->middleware('can:service.job-cards.close')->name('service.job-cards.close');
 
-    Route::post('/job-cards/{jobCard}/parts', [ServicePartConsumptionController::class, 'issue'])->middleware('can:service.parts.issue')->name('service.job-cards.parts.issue');\n    Route::post('/job-cards/{jobCard}/parts/{consumption}/reverse', [ServicePartConsumptionController::class, 'reverse'])->middleware('can:service.parts.issue')->name('service.job-cards.parts.reverse');
+    Route::post('/job-cards/{jobCard}/parts', [ServicePartConsumptionController::class, 'issue'])->middleware('can:service.parts.issue')->name('service.job-cards.parts.issue');
+    Route::post('/job-cards/{jobCard}/parts/{consumption}/reverse', [ServicePartConsumptionController::class, 'reverse'])->middleware('can:service.parts.issue')->name('service.job-cards.parts.reverse');
     Route::post('/job-cards/{jobCard}/invoice', [ServiceInvoiceController::class, 'issue'])->middleware('can:service.invoices.issue')->name('service.invoices.issue');
     Route::get('/invoices/{invoice}', [ServiceInvoiceController::class, 'show'])->middleware('can:service.invoices.view')->name('service.invoices.show');
     Route::post('/invoices/{invoice}/receipts', [ServiceInvoiceController::class, 'collect'])->middleware('can:service.invoices.collect')->name('service.invoices.collect');
