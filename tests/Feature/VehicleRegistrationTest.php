@@ -5,6 +5,7 @@ use App\Models\User;
 use App\Models\VehicleModel;
 use App\Models\VehicleVariant;
 use App\Models\StockLocation;
+use App\Models\Vehicle;
 use Spatie\Permission\Models\Permission;
 
 it('registers a serialized vehicle and records its initial stock movement', function () {
@@ -99,7 +100,7 @@ it('shows a vehicle detail page with its stock movement history', function () {
         'chassis_number' => 'DETAIL-CHASSIS-001',
     ])->assertRedirect(route('vehicles.index'));
 
-    $vehicle = App\\Models\\Vehicle::where('chassis_number', 'DETAIL-CHASSIS-001')->firstOrFail();
+    $vehicle = Vehicle::where('chassis_number', 'DETAIL-CHASSIS-001')->firstOrFail();
 
     $this->actingAs($user)->get(route('vehicles.show', $vehicle))
         ->assertOk()
