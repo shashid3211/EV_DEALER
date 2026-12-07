@@ -22,5 +22,6 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/settings/master-data', [MasterDataController::class, 'index'])->middleware('can:settings.manage')->name('settings.master-data.index');
     Route::post('/settings/master-data', [MasterDataController::class, 'store'])->middleware('can:settings.manage')->name('settings.master-data.store');
+    Route::put('/settings/master-data/{type}/{id}', [MasterDataController::class, 'update'])->middleware('can:settings.manage')->name('settings.master-data.update');
     Route::patch('/settings/master-data/{type}/{id}/deactivate', [MasterDataController::class, 'deactivate'])->middleware('can:settings.manage')->name('settings.master-data.deactivate');
 });
