@@ -23,6 +23,7 @@ class MasterDataController extends Controller
             'colours' => Colour::orderBy('name')->get(),
             'serviceCategories' => ServiceCategory::orderBy('name')->get(),
             'paymentMethods' => PaymentMethod::orderBy('name')->get(),
+            'canManage' => $request->user()->can('settings.manage'),
         ]);
     }
 
@@ -41,10 +42,10 @@ class MasterDataController extends Controller
         ]);
 
         $model = match ($data['type']) {
-            'stock_location' => StockLocation::class,
+            'stock_location', 'stock-location' => StockLocation::class,
             'colour' => Colour::class,
-            'service_category' => ServiceCategory::class,
-            'payment_method' => PaymentMethod::class,
+            'service_category', 'service-category' => ServiceCategory::class,
+            'payment_method', 'payment-method' => PaymentMethod::class,
         };
 
         $payload = match ($data['type']) {
@@ -58,6 +59,43 @@ class MasterDataController extends Controller
         $audit->record('master_data.created', $record, [], $record->toArray());
 
         return back()->with('success', 'Master record created.');
+    }
+
+    public function update(Request $request, string $type, int $id, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+
+        $model = match ($type) {
+            'stock-location' => StockLocation::class,
+            'colour' => Colour::class,
+            'service-category' => ServiceCategory::class,
+            'payment-method' => PaymentMethod::class,
+            default => abort(404),
+        };
+        $record = $model::findOrFail($id);
+
+        $rules = [
+            'name' => ['required', 'string', 'max:120'],
+            'code' => ['required', 'alpha_dash', 'max:30', Rule::unique($record->getTable(), 'code')->ignore($record->id)],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'hex_code' => ['nullable', 'regex:/^#[0-9A-Fa-f]{6}$/'],
+            'default_labour_rate' => ['nullable', 'numeric', 'min:0', 'max:999999999'],
+            'requires_reference' => ['nullable', 'boolean'],
+        ];
+        $data = $request->validate($rules);
+
+        $payload = match ($type) {
+            'stock-location' => ['name' => $data['name'], 'code' => $data['code'], 'address' => $data['description'] ?? null],
+            'colour' => ['name' => $data['name'], 'code' => $data['code'] ?: null, 'hex_code' => $data['hex_code'] ?? null],
+            'service-category' => ['name' => $data['name'], 'code' => $data['code'], 'description' => $data['description'] ?? null, 'default_labour_rate' => $data['default_labour_rate'] ?? 0],
+            'payment-method' => ['name' => $data['name'], 'code' => $data['code'], 'requires_reference' => $data['requires_reference'] ?? false],
+        };
+
+        $old = $record->only(array_keys($payload));
+        $record->update($payload);
+        $audit->record('master_data.updated', $record, $old, $record->only(array_keys($payload)));
+
+        return back()->with('success', 'Master record updated.');
     }
 
     public function deactivate(Request $request, string $type, int $id, AuditLogger $audit)
