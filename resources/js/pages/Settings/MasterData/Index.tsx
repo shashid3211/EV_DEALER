@@ -5,14 +5,14 @@ import { FormEvent, useState } from 'react';
 type RecordItem = {
   id: number; name: string; code: string; is_active: boolean;
   address?: string | null; hex_code?: string | null; description?: string | null;
-  default_labour_rate?: string | number; requires_reference?: boolean;
+  default_labour_rate?: string | number; default_unit_price?: string | number; default_tax_rate?: string | number | null; requires_reference?: boolean;
 };
 type Props = {
   stockLocations: RecordItem[]; colours: RecordItem[];
-  serviceCategories: RecordItem[]; paymentMethods: RecordItem[];
+  serviceCategories: RecordItem[]; paymentMethods: RecordItem[]; quotationItems: RecordItem[];
   canManage: boolean;
 };
-type Kind = 'stock-location' | 'colour' | 'service-category' | 'payment-method';
+type Kind = 'stock-location' | 'colour' | 'service-category' | 'payment-method' | 'quotation-item';
 type Editor = { kind: Kind; record?: RecordItem } | null;
 
 const input = 'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950';
@@ -25,6 +25,7 @@ const groups: { kind: Kind; title: string; description: string; field: keyof Pro
   { kind: 'colour', title: 'Vehicle colours', description: 'Colours available for vehicle catalogue and stock', field: 'colours' },
   { kind: 'service-category', title: 'Service categories', description: 'Workshop categories and default labour rates', field: 'serviceCategories' },
   { kind: 'payment-method', title: 'Payment methods', description: 'Payment options and reference requirements', field: 'paymentMethods' },
+  { kind: 'quotation-item', title: 'Quotation line items', description: 'Reusable descriptions and default pricing for quotation documents', field: 'quotationItems' },
 ];
 
 function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onClose: () => void }) {
@@ -36,14 +37,20 @@ function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onCl
     hex_code: r?.hex_code ?? '',
     default_labour_rate: String(r?.default_labour_rate ?? ''),
     requires_reference: Boolean(r?.requires_reference),
+    default_unit_price: String(r?.default_unit_price ?? '0'),
+    default_tax_rate: r?.default_tax_rate == null ? '' : String(r.default_tax_rate),
   });
   const title = groups.find(g => g.kind === editor.kind)?.title ?? 'Master record';
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    const url = r
-      ? `/settings/master-data/${editor.kind}/${r.id}`
-      : '/settings/master-data';
-    const data = { ...form.data, type: editor.kind.replaceAll('-', '_') };
+    const url = editor.kind === 'quotation-item'
+      ? (r ? `/settings/quotation-items/${r.id}` : '/settings/quotation-items')
+      : (r ? `/settings/master-data/${editor.kind}/${r.id}` : '/settings/master-data');
+    if (editor.kind === 'quotation-item') {
+      if (r) form.put(url, { onSuccess: onClose });
+      else form.post(url, { onSuccess: onClose });
+      return;
+    }
     if (r) form.put(url, { onSuccess: onClose });
     else form.transform((values) => ({ ...values, type: editor.kind.replaceAll('-', '_') })).post(url, { onSuccess: onClose });
   };
@@ -58,6 +65,11 @@ function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onCl
         <label className={label}>Description<textarea rows={3} className={input} value={form.data.description} onChange={e=>form.setData('description',e.target.value)}/></label>
         <label className={label}>Default labour rate (₹)<input type="number" min="0" step="0.01" className={input} value={form.data.default_labour_rate} onChange={e=>form.setData('default_labour_rate',e.target.value)}/></label>
       </>}
+      {editor.kind === 'quotation-item' && <>
+        <label className={label}>Document description<input required maxLength={240} className={input} value={form.data.description} onChange={e=>form.setData('description',e.target.value)}/></label>
+        <label className={label}>Default unit price (₹)<input required type="number" min="0" step="0.01" className={input} value={form.data.default_unit_price} onChange={e=>form.setData('default_unit_price',e.target.value)}/></label>
+        <label className={label}>Default tax rate (%)<input type="number" min="0" max="100" step="0.001" placeholder="Leave blank if not configured" className={input} value={form.data.default_tax_rate} onChange={e=>form.setData('default_tax_rate',e.target.value)}/></label>
+      </>}
       {editor.kind === 'payment-method' && <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={form.data.requires_reference} onChange={e=>form.setData('requires_reference',e.target.checked)}/>Requires transaction/reference number</label>}
       {Object.entries(form.errors).filter(([k])=>!['name','code'].includes(k)).map(([k,v])=><p key={k} className="text-sm text-red-600">{v}</p>)}
       <footer className="flex justify-end gap-2 border-t pt-4 dark:border-slate-800"><button type="button" className={secondary} onClick={onClose}>Cancel</button><button disabled={form.processing} className={primary}>{form.processing?'Saving…':'Save record'}</button></footer>
@@ -65,15 +77,16 @@ function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onCl
   </div>;
 }
 
-export default function MasterDataIndex({ stockLocations, colours, serviceCategories, paymentMethods, canManage }: Props) {
+export default function MasterDataIndex({ stockLocations, colours, serviceCategories, paymentMethods, quotationItems, canManage }: Props) {
   const [editor, setEditor] = useState<Editor>(null);
   const records: Record<Kind, RecordItem[]> = {
     'stock-location': stockLocations, colour: colours,
-    'service-category': serviceCategories, 'payment-method': paymentMethods,
+    'service-category': serviceCategories, 'payment-method': paymentMethods, 'quotation-item': quotationItems,
   };
   const deactivate = (kind: Kind, record: RecordItem) => {
     if (window.confirm(`Deactivate "${record.name}"? It will be unavailable for new selections.`)) {
-      router.patch(`/settings/master-data/${kind}/${record.id}/deactivate`, {}, { preserveScroll: true });
+      if (kind === 'quotation-item') router.patch(`/settings/quotation-items/${record.id}/deactivate`, {}, { preserveScroll: true });
+      else router.patch(`/settings/master-data/${kind}/${record.id}/deactivate`, {}, { preserveScroll: true });
     }
   };
   return <AppLayout><div className="space-y-6">
