@@ -115,9 +115,6 @@ class CatalogueController extends Controller
     public function deactivateVariant(VehicleVariant $variant, AuditLogger $audit): RedirectResponse
     {
         abort_unless(request()->user()->can('catalogue.manage'), 403);
-        abort_if($variant->vehicles()->exists(), 422,
-            'This variant has vehicle records. It can only be deactivated.');
-
         $old = $variant->only(['is_active']);
         $variant->update(['is_active' => false]);
         $audit->record('catalogue.variant.deactivated', $variant, $old, $variant->only(['is_active']));
