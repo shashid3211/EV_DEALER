@@ -6,6 +6,9 @@ use App\Enums\VehicleStatus;
 use App\Http\Requests\StoreVehicleRequest;
 use App\Models\Vehicle;
 use App\Models\VehicleMovement;
+use App\Models\Colour;
+use App\Models\StockLocation;
+use App\Models\VehicleVariant;
 use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -35,11 +38,27 @@ class VehicleController extends Controller
 
         return Inertia::render('Vehicles/Index', [
             'vehicles' => $vehicles,
+            'variants' => VehicleVariant::query()->with('vehicleModel.brand')->where('is_active', true)->orderBy('name')->get(['id', 'vehicle_model_id', 'name', 'code']),
+            'colours' => Colour::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
+            'stockLocations' => StockLocation::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
+            'canCreate' => $request->user()->can('vehicles.create'),
             'filters' => $request->only('search', 'status'),
             'statuses' => collect(VehicleStatus::cases())->map(fn ($s) => [
                 'value' => $s->value, 'label' => str($s->value)->replace('_', ' ')->title()->toString(),
             ]),
         ]);
+    }
+
+    public function show(Request $request, Vehicle $vehicle): Response
+    {
+        abort_unless($request->user()->can('vehicles.view'), 403);
+
+        $vehicle->load([
+            'variant.vehicleModel.brand', 'colour', 'stockLocation', 'customer',
+            'movements.fromLocation', 'movements.toLocation', 'movements.movedBy',
+        ]);
+
+        return Inertia::render('Vehicles/Show', ['vehicle' => $vehicle]);
     }
 
     public function store(StoreVehicleRequest $request, AuditLogger $audit): RedirectResponse
