@@ -9,6 +9,7 @@
 - Serialized vehicle registration with initial stock movement in one transaction.
 - Vehicle register UI with search/status filters, pagination, registration form and active catalogue/master selection.
 - Vehicle detail UI with serialized identity, customer/location context and stock movement history.
+- Transactional vehicle stock transfer for in-stock units, with row locking, active destination validation, movement history, audit event and permission enforcement.
 - Supplier and purchase-order base schema/models for the next procurement slice.
 - Permission checks at request/controller level and audit events on material creates.
 
@@ -18,7 +19,7 @@
 - User/role/permission management UI and endpoints.
 - Complete React/Inertia pages, navigation, filters, forms, empty/error states and responsive layout across the remaining P1/P2 workflows.
 - Variant and model deactivation endpoints and full audit coverage.
-- Vehicle edit, transfer, quarantine, reservation and status-transition service. Vehicle detail/history is now implemented; transfer and controlled status workflows remain open.
+- Vehicle edit, quarantine, reservation and status-transition service. Transfer is implemented for in-stock units; remaining vehicle workflows and full MySQL verification remain open.
 - Automated integration tests against MySQL and complete authorization matrix.
 - Merge route file into the final route registry and resolve exact package compatibility.
 
