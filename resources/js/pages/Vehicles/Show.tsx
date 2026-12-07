@@ -4,7 +4,6 @@ import { AppLayout } from '@/layouts/app-layout';
 
 export default function VehicleShow({vehicle:v,transferLocations=[],canTransfer=false,canUpdate=false,colours=[]}:any){
  const edit=useForm({colour_id:v.colour_id?String(v.colour_id):'',motor_serial_number:v.motor_serial_number??'',manufacturing_month:v.manufacturing_month?String(v.manufacturing_month):'',manufacturing_year:v.manufacturing_year?String(v.manufacturing_year):'',purchase_date:v.purchase_date??'',purchase_cost:v.purchase_cost??'',notes:v.notes??''});
- const [editing,setEditing]=[undefined,undefined] as any;
  const transfer=useForm({destination_location_id:'',reason:''});
  const submitTransfer=(e:FormEvent)=>{e.preventDefault();transfer.post(`/vehicles/${v.id}/transfer`,{preserveScroll:true,onSuccess:()=>transfer.reset()})};
  const money=(x:any)=>x===null||x===undefined?'—':Number(x).toLocaleString('en-IN',{style:'currency',currency:'INR'});
