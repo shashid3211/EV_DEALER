@@ -154,3 +154,64 @@ it('prevents deactivating a stock location while active vehicle stock remains th
         'id' => $location->id, 'is_active' => true,
     ]);
 });
+
+
+it('creates a configurable quotation catalogue item and audits it', function () {
+    $user = settingsManager();
+
+    $this->actingAs($user)->post(route('settings.quotation-items.store'), [
+        'name' => 'Vehicle Handling',
+        'code' => 'VEHICLE-HANDLING',
+        'description' => 'Vehicle handling charge',
+        'default_unit_price' => '1250.00',
+        'default_tax_rate' => null,
+    ])->assertRedirect();
+
+    $this->assertDatabaseHas('quotation_catalogue_items', [
+        'name' => 'Vehicle Handling',
+        'code' => 'VEHICLE-HANDLING',
+        'description' => 'Vehicle handling charge',
+        'default_unit_price' => '1250.00',
+        'default_tax_rate' => null,
+        'is_active' => true,
+    ]);
+    $this->assertDatabaseHas('audit_logs', [
+        'event' => 'quotation_catalogue_item.created',
+    ]);
+});
+
+it('updates and deactivates quotation catalogue items without deleting their records', function () {
+    $user = settingsManager();
+    $item = App\Models\QuotationCatalogueItem::create([
+        'name' => 'Accessories',
+        'code' => 'ACCESSORIES',
+        'description' => 'Accessories package',
+        'default_unit_price' => '500.00',
+        'default_tax_rate' => null,
+        'is_active' => true,
+    ]);
+
+    $this->actingAs($user)->put(route('settings.quotation-items.update', $item), [
+        'name' => 'Accessory Package',
+        'code' => 'ACCESSORY-PACKAGE',
+        'description' => 'Configured accessory package',
+        'default_unit_price' => '750.00',
+        'default_tax_rate' => '0',
+    ])->assertRedirect();
+
+    $this->assertDatabaseHas('quotation_catalogue_items', [
+        'id' => $item->id,
+        'name' => 'Accessory Package',
+        'default_unit_price' => '750.00',
+        'default_tax_rate' => '0.000',
+        'is_active' => true,
+    ]);
+
+    $this->actingAs($user)->patch(route('settings.quotation-items.deactivate', $item))
+        ->assertRedirect();
+
+    $this->assertDatabaseHas('quotation_catalogue_items', [
+        'id' => $item->id,
+        'is_active' => false,
+    ]);
+});
