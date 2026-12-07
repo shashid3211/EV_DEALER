@@ -57,6 +57,12 @@ This reconciled workspace contains the modular application source and dependency
 - Laravel boot, MySQL migrations, Pest, full typecheck/build and provider sandbox/live tests remain pending. See `docs/reconciliation/P12.13-IMPLEMENTATION-REPORT.md`.
 
 
+## Application completion roadmap
+
+- Current module coverage, remaining work, integration blockers and release gates are tracked in `docs/EV-DMS-APPLICATION-COMPLETION-ROADMAP.md`.
+- P12 integration audit: `docs/reconciliation/P12-INTEGRATION-AUDIT.md`.
+- The immediate next slice is Inertia v3 adapter alignment and reproducible dependency/build validation. The application remains unverified for runtime and production use.
+
 ## Administration addenda — Branch foundation and user security
 
 - Branch master administration and user-to-branch membership management are implemented. Users can be assigned to multiple active branches and have one default branch. See `docs/reconciliation/BRANCH-FOUNDATION-STAFF-ASSIGNMENT.md`.
