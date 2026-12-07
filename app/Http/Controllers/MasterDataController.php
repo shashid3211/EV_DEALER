@@ -6,6 +6,7 @@ use App\Models\Colour;
 use App\Models\PaymentMethod;
 use App\Models\ServiceCategory;
 use App\Models\StockLocation;
+use App\Models\Vehicle;
 use App\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -111,6 +112,13 @@ class MasterDataController extends Controller
         };
 
         $record = $model::findOrFail($id);
+
+        if ($type === 'stock-location') {
+            abort_if(Vehicle::query()->where('stock_location_id', $record->id)
+                ->whereIn('status', ['in_stock', 'reserved', 'allocated', 'pdi_pending', 'ready_for_delivery', 'quarantined'])
+                ->exists(), 422, 'This location still contains vehicles. Transfer or otherwise resolve its active stock before deactivation.');
+        }
+
         $old = $record->only(['is_active']);
         $record->update(['is_active' => false]);
         $audit->record('master_data.deactivated', $record, $old, $record->only(['is_active']));
