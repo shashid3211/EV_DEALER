@@ -1,4 +1,5 @@
 import { Head, router, useForm } from '@inertiajs/react';
+import { AppLayout } from '@/layouts/app-layout';
 import { FormEvent, useState } from 'react';
 
 type RecordItem = {
@@ -75,7 +76,7 @@ export default function MasterDataIndex({ stockLocations, colours, serviceCatego
       router.patch(`/settings/master-data/${kind}/${record.id}/deactivate`, {}, { preserveScroll: true });
     }
   };
-  return <div className="space-y-6">
+  return <AppLayout><div className="space-y-6">
     <Head title="Master data settings"/>
     <header><p className="text-sm font-semibold uppercase tracking-wider text-emerald-700">Administration</p><h1 className="mt-1 text-2xl font-bold tracking-tight">Master data</h1><p className="mt-1 text-sm text-slate-500">Manage the reusable reference values used across dealership workflows.</p></header>
     <div className="grid gap-4 xl:grid-cols-2">
@@ -91,5 +92,5 @@ export default function MasterDataIndex({ stockLocations, colours, serviceCatego
       })}
     </div>
     {editor&&<MasterEditor editor={editor} onClose={()=>setEditor(null)}/>}
-  </div>;
+  </div></AppLayout>;
 }
