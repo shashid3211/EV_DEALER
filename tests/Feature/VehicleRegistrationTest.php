@@ -6,6 +6,7 @@ use App\Models\VehicleModel;
 use App\Models\VehicleVariant;
 use App\Models\StockLocation;
 use App\Models\Vehicle;
+use App\Models\VehicleMovement;
 use Spatie\Permission\Models\Permission;
 
 it('registers a serialized vehicle and records its initial stock movement', function () {
@@ -109,4 +110,88 @@ it('shows a vehicle detail page with its stock movement history', function () {
             ->where('vehicle.chassis_number', 'DETAIL-CHASSIS-001')
             ->has('vehicle.movements', 1)
         );
+});
+
+it('transfers an in-stock vehicle and records source, destination, reason and audit', function () {
+    $view = Permission::findOrCreate('vehicles.view', 'web');
+    $move = Permission::findOrCreate('vehicles.move', 'web');
+    $user = User::factory()->create();
+    $user->givePermissionTo([$view, $move]);
+
+    $brand = Brand::create(['name' => 'Transfer Brand', 'code' => 'TRANSFER']);
+    $model = VehicleModel::create([
+        'brand_id' => $brand->id, 'name' => 'Transfer Model', 'code' => 'TRANSFER-MODEL',
+        'vehicle_type' => 'electric_two_wheeler',
+    ]);
+    $variant = VehicleVariant::create([
+        'vehicle_model_id' => $model->id, 'name' => 'Transfer Variant', 'code' => 'TRANSFER-V',
+    ]);
+    $source = StockLocation::create(['name' => 'Source', 'code' => 'SOURCE', 'location_type' => 'warehouse']);
+    $destination = StockLocation::create(['name' => 'Destination', 'code' => 'DEST', 'location_type' => 'showroom']);
+    $vehicle = Vehicle::create([
+        'vehicle_variant_id' => $variant->id, 'stock_location_id' => $source->id,
+        'chassis_number' => 'TRANSFER-CHASSIS-001', 'status' => 'in_stock',
+    ]);
+
+    $this->actingAs($user)->post(route('vehicles.transfer', $vehicle), [
+        'destination_location_id' => $destination->id,
+        'reason' => 'Move stock to destination showroom',
+    ])->assertRedirect();
+
+    $this->assertDatabaseHas('vehicles', [
+        'id' => $vehicle->id, 'stock_location_id' => $destination->id,
+    ]);
+    $this->assertDatabaseHas('vehicle_movements', [
+        'vehicle_id' => $vehicle->id,
+        'from_location_id' => $source->id,
+        'to_location_id' => $destination->id,
+        'movement_type' => 'stock_transfer',
+        'notes' => 'Move stock to destination showroom',
+        'moved_by' => $user->id,
+    ]);
+    $this->assertDatabaseHas('audit_logs', [
+        'event' => 'vehicle.stock_transferred',
+        'auditable_id' => $vehicle->id,
+    ]);
+});
+
+it('does not transfer vehicles that are not in stock', function () {
+    $move = Permission::findOrCreate('vehicles.move', 'web');
+    $user = User::factory()->create();
+    $user->givePermissionTo($move);
+
+    $brand = Brand::create(['name' => 'Reserved Brand', 'code' => 'RESERVED']);
+    $model = VehicleModel::create([
+        'brand_id' => $brand->id, 'name' => 'Reserved Model', 'code' => 'RESERVED-MODEL',
+        'vehicle_type' => 'electric_two_wheeler',
+    ]);
+    $variant = VehicleVariant::create([
+        'vehicle_model_id' => $model->id, 'name' => 'Reserved Variant', 'code' => 'RESERVED-V',
+    ]);
+    $source = StockLocation::create(['name' => 'Reserved Source', 'code' => 'RES-SRC', 'location_type' => 'warehouse']);
+    $destination = StockLocation::create(['name' => 'Reserved Destination', 'code' => 'RES-DEST', 'location_type' => 'warehouse']);
+    $vehicle = Vehicle::create([
+        'vehicle_variant_id' => $variant->id, 'stock_location_id' => $source->id,
+        'chassis_number' => 'RESERVED-CHASSIS-001', 'status' => 'reserved',
+    ]);
+
+    $this->actingAs($user)->post(route('vehicles.transfer', $vehicle), [
+        'destination_location_id' => $destination->id,
+        'reason' => 'Attempted transfer of reserved stock',
+    ])->assertSessionHasErrors('vehicle');
+
+    $this->assertDatabaseHas('vehicles', [
+        'id' => $vehicle->id, 'stock_location_id' => $source->id,
+    ]);
+    $this->assertDatabaseMissing('vehicle_movements', [
+        'vehicle_id' => $vehicle->id, 'movement_type' => 'stock_transfer',
+    ]);
+});
+
+it('rejects vehicle transfer for users without the move permission', function () {
+    $user = User::factory()->create();
+    $this->actingAs($user)->post('/vehicles/1/transfer', [
+        'destination_location_id' => 1,
+        'reason' => 'No permission transfer attempt',
+    ])->assertForbidden();
 });
