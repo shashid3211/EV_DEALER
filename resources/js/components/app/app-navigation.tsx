@@ -15,6 +15,7 @@ const requiredPermission: Record<string, string> = {
  '/notifications/logs':'notifications.logs.view','/settings/master-data':'settings.manage','/audit-logs':'audit.view',
  '/administration/users':'users.manage','/administration/branches':'branches.manage'
 };
+// Keep route metadata strongly typed so tuple destructuring remains safe under strict TypeScript.
 type NavigationItem = [label: string, href: string, Icon: typeof LayoutDashboard];
 type NavigationGroup = { title: string; items: NavigationItem[] };
 const groups: NavigationGroup[] = [
