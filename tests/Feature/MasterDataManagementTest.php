@@ -124,3 +124,33 @@ it('forbids users without settings permission from managing master data', functi
 
     $this->actingAs($user)->get(route('settings.master-data.index'))->assertForbidden();
 });
+
+it('prevents deactivating a stock location while active vehicle stock remains there', function () {
+    $user = settingsManager();
+    $brand = App\Models\Brand::create(['name' => 'Location Test Brand', 'code' => 'LOC-BRAND']);
+    $model = App\Models\VehicleModel::create([
+        'brand_id' => $brand->id, 'name' => 'Location Model', 'code' => 'LOC-MODEL',
+        'vehicle_type' => 'electric_two_wheeler',
+    ]);
+    $variant = App\Models\VehicleVariant::create([
+        'vehicle_model_id' => $model->id, 'name' => 'Standard', 'code' => 'LOC-STD',
+    ]);
+    $location = StockLocation::create([
+        'name' => 'Main Stockyard', 'code' => 'MAIN-STOCKYARD',
+        'location_type' => 'warehouse',
+    ]);
+    App\Models\Vehicle::create([
+        'vehicle_variant_id' => $variant->id,
+        'stock_location_id' => $location->id,
+        'chassis_number' => 'LOC-TEST-CHASSIS-001',
+        'status' => 'in_stock',
+    ]);
+
+    $this->actingAs($user)->patch(route('settings.master-data.deactivate', [
+        'type' => 'stock-location', 'id' => $location->id,
+    ]))->assertStatus(422);
+
+    $this->assertDatabaseHas('stock_locations', [
+        'id' => $location->id, 'is_active' => true,
+    ]);
+});
