@@ -5,6 +5,7 @@ import { AppLayout } from '@/layouts/app-layout';
 type Option = { id: number; name: string };
 type VehicleLine = { chassis_number: string; vin: string; motor_serial_number: string; colour_id: string; stock_location_id: string };
 type ReceiptLine = { purchase_order_item_id: number; vehicles: VehicleLine[]; parts?: { quantity_received: string; part_location_id: string; part_bin_id: string; remarks: string } };
+type ReceiptForm = { received_at: string; delivery_note_number: string; remarks: string; items: ReceiptLine[] };
 const blankVehicle = (): VehicleLine => ({ chassis_number: '', vin: '', motor_serial_number: '', colour_id: '', stock_location_id: '' });
 
 export default function Page() {
@@ -15,7 +16,7 @@ export default function Page() {
   const receiptLines = useMemo(() => (po.items ?? []).filter((x: any) => remaining(x) > 0).map((x: any): ReceiptLine => x.spare_part_id
     ? { purchase_order_item_id: x.id, vehicles: [], parts: { quantity_received: '', part_location_id: '', part_bin_id: '', remarks: '' } }
     : { purchase_order_item_id: x.id, vehicles: [] }), [po.items]);
-  const form = useForm({ received_at: new Date().toISOString().slice(0, 16), delivery_note_number: '', remarks: '', items: receiptLines });
+  const form = useForm<ReceiptForm>({ received_at: new Date().toISOString().slice(0, 16), delivery_note_number: '', remarks: '', items: receiptLines });
   const setVehicle = (line: number, index: number, key: keyof VehicleLine, value: string) => form.setData('items', form.data.items.map((x, i) => i === line ? { ...x, vehicles: x.vehicles.map((v, j) => j === index ? { ...v, [key]: value } : v) } : x));
   const addVehicle = (line: number) => form.setData('items', form.data.items.map((x, i) => i === line ? { ...x, vehicles: [...x.vehicles, blankVehicle()] } : x));
   const setPart = (line: number, key: 'quantity_received' | 'part_location_id' | 'part_bin_id' | 'remarks', value: string) => form.setData('items', form.data.items.map((x, i) => i === line && x.parts ? { ...x, parts: { ...x.parts, [key]: value } } : x));
