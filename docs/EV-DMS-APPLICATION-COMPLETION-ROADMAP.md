@@ -1,0 +1,123 @@
+# EV Dealer — Application Completion Roadmap
+
+**Repository:** `shashid3211/EV_DEALER`  
+**Working branch:** `dev/p12-integration-ci`  
+**Assessment basis:** source tree and phase/reconciliation documents inspected at commit `d60951aaddfd96838110777a1d62ac023571e4e7`.  
+**Overall status:** broad functional source coverage exists; integrated runtime and production readiness are **not certified**.
+
+## 1. Current project position
+
+The repository contains a consolidated Laravel 13 + MySQL 8.4 + Inertia React + TypeScript application source tree, including:
+- Laravel entry points, configuration, Composer manifest and lockfile.
+- React/Inertia entry point, Vite/TypeScript configuration, npm manifest and lockfile.
+- 21 database migrations, seeders, models, controllers, services and route files.
+- Feature/unit test source files.
+- P0–P12 coverage and reconciliation documentation.
+- Branch administration and staff membership source, with branch membership explicitly limited to administrative metadata.
+
+This is meaningful implementation progress, but the repository is still an integration/development workspace. The presence of manifests and tests does not prove that dependencies install, the application boots, migrations run or workflows work.
+
+## 2. Module-by-module status
+
+| Area | Source coverage | Remaining work before certification |
+|---|---|---|
+| P0 Foundation / Identity | User/auth tables, login/logout, password reset, initial Owner provisioning, audit foundation | Clean install, password broker/mail, session revocation, seed repeatability, route and policy runtime tests |
+| P1–P2 Masters / Vehicles | Operational masters, catalogue, vehicle registration and inventory primitives | Complete master edit/deactivation rules, vehicle detail/transfer/reservation/status workflows, complete UI and MySQL authorization tests |
+| P3 CRM / Test rides | Lead/activity and test-ride source, routes and pages | Full workflow regression, relationship validation, complete page states and browser tests |
+| P4 Procurement / Inventory | Suppliers, purchase orders, goods receipts, serialized vehicle intake, vehicle stock movement | Supplier payment/reversal and returns, draft PO editing, partial receipt UX, stock count, transfer approvals and race tests |
+| P5 Sales | Quotations, approval, booking, reservation, advances, cancellation and refund request source | Price lists and discount matrix, quotation revision/acceptance/PDF, refund execution, reservation expiry, payment reversal, tax validation |
+| P6 PDI / Invoice / Delivery | PDI checklist, invoice/receipt, delivery and warranty activation source | PDI templates/versioning, evidence and QC, statutory GST/tax engine, compliant invoice documents, credit/debit notes, receipt/refund reversal and correct warranty policy matching |
+| P7 Workshop | Appointments, job cards, diagnosis, estimates, repair, QC, service invoice and receipt | Replace temporary direct stock decrement with P9 ledger/reservation service; labour catalogue/time, customer approval evidence, EV diagnostics, tax/returns and decimal-safe calculations |
+| P8 Warranty / Components | Policies, component registry/history, diagnostics and claims source | Enforce current-component uniqueness under MySQL concurrency, policy exclusions/km/service checks, secure evidence storage/scanning, OEM integration and atomic replacement workflow |
+| P9 Spare-parts Inventory | Locations/bins, compatibility, balances, movements, reservations, transfers and stock counts | Make ledger the single stock truth; remove legacy aggregate divergence; complete bin-aware/partial transfers, supplier return linkage, reservation expiry/issue transaction and concurrency tests |
+| P10 Customer Support / Notifications | Tickets, communication, reminders, feedback, templates, queue/delivery source and provider adapters | Verify actual provider sending, consent/DND/unsubscribe, scheduler, retries/callbacks, secure attachments, relationship validation and customer portal/rate limits |
+| P11 Reports | KPI dashboard, operational reports and CSV export source | Reconcile query columns/statuses, enforce export permission, formula-injection protection, chunked exports, query plans, report filters/drilldowns and tests |
+| P12 Consolidation / Administration | App scaffold, RBAC, IDOR remediations, branch administration, user branch assignment and security hardening | Dependency alignment/install, Laravel boot, migration/runtime validation, full authorization and cross-module regression, frontend/browser checks and CI |
+
+**Important:** A module row marked as source-covered is not certified complete. The phase coverage documents themselves list further gaps.
+
+## 3. Critical integration blockers — do these before adding more modules
+
+### A. Dependency and application boot
+- Backend currently constrains `inertiajs/inertia-laravel` to v3.
+- Frontend currently constrains `@inertiajs/react` to v2.
+- Inertia v3 has a React v3 adapter. Align the frontend adapter and backend adapter on compatible major versions, regenerate the npm lockfile and verify actual imports/behaviour.
+- Install Composer and npm dependencies from the committed lockfiles in a reproducible environment.
+- Run Laravel package discovery, `artisan about`, `route:list`, and confirm middleware/provider registration.
+- Check all frontend imports and Vite alias/component paths.
+
+### B. Database and seed certification
+- Run all 21 migrations against a clean MySQL 8.4 database.
+- Run all migrations down and back up; inspect foreign keys, unique indexes, nullable composite keys and column alterations.
+- Run seeders twice to prove idempotency and verify Owner provisioning is safe.
+- Compare every model/controller/service/report query with the resulting schema.
+- Test stock, reservation, serial-number, document-number and payment concurrency using real MySQL transactions.
+
+### C. Cross-module business integrity
+1. Goods receipt → serialized vehicle → vehicle stock movement.
+2. Quotation → booking → reservation → PDI → invoice → payment → delivery.
+3. Delivery → exact brand/model/variant warranty policy and component coverage.
+4. Workshop part reservation/issue/return → one canonical P9 stock ledger.
+5. Component replacement → old component removal + new component installation + job-card evidence in one controlled workflow.
+6. Notification outbox → queue worker → provider → retries/idempotency → delivery log.
+7. Reports/export → canonical data, authorization and privacy controls.
+
+The P7 direct decrement and P9 ledger must not both mutate stock. The P9 ledger must become the single source of truth.
+
+### D. Frontend completion
+- Complete every operational list/detail/create/edit workflow required by the product.
+- Server pagination, filtering, sorting and column visibility.
+- Validation feedback, empty/loading/error/unauthorized states.
+- Confirmations for irreversible actions and accessible responsive UI.
+- Ensure every navigation link resolves to a real authorized route/page.
+- TypeScript typecheck and production Vite build.
+
+### E. Security and release evidence
+- Run Pest unit/feature tests and add missing cross-module/concurrency tests.
+- Browser E2E tests for critical dealership journeys.
+- Review file upload/download, secrets, audit PII, CSV formula injection, rate limits and authorization.
+- Add CI for Composer, PHP lint/tests, npm install, TypeScript and Vite build.
+- Verify queue worker, scheduler, logs, health checks, backups and restore.
+- Prepare environment-specific deployment and rollback documentation.
+- Perform UAT with dealership staff before production launch.
+
+## 4. Business rules that require explicit validation
+
+These should not be guessed in code:
+- GST treatment, tax splits, HSN/SAC, place of supply, invoice numbering, e-invoice/e-way bill applicability.
+- OEM warranty terms, exclusions, service intervals, component coverage and diagnostic thresholds.
+- Dealer pricing, discount ceilings, approval levels, refund and payment reversal policies.
+- Stock valuation/costing policy, if later required. The current approved boundary excludes a general accounting subsystem.
+
+## 5. Architecture decisions that remain locked
+
+- Single dealership and one operational database.
+- Branch membership is administrative metadata only; it does not create branch-level operational data or inventory isolation.
+- No chart of accounts, journals, general ledger, bank reconciliation or financial statements.
+- MySQL remains authoritative for operational workflows; server-side validation and authorization are mandatory.
+- No production deployment or data migration is authorized by this roadmap.
+
+## 6. Completion gates and order
+
+| Gate | Required outcome | Status |
+|---|---|---|
+| G1 — Dependency alignment | Compatible Inertia adapters; reproducible Composer/npm install | Open |
+| G2 — App boot | Laravel boots; routes, middleware, package discovery work | Open |
+| G3 — Database | Clean MySQL migrations, rollback, seed repeatability | Open |
+| G4 — Domain integration | Sales, stock, workshop, warranty, notifications and reporting work end-to-end | Open |
+| G5 — Functional UI | Required pages and critical user journeys complete | In progress / not certified |
+| G6 — Automated verification | Pest, TypeScript, Vite, browser and concurrency suites pass | Open |
+| G7 — Security / operations | Security review, backup/restore, queue/scheduler and deployment rehearsal | Open |
+| G8 — UAT / release | Dealership acceptance and controlled production release | Not started |
+
+## 7. Immediate next development slice
+
+**P12.20 — Inertia dependency alignment and reproducible validation foundation.**
+
+1. Upgrade `@inertiajs/react` to the v3 adapter compatible with the Laravel v3 adapter.
+2. Regenerate and commit `package-lock.json` using npm, rather than hand-editing dependency metadata.
+3. Check and update frontend imports/configuration only where the official v3 upgrade requires it.
+4. Run npm install, TypeScript typecheck and Vite production build.
+5. Add CI only after the local/reproducible commands and lockfile are correct.
+
+Do not begin another business module until this integration foundation is verified.
