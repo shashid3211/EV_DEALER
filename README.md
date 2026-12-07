@@ -1,6 +1,6 @@
 # EV DMS — Consolidated Source Workspace (source increments through December 2026)
 
-Target stack: Laravel 13 + MySQL 8.4 + Inertia.js + React 19 + TypeScript + Tailwind CSS 4.
+Target stack: PHP 8.4.1+ + Laravel 13 + MySQL 8.4 + Inertia.js + React 19 + TypeScript + Tailwind CSS 4.
 
 This workspace consolidates the available P0–P12 phase sources and subsequent reconciliation increments. It is an integration/development workspace, **not a ready-to-install or production-certified application**. Review `docs/reconciliation/README.md` and the phase-specific reports before execution.
 
