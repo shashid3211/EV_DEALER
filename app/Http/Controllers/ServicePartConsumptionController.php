@@ -90,6 +90,8 @@ class ServicePartConsumptionController extends Controller
     ) {
         abort_unless($request->user()->can('service.parts.issue'), 403);
         abort_unless((int) $consumption->service_job_card_id === (int) $jobCard->id, 404);
+        abort_unless(in_array($jobCard->status, ['approved', 'assigned', 'in_progress'], true), 422,
+            'Issued parts can only be reversed before the job card enters quality control or invoicing.');
 
         DB::transaction(function () use ($request, $jobCard, $consumption, $inventory, $audit) {
             $locked = ServicePartConsumption::query()->lockForUpdate()->findOrFail($consumption->id);
