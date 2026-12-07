@@ -69,7 +69,7 @@ jobs:
 
       - name: Synchronize Composer lock metadata
         run: |
-          composer update --lock --no-install --no-interaction
+          composer update --lock --no-install --no-scripts --no-interaction
           if ! git diff --quiet -- composer.lock; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
