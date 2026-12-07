@@ -34,7 +34,7 @@ class MasterDataController extends Controller
         $data = $request->validate([
             'type' => ['required', Rule::in(['stock_location', 'colour', 'service_category', 'payment_method'])],
             'name' => ['required', 'string', 'max:120'],
-            'code' => ['required', 'alpha_dash', 'max:30'],
+            'code' => ['required', 'alpha_dash', 'max:30', Rule::unique(match ($request->input('type')) { 'stock_location' => 'stock_locations', 'colour' => 'colours', 'service_category' => 'service_categories', 'payment_method' => 'payment_methods', default => 'brands' }, 'code')],
             'description' => ['nullable', 'string', 'max:2000'],
             'hex_code' => ['nullable', 'regex:/^#[0-9A-Fa-f]{6}$/'],
             'default_labour_rate' => ['nullable', 'numeric', 'min:0'],
