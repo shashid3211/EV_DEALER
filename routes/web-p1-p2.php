@@ -20,6 +20,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/vehicles', [VehicleController::class, 'index'])->middleware('can:vehicles.view')->name('vehicles.index');
     Route::post('/vehicles', [VehicleController::class, 'store'])->middleware('can:vehicles.create')->name('vehicles.store');
     Route::get('/vehicles/{vehicle}', [VehicleController::class, 'show'])->middleware('can:vehicles.view')->name('vehicles.show');
+    Route::put('/vehicles/{vehicle}', [VehicleController::class, 'update'])->middleware('can:vehicles.update')->name('vehicles.update');
     Route::post('/vehicles/{vehicle}/transfer', [VehicleController::class, 'transfer'])->middleware('can:vehicles.move')->name('vehicles.transfer');
 
     Route::get('/settings/master-data', [MasterDataController::class, 'index'])->middleware('can:settings.manage')->name('settings.master-data.index');
