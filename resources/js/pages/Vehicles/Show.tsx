@@ -1,0 +1,17 @@
+import { Head, Link } from '@inertiajs/react';
+import { AppLayout } from '@/layouts/app-layout';
+
+export default function VehicleShow({vehicle:v}:any){
+ const money=(x:any)=>x===null||x===undefined?'—':Number(x).toLocaleString('en-IN',{style:'currency',currency:'INR'});
+ const fields=[
+  ['Brand',v.variant?.vehicle_model?.brand?.name],['Model',v.variant?.vehicle_model?.name],['Variant',v.variant?.name],['Variant code',v.variant?.code],
+  ['Colour',v.colour?.name],['Stock location',v.stock_location?.name],['Chassis number',v.chassis_number],['VIN',v.vin],['Motor serial number',v.motor_serial_number],
+  ['Manufacturing month',v.manufacturing_month],['Manufacturing year',v.manufacturing_year],['Purchase date',v.purchase_date],['Purchase cost',money(v.purchase_cost)],
+  ['Current status',v.status?.replaceAll('_',' ')],['Customer',v.customer?([v.customer.first_name,v.customer.last_name].filter(Boolean).join(' ')||v.customer.business_name):'—']
+ ];
+ return <AppLayout><Head title={`Vehicle ${v.chassis_number}`}/><div className="space-y-5">
+  <div className="flex flex-wrap items-center justify-between gap-3"><div><Link href="/vehicles" className="text-sm text-emerald-700 hover:underline">← Vehicle register</Link><p className="mt-3 text-xs font-semibold uppercase tracking-widest text-emerald-700">Serialized vehicle record</p><h1 className="mt-1 text-2xl font-bold">{v.chassis_number}</h1><p className="mt-1 text-sm text-slate-500">{v.variant?.vehicle_model?.brand?.name} {v.variant?.vehicle_model?.name} {v.variant?.name}</p></div><span className="rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-semibold capitalize text-emerald-800">{v.status?.replaceAll('_',' ')}</span></div>
+  <section className="rounded-2xl border bg-white p-5 dark:border-slate-800 dark:bg-slate-900"><h2 className="font-semibold">Vehicle information</h2><div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{fields.map(([label,value])=><div key={label}><p className="text-xs text-slate-500">{label}</p><p className="mt-1 break-words text-sm font-medium capitalize">{value===null||value===undefined||value===''?'—':String(value)}</p></div>)}</div>{v.notes&&<div className="mt-5 border-t pt-4 dark:border-slate-800"><p className="text-xs text-slate-500">Notes</p><p className="mt-1 whitespace-pre-wrap text-sm">{v.notes}</p></div>}</section>
+  <section className="overflow-hidden rounded-2xl border bg-white dark:border-slate-800 dark:bg-slate-900"><div className="border-b p-5 dark:border-slate-800"><h2 className="font-semibold">Stock movement history</h2><p className="mt-1 text-xs text-slate-500">Recorded vehicle location movements and responsible users</p></div><div className="divide-y dark:divide-slate-800">{(v.movements??[]).map((m:any)=><div key={m.id} className="flex flex-col gap-2 p-4 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-medium capitalize">{m.movement_type?.replaceAll('_',' ')}</p><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{m.from_location?.name??'Opening'} → {m.to_location?.name??'—'}</p>{m.notes&&<p className="mt-1 text-xs text-slate-500">{m.notes}</p>}</div><div className="text-xs text-slate-500 sm:text-right"><p>{m.moved_at?new Date(m.moved_at).toLocaleString('en-IN'):'—'}</p><p className="mt-1">{m.moved_by?.name??'System'}</p></div></div>)}{!(v.movements??[]).length&&<p className="p-10 text-center text-sm text-slate-500">No stock movement records.</p>}</div></section>
+ </div></AppLayout>;
+}
