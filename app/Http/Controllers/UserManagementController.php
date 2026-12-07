@@ -45,6 +45,7 @@ class UserManagementController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $data = $this->validatedUser($request, true);
+        $this->authorizeOwnerRoleAssignment($request, $data['role']);
 
         DB::transaction(function () use ($request, $data): void {
             $user = User::create([
@@ -72,6 +73,7 @@ class UserManagementController extends Controller
     public function update(Request $request, User $user): RedirectResponse
     {
         $data = $this->validatedUser($request, false, $user);
+        $this->authorizeOwnerRoleAssignment($request, $data['role']);
         abort_if($user->hasRole('Owner') && $data['role'] !== 'Owner', 422, 'The Owner role cannot be removed through this screen.');
 
         DB::transaction(function () use ($request, $user, $data): void {
@@ -128,6 +130,12 @@ class UserManagementController extends Controller
         $this->audit($request, 'user.password_reset', $user, null, ['sessions_revoked' => true]);
 
         return back()->with('success', 'Password reset successfully. Existing sessions have been revoked.');
+    }
+
+    private function authorizeOwnerRoleAssignment(Request $request, string $role): void
+    {
+        abort_if($role === 'Owner' && ! $request->user()->hasRole('Owner'), 403,
+            'Only an existing Owner can grant the Owner role.');
     }
 
     private function validatedUser(Request $request, bool $creating, ?User $user = null): array
