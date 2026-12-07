@@ -115,3 +115,58 @@ it('rejects inactive branches in user assignments', function () {
         'default_branch_id' => $inactive->id,
     ]))->assertSessionHasErrors('branch_ids.0');
 });
+
+
+it('prevents a non-owner user administrator from granting the Owner role on creation', function () {
+    $admin = userBranchAdmin();
+    Role::findOrCreate('Owner', 'web');
+
+    $this->actingAs($admin)->post('/administration/users', userBranchPayload([
+        'email' => 'unauthorized-owner@example.test',
+        'role' => 'Owner',
+    ]))->assertForbidden();
+
+    expect(User::where('email', 'unauthorized-owner@example.test')->exists())->toBeFalse();
+});
+
+it('prevents a non-owner user administrator from promoting an account to Owner', function () {
+    $admin = userBranchAdmin();
+    Role::findOrCreate('Sales Executive', 'web');
+    Role::findOrCreate('Owner', 'web');
+    $user = User::create([
+        'name' => 'Ordinary Staff',
+        'email' => 'ordinary-staff@example.test',
+        'password' => Hash::make('StrongPassword!2026'),
+        'is_active' => true,
+    ]);
+    $user->assignRole('Sales Executive');
+
+    $this->actingAs($admin)->put("/administration/users/{$user->id}", userBranchPayload([
+        'email' => 'ordinary-staff@example.test',
+        'role' => 'Owner',
+    ]))->assertForbidden();
+
+    expect($user->fresh()->hasRole('Owner'))->toBeFalse();
+});
+
+it('allows an existing Owner to grant the Owner role', function () {
+    Permission::findOrCreate('users.manage', 'web');
+    $ownerRole = Role::findOrCreate('Owner', 'web');
+    $ownerRole->givePermissionTo('users.manage');
+    Role::findOrCreate('Sales Executive', 'web');
+
+    $owner = User::create([
+        'name' => 'Existing Owner',
+        'email' => 'existing-owner@example.test',
+        'password' => Hash::make('StrongPassword!2026'),
+        'is_active' => true,
+    ]);
+    $owner->assignRole($ownerRole);
+
+    $this->actingAs($owner)->post('/administration/users', userBranchPayload([
+        'email' => 'new-owner@example.test',
+        'role' => 'Owner',
+    ]))->assertSessionHasNoErrors();
+
+    expect(User::where('email', 'new-owner@example.test')->firstOrFail()->hasRole('Owner'))->toBeTrue();
+});
