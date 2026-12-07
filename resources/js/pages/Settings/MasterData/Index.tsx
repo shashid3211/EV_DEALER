@@ -45,7 +45,7 @@ function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onCl
       : '/settings/master-data';
     const data = { ...form.data, type: editor.kind.replaceAll('-', '_') };
     if (r) form.put(url, { onSuccess: onClose });
-    else form.post(url, { onSuccess: onClose });
+    else form.transform((values) => ({ ...values, type: editor.kind.replaceAll('-', '_') })).post(url, { onSuccess: onClose });
   };
   return <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4" role="dialog" aria-modal="true">
     <form onSubmit={submit} className="w-full max-w-xl space-y-4 rounded-2xl bg-white p-6 shadow-2xl dark:bg-slate-900">
