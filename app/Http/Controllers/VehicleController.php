@@ -64,6 +64,8 @@ class VehicleController extends Controller
             'vehicle' => $vehicle,
             'transferLocations' => StockLocation::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
             'canTransfer' => $request->user()->can('vehicles.move'),
+            'canUpdate' => $request->user()->can('vehicles.update'),
+            'colours' => Colour::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
         ]);
     }
 
