@@ -5,7 +5,7 @@ type UserOption = { id: number; name: string; email: string };
 type BranchRow = {
   id: number; name: string; code: string; branch_type: string; phone: string | null;
   email: string | null; city: string | null; state: string | null; is_active: boolean;
-  users_count: number; users: UserOption[];
+  users_count: number; users: UserOption[]; is_primary?: boolean; is_default?: boolean;
 };
 type Props = {
   branches: { data: BranchRow[]; links: Array<{ url: string | null; label: string; active: boolean }> };
@@ -52,7 +52,7 @@ function BranchForm({ branch, onClose }: { branch?: BranchRow; onClose: () => vo
 
 function AssignmentEditor({ branch, users, onClose }: { branch: BranchRow; users: UserOption[]; onClose: () => void }) {
   const [selected, setSelected] = useState<number[]>(branch.users.map(user => user.id));
-  const [primary, setPrimary] = useState<number | null>(branch.users.find(user => user.id === user.id)?.id ?? null);
+  const [primary, setPrimary] = useState<number | null>(branch.users.find(user => user.is_default)?.id ?? branch.users.find(user => user.is_primary)?.id ?? null);
   const form = useForm({ user_ids: selected, primary_user_id: primary });
   const toggle = (id: number) => setSelected(current => current.includes(id) ? current.filter(value => value !== id) : [...current, id]);
   const submit = (event: FormEvent) => {
