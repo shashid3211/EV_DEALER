@@ -15,9 +15,9 @@ class StoreVehicleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'vehicle_variant_id' => ['required', 'integer', 'exists:vehicle_variants,id'],
-            'colour_id' => ['nullable', 'integer', 'exists:colours,id'],
-            'stock_location_id' => ['required', 'integer', 'exists:stock_locations,id'],
+            'vehicle_variant_id' => ['required', 'integer', Rule::exists('vehicle_variants', 'id')->where('is_active', true)],
+            'colour_id' => ['nullable', 'integer', Rule::exists('colours', 'id')->where('is_active', true)],
+            'stock_location_id' => ['required', 'integer', Rule::exists('stock_locations', 'id')->where('is_active', true)],
             'vin' => ['nullable', 'string', 'max:80', 'unique:vehicles,vin'],
             'chassis_number' => ['required', 'string', 'max:80', 'unique:vehicles,chassis_number'],
             'motor_serial_number' => ['nullable', 'string', 'max:100'],
