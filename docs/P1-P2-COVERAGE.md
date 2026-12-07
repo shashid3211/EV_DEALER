@@ -24,3 +24,12 @@
 - Merge route file into the final route registry and resolve exact package compatibility.
 
 This is deliberately explicit: source coverage is not equivalent to module certification.
+
+
+## Vehicle stock transfer increment
+
+- Implemented an authorized transfer endpoint guarded by `vehicles.move`.
+- Transfer service locks the vehicle row, permits only `in_stock` vehicles, validates an active destination, rejects the current location, updates the vehicle location and appends a `stock_transfer` movement with actor, timestamp and reason.
+- Controller wraps the transfer and audit record in an outer database transaction so the audit and movement commit or roll back together.
+- Vehicle detail page exposes the transfer form only to users with the move permission and for in-stock vehicles.
+- Feature coverage added for successful transfer, reserved vehicle rejection, same/inactive destination rejection and missing permission. Runtime execution remains pending.
