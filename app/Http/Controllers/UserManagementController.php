@@ -1,19 +1,19 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use App\\Models\\AuditLog;
-use App\\Models\\Branch;
-use App\\Models\\User;
-use Illuminate\\Http\\RedirectResponse;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Facades\\DB;
-use Illuminate\\Support\\Facades\\Hash;
-use Illuminate\\Validation\\Rule;
-use Illuminate\\Validation\\Rules\\Password;
-use Inertia\\Inertia;
-use Inertia\\Response;
-use Spatie\\Permission\\Models\\Role;
+use App\Models\AuditLog;
+use App\Models\Branch;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
+use Inertia\Inertia;
+use Inertia\Response;
+use Spatie\Permission\Models\Role;
 
 class UserManagementController extends Controller
 {
@@ -122,7 +122,7 @@ class UserManagementController extends Controller
 
         $user->forceFill([
             'password' => Hash::make($data['password']),
-            'remember_token' => \\Illuminate\\Support\\Str::random(60),
+            'remember_token' => \Illuminate\Support\Str::random(60),
         ])->save();
         DB::table('sessions')->where('user_id', $user->id)->delete();
         $this->audit($request, 'user.password_reset', $user, null, ['sessions_revoked' => true]);
