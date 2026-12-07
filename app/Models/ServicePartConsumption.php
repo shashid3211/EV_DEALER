@@ -9,7 +9,7 @@ class ServicePartConsumption extends Model
 {
     protected $fillable = [
         'service_job_card_id', 'spare_part_id', 'part_location_id', 'part_bin_id',
-        'stock_movement_id', 'quantity', 'unit_cost', 'issued_at', 'issued_by',
+        'stock_movement_id', 'quantity', 'quantity_returned', 'unit_cost', 'issued_at', 'issued_by',
         'reversed_at', 'reversed_by',
     ];
 
@@ -17,6 +17,7 @@ class ServicePartConsumption extends Model
     {
         return [
             'quantity' => 'decimal:3',
+            'quantity_returned' => 'decimal:3',
             'unit_cost' => 'decimal:2',
             'issued_at' => 'datetime',
             'reversed_at' => 'datetime',
