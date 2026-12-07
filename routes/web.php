@@ -37,7 +37,7 @@ Route::middleware(['auth', 'can:users.manage'])->prefix('administration')->name(
     Route::put('/users/{user}/password', [UserManagementController::class, 'resetPassword'])->name('users.password');
 });
 
-// Canonical customer routes.
+// Dealership branch administration.\nRoute::middleware(['auth', 'can:branches.manage'])->prefix('administration/branches')->name('administration.branches.')->group(function () {\n    Route::get('/', [BranchManagementController::class, 'index'])->name('index');\n    Route::post('/', [BranchManagementController::class, 'store'])->name('store');\n    Route::put('/{branch}', [BranchManagementController::class, 'update'])->name('update');\n    Route::patch('/{branch}/toggle-active', [BranchManagementController::class, 'toggleActive'])->name('toggle-active');\n    Route::put('/{branch}/users', [BranchManagementController::class, 'assignUsers'])->name('users');\n});\n\n// Canonical customer routes.
 Route::middleware(['auth'])->group(function () {
     Route::get('/customers', [CustomerController::class, 'index'])->middleware('can:customers.view')->name('customers.index');
     Route::post('/customers', [CustomerController::class, 'store'])->middleware('can:customers.create')->name('customers.store');
