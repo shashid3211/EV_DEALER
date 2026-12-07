@@ -22,7 +22,7 @@ This is meaningful implementation progress, but the repository is still an integ
 | Area | Source coverage | Remaining work before certification |
 |---|---|---|
 | P0 Foundation / Identity | User/auth tables, login/logout, password reset, initial Owner provisioning, audit foundation | Clean install, password broker/mail, session revocation, seed repeatability, route and policy runtime tests |
-| P1–P2 Masters / Vehicles | Operational master CRUD UI/API, vehicle catalogue CRUD, vehicle register/search/filter, registration form and vehicle detail with movement history | Vehicle edit/transfer/reservation/status workflows, remaining master dependency checks, full UI coverage and MySQL authorization tests |
+| P1–P2 Masters / Vehicles | Operational master CRUD UI/API, vehicle catalogue CRUD, vehicle register/search/filter, registration form and vehicle detail with movement history and transactional in-stock transfer | Vehicle edit/reservation/status workflows, remaining master dependency checks, full UI coverage and MySQL authorization tests |
 | P3 CRM / Test rides | Lead/activity and test-ride source, routes and pages | Full workflow regression, relationship validation, complete page states and browser tests |
 | P4 Procurement / Inventory | Suppliers, purchase orders, goods receipts, serialized vehicle intake, vehicle stock movement | Supplier payment/reversal and returns, draft PO editing, partial receipt UX, stock count, transfer approvals and race tests |
 | P5 Sales | Quotations, approval, booking, reservation, advances, cancellation and refund request source | Price lists and discount matrix, quotation revision/acceptance/PDF, refund execution, reservation expiry, payment reversal, tax validation |
