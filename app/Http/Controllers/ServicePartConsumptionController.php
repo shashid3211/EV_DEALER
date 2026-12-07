@@ -28,7 +28,7 @@ class ServicePartConsumptionController extends Controller
             'spare_part_id' => ['required', 'exists:spare_parts,id'],
             'part_location_id' => ['required', 'exists:part_locations,id'],
             'part_bin_id' => ['nullable', 'exists:part_bins,id'],
-            'quantity' => ['required', 'numeric', 'gt:0'],
+            'quantity' => ['required', 'numeric', 'gt:0', 'decimal:0,3'],
             'reservation_id' => ['nullable', 'integer', 'exists:part_reservations,id'],
         ]);
 
@@ -91,43 +91,55 @@ class ServicePartConsumptionController extends Controller
         abort_unless($request->user()->can('service.parts.issue'), 403);
         abort_unless((int) $consumption->service_job_card_id === (int) $jobCard->id, 404);
         abort_unless(in_array($jobCard->status, ['approved', 'assigned', 'in_progress'], true), 422,
-            'Issued parts can only be reversed before the job card enters quality control or invoicing.');
+            'Issued parts can only be returned before the job card enters quality control or invoicing.');
 
-        DB::transaction(function () use ($request, $jobCard, $consumption, $inventory, $audit) {
+        $data = $request->validate([
+            'quantity' => ['required', 'numeric', 'gt:0', 'decimal:0,3'],
+        ]);
+
+        DB::transaction(function () use ($request, $jobCard, $consumption, $inventory, $audit, $data) {
             $locked = ServicePartConsumption::query()->lockForUpdate()->findOrFail($consumption->id);
-            if ($locked->reversed_at) {
-                throw ValidationException::withMessages(['consumption' => 'This parts issue has already been reversed.']);
-            }
             if (! $locked->part_location_id || ! $locked->stock_movement_id) {
-                throw ValidationException::withMessages(['consumption' => 'This legacy issue has no stock location/movement reference and cannot be safely reversed.']);
+                throw ValidationException::withMessages(['consumption' => 'This legacy issue has no stock location/movement reference and cannot be safely returned.']);
+            }
+
+            $remaining = round((float) $locked->quantity - (float) $locked->quantity_returned, 3);
+            $quantity = round((float) $data['quantity'], 3);
+            if ($quantity > $remaining) {
+                throw ValidationException::withMessages(['quantity' => 'Return quantity exceeds the unreturned issued quantity.']);
             }
 
             $movement = $inventory->move(
                 (int) $locked->spare_part_id,
                 (int) $locked->part_location_id,
                 $locked->part_bin_id ? (int) $locked->part_bin_id : null,
-                (float) $locked->quantity,
+                $quantity,
                 'service_issue_reversal',
                 (int) $request->user()->id,
                 ServicePartConsumption::class,
                 $locked->id,
                 (float) $locked->unit_cost,
-                'Reversal of issue for job card '.$jobCard->job_card_number,
+                'Returned '.$quantity.' against job card '.$jobCard->job_card_number,
             );
 
+            $totalReturned = round((float) $locked->quantity_returned + $quantity, 3);
+            $fullyReturned = $totalReturned >= (float) $locked->quantity;
             $locked->update([
-                'reversed_at' => now(),
-                'reversed_by' => $request->user()->id,
+                'quantity_returned' => $totalReturned,
+                'reversed_at' => $fullyReturned ? now() : null,
+                'reversed_by' => $fullyReturned ? $request->user()->id : null,
             ]);
 
-            $audit->record('service_part.issue_reversed', $locked, [], [
+            $audit->record('service_part.issue_partially_returned', $locked, [], [
                 'service_job_card_id' => $jobCard->id,
                 'original_stock_movement_id' => $locked->stock_movement_id,
-                'reversal_stock_movement_id' => $movement->id,
-                'quantity_returned' => $locked->quantity,
+                'return_stock_movement_id' => $movement->id,
+                'quantity_returned_this_time' => $quantity,
+                'total_quantity_returned' => $totalReturned,
+                'remaining_quantity' => round((float) $locked->quantity - $totalReturned, 3),
             ]);
         });
 
-        return back()->with('success', 'Issued part quantity returned to its original stock location.');
+        return back()->with('success', 'Returned quantity posted to the original stock location.');
     }
 }
