@@ -10,6 +10,10 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/catalogue/brands', [CatalogueController::class, 'storeBrand'])->middleware('can:catalogue.manage')->name('catalogue.brands.store');
     Route::post('/catalogue/models', [CatalogueController::class, 'storeModel'])->middleware('can:catalogue.manage')->name('catalogue.models.store');
     Route::post('/catalogue/variants', [CatalogueController::class, 'storeVariant'])->middleware('can:catalogue.manage')->name('catalogue.variants.store');
+    Route::put('/catalogue/brands/{brand}', [CatalogueController::class, 'updateBrand'])->middleware('can:catalogue.manage')->name('catalogue.brands.update');
+    Route::put('/catalogue/models/{model}', [CatalogueController::class, 'updateModel'])->middleware('can:catalogue.manage')->name('catalogue.models.update');
+    Route::put('/catalogue/variants/{variant}', [CatalogueController::class, 'updateVariant'])->middleware('can:catalogue.manage')->name('catalogue.variants.update');
+    Route::patch('/catalogue/models/{model}/deactivate', [CatalogueController::class, 'deactivateModel'])->middleware('can:catalogue.manage')->name('catalogue.models.deactivate');
     Route::patch('/catalogue/brands/{brand}/deactivate', [CatalogueController::class, 'deactivateBrand'])->middleware('can:catalogue.manage')->name('catalogue.brands.deactivate');
     Route::patch('/catalogue/variants/{variant}/deactivate', [CatalogueController::class, 'deactivateVariant'])->middleware('can:catalogue.manage')->name('catalogue.variants.deactivate');
 
