@@ -14,6 +14,17 @@
 - Sales order conversion with one-sales-order-per-booking database constraint.
 - Audit events, route declarations, permission seeder and migration.
 
+## Configurable quotation item catalogue — source increment
+
+- Added an administrator-managed quotation item catalogue with unique code, reusable document description, default unit price, optional tax rate and active/inactive state.
+- Added create/update/deactivate actions protected by `settings.manage` and audit events.
+- Master Data settings now exposes quotation item administration.
+- Active configured items are supplied to the quotation creation page. Selecting one prefills the line description, unit price and configured tax rate; the salesperson can adjust the values for that quotation.
+- The quotation line stores its own description, unit price, discount and tax rate. It does not retain a live dependency on the catalogue record, so later catalogue edits do not rewrite the saved quotation.
+- Removed the fixed default quotation description and 5% tax value from the quotation form.
+
+**Remaining in this area:** the current quotation form still creates one vehicle-variant line. A full multi-line quotation editor, non-vehicle line support, and reusable item support across proforma invoices/sales invoices are not included in this increment. Runtime migrations, Pest tests, TypeScript typecheck and browser validation have not been executed.
+
 ## Not yet certified
 - Pricing configuration (ex-showroom, insurance, registration, accessories, subsidy,
   handling, logistics) and effective-dated price lists.
