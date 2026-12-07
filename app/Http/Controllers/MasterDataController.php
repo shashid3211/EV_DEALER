@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Colour;
 use App\Models\PaymentMethod;
+use App\Models\QuotationCatalogueItem;
 use App\Models\ServiceCategory;
 use App\Models\StockLocation;
 use App\Models\Vehicle;
@@ -23,7 +24,8 @@ class MasterDataController extends Controller
             'stockLocations' => StockLocation::orderBy('name')->get(),
             'colours' => Colour::orderBy('name')->get(),
             'serviceCategories' => ServiceCategory::orderBy('name')->get(),
-            'paymentMethods' => PaymentMethod::orderBy('name')->get(),\n            'quotationItems' => QuotationCatalogueItem::orderBy('name')->get(),
+            'paymentMethods' => PaymentMethod::orderBy('name')->get(),
+            'quotationItems' => QuotationCatalogueItem::orderBy('name')->get(),
             'canManage' => $request->user()->can('settings.manage'),
         ]);
     }
