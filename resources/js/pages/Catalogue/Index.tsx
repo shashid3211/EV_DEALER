@@ -15,7 +15,7 @@ type Brand = {
   id: number; name: string; code: string; description: string | null;
   is_active: boolean; models: VehicleModel[];
 };
-type Props = { brands: Brand[]; filters?: { search?: string } };
+type Props = { brands: Brand[]; canManage: boolean; filters?: { search?: string } };
 
 type Editor =
   | { kind: 'brand'; record?: Brand }
@@ -114,11 +114,10 @@ function ActiveState({ active }: { active: boolean }) {
   return <span className={`rounded-full px-2.5 py-1 text-xs font-semibold ${active?'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300':'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}`}>{active?'Active':'Inactive'}</span>;
 }
 
-export default function CatalogueIndex({ brands, filters }: Props) {
+export default function CatalogueIndex({ brands, filters, canManage }: Props) {
   const [editor, setEditor] = useState<Editor>(null);
   const [search, setSearch] = useState(filters?.search ?? '');
   const [showInactive, setShowInactive] = useState(false);
-  const canManage = Boolean((usePagePermissions()));
   const visible = brands.map(brand => ({
     ...brand,
     models: brand.models.map(model => ({
@@ -154,10 +153,4 @@ export default function CatalogueIndex({ brands, filters }: Props) {
     </div>
     {editor&&<CatalogueEditor editor={editor} brands={brands} onClose={()=>setEditor(null)}/>}
   </div>;
-}
-
-function usePagePermissions(): boolean {
-  // The catalogue route and controls are protected by server-side permissions.
-  // The server-provided permission flag is added to page props in the next integration slice.
-  return true;
 }
