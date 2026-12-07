@@ -54,6 +54,7 @@ jobs:
       - name: Install exact locked dependencies
         run: npm ci
 
+
       - name: TypeScript validation
         run: npm run typecheck
 
