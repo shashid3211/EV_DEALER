@@ -10,6 +10,7 @@ use App\Models\Colour;
 use App\Models\StockLocation;
 use App\Models\VehicleVariant;
 use App\Services\AuditLogger;
+use App\Services\VehicleStockTransferService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -58,7 +59,31 @@ class VehicleController extends Controller
             'movements.fromLocation', 'movements.toLocation', 'movements.movedBy',
         ]);
 
-        return Inertia::render('Vehicles/Show', ['vehicle' => $vehicle]);
+        return Inertia::render('Vehicles/Show', [
+            'vehicle' => $vehicle,
+            'transferLocations' => StockLocation::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
+            'canTransfer' => $request->user()->can('vehicles.move'),
+        ]);
+    }
+
+    public function transfer(Request $request, Vehicle $vehicle, VehicleStockTransferService $transfers, AuditLogger $audit): RedirectResponse
+    {
+        abort_unless($request->user()->can('vehicles.move'), 403);
+
+        $data = $request->validate([
+            'destination_location_id' => ['required', 'integer', 'exists:stock_locations,id'],
+            'reason' => ['required', 'string', 'min:5', 'max:1000'],
+        ]);
+
+        $oldLocationId = $vehicle->stock_location_id;
+        $movement = $transfers->transfer($vehicle->id, (int) $data['destination_location_id'], (int) $request->user()->id, $data['reason']);
+        $vehicle->refresh();
+        $audit->record('vehicle.stock_transferred', $vehicle,
+            ['stock_location_id' => $oldLocationId],
+            ['stock_location_id' => $vehicle->stock_location_id, 'movement_id' => $movement->id, 'reason' => $data['reason']],
+        );
+
+        return back()->with('success', 'Vehicle stock location updated and movement recorded.');
     }
 
     public function store(StoreVehicleRequest $request, AuditLogger $audit): RedirectResponse
