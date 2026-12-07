@@ -75,13 +75,20 @@ class VehicleController extends Controller
             'reason' => ['required', 'string', 'min:5', 'max:1000'],
         ]);
 
-        $oldLocationId = $vehicle->stock_location_id;
-        $movement = $transfers->transfer($vehicle->id, (int) $data['destination_location_id'], (int) $request->user()->id, $data['reason']);
-        $vehicle->refresh();
-        $audit->record('vehicle.stock_transferred', $vehicle,
-            ['stock_location_id' => $oldLocationId],
-            ['stock_location_id' => $vehicle->stock_location_id, 'movement_id' => $movement->id, 'reason' => $data['reason']],
-        );
+        DB::transaction(function () use ($vehicle, $transfers, $audit, $data, $request) {
+            $movement = $transfers->transfer(
+                $vehicle->id,
+                (int) $data['destination_location_id'],
+                (int) $request->user()->id,
+                $data['reason'],
+            );
+
+            $vehicle->refresh();
+            $audit->record('vehicle.stock_transferred', $vehicle,
+                ['stock_location_id' => $movement->from_location_id],
+                ['stock_location_id' => $movement->to_location_id, 'movement_id' => $movement->id, 'reason' => $data['reason']],
+            );
+        });
 
         return back()->with('success', 'Vehicle stock location updated and movement recorded.');
     }
