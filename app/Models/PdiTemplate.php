@@ -14,7 +14,7 @@ class PdiTemplate extends Model
         return ['is_active' => 'boolean', 'version' => 'integer'];
     }
 
-    public function items(): HasMany
+    public function brand(): BelongsTo\n    {\n        return $this->belongsTo(Brand::class);\n    }\n\n    public function vehicleModel(): BelongsTo\n    {\n        return $this->belongsTo(VehicleModel::class, 'vehicle_model_id');\n    }\n\n    public function items(): HasMany
     {
         return $this->hasMany(PdiTemplateItem::class)->orderBy('sort_order');
     }
