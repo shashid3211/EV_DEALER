@@ -1,8 +1,8 @@
 <?php
 
-use App\\Models\\QuotationCatalogueItem;
-use App\\Models\\User;
-use Spatie\\Permission\\Models\\Permission;
+use App\Models\QuotationCatalogueItem;
+use App\Models\User;
+use Spatie\Permission\Models\Permission;
 
 it('provides only active configured quotation items to quotation creation', function () {
     $permission = Permission::findOrCreate('sales.view', 'web');
