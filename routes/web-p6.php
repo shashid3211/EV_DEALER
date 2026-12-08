@@ -16,7 +16,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/delivery/pdi/{pdi}', [VehiclePdiController::class, 'show'])->middleware('can:delivery.pdi.view')->name('pdi.show');
     Route::put('/delivery/pdi/{pdi}/results', [VehiclePdiController::class, 'saveResults'])->middleware('can:delivery.pdi.manage')->name('pdi.results');
     Route::patch('/delivery/pdi/{pdi}/submit', [VehiclePdiController::class, 'submitForApproval'])->middleware('can:delivery.pdi.approve')->name('pdi.submit');
-    Route::patch('/delivery/pdi/{pdi}/reopen', [VehiclePdiController::class, 'failAndReopen'])->middleware('can:delivery.pdi.manage')->name('pdi.reopen');
+    Route::patch('/delivery/pdi/{pdi}/reopen', [VehiclePdiController::class, 'failAndReopen'])->middleware('can:delivery.pdi.approve')->name('pdi.reopen');
 
     Route::get('/sales/invoices', [SalesInvoiceController::class, 'index'])->middleware('can:sales-invoices.view')->name('sales-invoices.index');
     Route::post('/sales/orders/{salesOrder}/invoice', [SalesInvoiceController::class, 'issue'])->middleware('can:sales-invoices.issue')->name('sales-invoices.issue');
