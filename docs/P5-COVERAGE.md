@@ -7,6 +7,7 @@
 - The quotation editor supports multiple lines, adding/removing lines, per-line catalogue selection, description, quantity, unit price, discount and tax rate.
 - Store validation accepts up to 50 lines, quantities up to 999, and nullable vehicle variants; decimal-safe pricing remains centralized in `SalesPricingService`.
 - A schema migration makes `quotation_items.vehicle_variant_id` nullable while retaining its foreign-key integrity. Rollback refuses to discard non-vehicle line data.
+- Added feature-test source for creating multiple standalone lines and asserting persisted line snapshots and totals, plus a pricing unit test for standalone-line calculations.
 - Quotation create/list/detail with itemized pricing.
 - Decimal-safe paise calculations and line-level discounts/tax.
 - Quotation submit/approve workflow using dedicated discount approval permission.
