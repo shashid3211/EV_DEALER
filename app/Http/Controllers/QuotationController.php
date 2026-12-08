@@ -10,9 +10,11 @@ use App\Models\VehicleVariant;
 use App\Services\AuditLogger;
 use App\Services\DocumentNumberService;
 use App\Services\SalesPricingService;
+use App\Services\PdfDocumentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -76,6 +78,24 @@ class QuotationController extends Controller
         });
 
         return to_route('quotations.show', $quotation)->with('success', 'Quotation created.');
+    }
+
+    public function downloadPdf(Request $request, Quotation $quotation, PdfDocumentService $documents)
+    {
+        abort_unless($request->user()->can('sales.view'), 403);
+
+        $quotation->load(['customer', 'items.variant.vehicleModel.brand']);
+        $path = $documents->store(
+            'documents.sales.quotation',
+            ['quotation' => $quotation],
+            'generated-documents/quotations',
+        );
+
+        return Storage::disk('local')->download(
+            $path,
+            $quotation->quotation_number.'.pdf',
+            ['Content-Type' => 'application/pdf'],
+        );
     }
 
     public function show(Request $request, Quotation $quotation): Response

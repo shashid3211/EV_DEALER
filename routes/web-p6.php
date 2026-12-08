@@ -20,6 +20,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/sales/invoices', [SalesInvoiceController::class, 'index'])->middleware('can:sales-invoices.view')->name('sales-invoices.index');
     Route::post('/sales/orders/{salesOrder}/invoice', [SalesInvoiceController::class, 'issue'])->middleware('can:sales-invoices.issue')->name('sales-invoices.issue');
+    Route::get('/sales/invoices/{salesInvoice}/pdf', [SalesInvoiceController::class, 'downloadPdf'])->middleware('can:sales-invoices.view')->name('sales-invoices.pdf');
     Route::get('/sales/invoices/{salesInvoice}', [SalesInvoiceController::class, 'show'])->middleware('can:sales-invoices.view')->name('sales-invoices.show');
     Route::post('/sales/invoices/{salesInvoice}/receipts', [SalesInvoiceController::class, 'collectPayment'])->middleware('can:sales-invoices.collect')->name('sales-invoices.receipts.store');
 

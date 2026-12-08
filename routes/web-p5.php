@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth'])->group(function () {
     Route::get('/sales/quotations', [QuotationController::class, 'index'])->middleware('can:sales.view')->name('quotations.index');
     Route::post('/sales/quotations', [QuotationController::class, 'store'])->middleware('can:sales.create')->name('quotations.store');
+    Route::get('/sales/quotations/{quotation}/pdf', [QuotationController::class, 'downloadPdf'])->middleware('can:sales.view')->name('quotations.pdf');
     Route::get('/sales/quotations/{quotation}', [QuotationController::class, 'show'])->middleware('can:sales.view')->name('quotations.show');
     Route::patch('/sales/quotations/{quotation}/submit', [QuotationController::class, 'submitForApproval'])->middleware('can:sales.create')->name('quotations.submit');
     Route::patch('/sales/quotations/{quotation}/approve', [QuotationController::class, 'approve'])->middleware('can:sales.discount.approve')->name('quotations.approve');

@@ -12,9 +12,11 @@ use App\Enums\VehicleStatus;
 use App\Services\AuditLogger;
 use App\Services\DecimalAmount;
 use App\Services\DocumentNumberService;
+use App\Services\PdfDocumentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -107,6 +109,24 @@ class SalesInvoiceController extends Controller
         });
 
         return to_route('sales-invoices.show', $invoice)->with('success', 'Sales invoice issued.');
+    }
+
+    public function downloadPdf(Request $request, SalesInvoice $salesInvoice, PdfDocumentService $documents)
+    {
+        abort_unless($request->user()->can('sales-invoices.view'), 403);
+
+        $salesInvoice->load(['customer', 'vehicle', 'lines']);
+        $path = $documents->store(
+            'documents.sales.invoice',
+            ['invoice' => $salesInvoice],
+            'generated-documents/sales-invoices',
+        );
+
+        return Storage::disk('local')->download(
+            $path,
+            $salesInvoice->invoice_number.'.pdf',
+            ['Content-Type' => 'application/pdf'],
+        );
     }
 
     public function show(Request $request, SalesInvoice $salesInvoice): Response
