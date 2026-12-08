@@ -138,8 +138,8 @@ class PdiTemplateController extends Controller
     private function assertNoActiveDuplicate(array $data): void
     {
         $query = PdiTemplate::query()->where('name', $data['name'])->where('is_active', true);
-        $data['brand_id'] ? $query->where('brand_id', $data['brand_id']) : $query->whereNull('brand_id');
-        $data['vehicle_model_id'] ? $query->where('vehicle_model_id', $data['vehicle_model_id']) : $query->whereNull('vehicle_model_id');
+        ($data['brand_id'] ?? null) ? $query->where('brand_id', $data['brand_id']) : $query->whereNull('brand_id');
+        ($data['vehicle_model_id'] ?? null) ? $query->where('vehicle_model_id', $data['vehicle_model_id']) : $query->whereNull('vehicle_model_id');
         abort_if($query->exists(), 422, 'An active template with this name and applicability already exists. Create a new version instead.');
     }
 }
