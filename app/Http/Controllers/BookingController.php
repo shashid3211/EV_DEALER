@@ -383,4 +383,69 @@ class BookingController extends Controller
 
         return back()->with('success', "Sales order {$order->sales_order_number} created.");
     }
+
+    public function downloadProformaInvoicePdf(
+        Request $request,
+        SalesOrder $salesOrder,
+        PdfDocumentService $documents,
+    ) {
+        abort_unless($request->user()->can('sales.view'), 403);
+        $salesOrder->load(['customer', 'vehicle.variant.vehicleModel.brand', 'items', 'booking.payments.paymentMethod']);
+        $path = $documents->store(
+            'documents.sales.proforma-invoice',
+            ['salesOrder' => $salesOrder],
+            'generated-documents/proforma-invoices',
+        );
+
+        return Storage::disk('local')->download(
+            $path,
+            'PROFORMA-'.$salesOrder->sales_order_number.'.pdf',
+            ['Content-Type' => 'application/pdf'],
+        );
+    }
+
+    public function sendProformaInvoiceViaWhatsApp(
+        Request $request,
+        SalesOrder $salesOrder,
+        PdfDocumentService $documents,
+        CustomerNotificationService $notifications,
+    ): RedirectResponse {
+        abort_unless($request->user()->can('sales.view'), 403);
+        $salesOrder->load(['customer', 'vehicle.variant.vehicleModel.brand', 'items', 'booking.payments.paymentMethod']);
+        $generatedPath = $documents->store(
+            'documents.sales.proforma-invoice',
+            ['salesOrder' => $salesOrder],
+            'generated-documents/proforma-invoices',
+        );
+        $whatsappPath = 'whatsapp-documents/proforma-invoices/'.Str::uuid().'.pdf';
+        $disk = Storage::disk('local');
+
+        try {
+            if (! $disk->copy($generatedPath, $whatsappPath)) {
+                throw new \\RuntimeException('Unable to prepare the proforma invoice PDF for WhatsApp delivery.');
+            }
+            $customerName = trim(($salesOrder->customer->first_name ?? '').' '.($salesOrder->customer->last_name ?? ''));
+            $log = $notifications->queueDocument(
+                $salesOrder->customer_id,
+                'proforma_invoice_document',
+                [
+                    'customer_name' => $customerName ?: ($salesOrder->customer->business_name ?? 'Customer'),
+                    'document_number' => 'PF-'.$salesOrder->sales_order_number,
+                ],
+                $whatsappPath,
+                'PROFORMA-'.$salesOrder->sales_order_number.'.pdf',
+                'Proforma invoice PF-'.$salesOrder->sales_order_number,
+                'proforma-invoice:'.$salesOrder->id.':pdf:'.($salesOrder->updated_at?->timestamp ?? $salesOrder->id),
+            );
+            if (data_get($log->metadata, 'document.path') !== $whatsappPath) {
+                $disk->delete($whatsappPath);
+            }
+        } catch (\\Throwable $exception) {
+            $disk->delete($whatsappPath);
+            throw $exception;
+        }
+
+        return back()->with('success', 'Proforma invoice PDF queued for WhatsApp delivery. Delivery requires the customer’s active WhatsApp consent.');
+    }
+
 }

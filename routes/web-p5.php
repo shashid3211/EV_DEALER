@@ -21,4 +21,6 @@ Route::middleware(['auth'])->group(function () {
     Route::patch('/sales/bookings/{booking}/allocate', [BookingController::class, 'allocate'])->middleware('can:sales.allocate')->name('bookings.allocate');
     Route::patch('/sales/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->middleware('can:sales.cancel')->name('bookings.cancel');
     Route::post('/sales/bookings/{booking}/sales-order', [BookingController::class, 'convertToSalesOrder'])->middleware('can:sales.create')->name('bookings.sales-order');
+    Route::get('/sales/orders/{salesOrder}/proforma/pdf', [BookingController::class, 'downloadProformaInvoicePdf'])->middleware('can:sales.view')->name('sales-orders.proforma.pdf');
+    Route::post('/sales/orders/{salesOrder}/proforma/whatsapp', [BookingController::class, 'sendProformaInvoiceViaWhatsApp'])->middleware('can:sales.view')->name('sales-orders.proforma.whatsapp');
 });

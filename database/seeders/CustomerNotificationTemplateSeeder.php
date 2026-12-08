@@ -11,6 +11,8 @@ class CustomerNotificationTemplateSeeder extends Seeder
         $templates = [
             ['code' => 'battery_health_report_document', 'name' => 'Battery health check-up report PDF',
                 'channel' => 'whatsapp', 'body_template' => 'Hello {{customer_name}}, your battery health report {{document_number}} for vehicle {{vehicle_number}} is attached.'],
+            ['code' => 'proforma_invoice_document', 'name' => 'Proforma invoice PDF',
+                'channel' => 'whatsapp', 'body_template' => 'Hello {{customer_name}}, your proforma invoice {{document_number}} is attached. This is not a tax invoice.'],
             ['code' => 'booking_advance_receipt_document', 'name' => 'Booking advance receipt PDF',
                 'channel' => 'whatsapp', 'body_template' => 'Hello {{customer_name}}, your advance payment receipt {{document_number}} for booking {{booking_number}} is attached. Thank you.'],
             ['code' => 'quotation_document', 'name' => 'Quotation PDF',
