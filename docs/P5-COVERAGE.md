@@ -2,7 +2,11 @@
 
 ## Implemented source
 - Administrator-managed quotation catalogue items with name/code, reusable description, default unit price, optional default tax rate, active/inactive lifecycle, server validation and audit events.
-- Quotation creation loads active configured catalogue items and can apply their description and defaults to the current vehicle quotation line; the saved quotation line retains its own description, unit price and tax snapshot.
+- Quotation creation loads active configured catalogue items and can apply their description and defaults to any quotation line; the saved quotation line retains its own description, unit price and tax snapshot.
+- Quotation lines now support an optional vehicle variant, allowing standalone accessory/charge lines as well as vehicle-linked lines.
+- The quotation editor supports multiple lines, adding/removing lines, per-line catalogue selection, description, quantity, unit price, discount and tax rate.
+- Store validation accepts up to 50 lines, quantities up to 999, and nullable vehicle variants; decimal-safe pricing remains centralized in `SalesPricingService`.
+- A schema migration makes `quotation_items.vehicle_variant_id` nullable while retaining its foreign-key integrity. Rollback refuses to discard non-vehicle line data.
 - Quotation create/list/detail with itemized pricing.
 - Decimal-safe paise calculations and line-level discounts/tax.
 - Quotation submit/approve workflow using dedicated discount approval permission.
@@ -25,13 +29,13 @@
 - The quotation line stores its own description, unit price, discount and tax rate. It does not retain a live dependency on the catalogue record, so later catalogue edits do not rewrite the saved quotation.
 - Removed the fixed default quotation description and 5% tax value from the quotation form.
 
-**Remaining in this area:** the current quotation form still creates one vehicle-variant line. A full multi-line quotation editor, non-vehicle line support, and reusable item support across proforma invoices/sales invoices are not included in this increment. Runtime migrations, Pest tests, TypeScript typecheck and browser validation have not been executed.
+**Remaining in this area:** quotation catalogue items currently prefill line snapshots; there is no live catalogue dependency or line-to-catalogue foreign key. Reusable item support across proforma invoices/sales invoices is not included. Runtime migrations, Pest tests, TypeScript typecheck and browser validation have not been executed.
 
 ## Not yet certified
 - Pricing configuration (ex-showroom, insurance, registration, accessories, subsidy,
   handling, logistics) and effective-dated price lists.
 - Per-role/per-user discount ceilings and multi-level approval matrix.
-- Quotation revision/versioning, PDF print templates, customer acceptance capture. Configured catalogue selection currently fills the existing vehicle line; independent non-vehicle/add-on lines and multi-line quotation editing remain incomplete.
+- Quotation revision/versioning, PDF print templates and customer acceptance capture.
 - Booking payment edit/reversal and refund approval/payment execution.
 - Reservation expiry/release scheduler and hold duration settings.
 - Customer/vehicle ownership validation and duplicate booking edge-case tests.
