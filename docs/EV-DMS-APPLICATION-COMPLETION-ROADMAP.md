@@ -115,7 +115,7 @@ These should not be guessed in code:
 Business-requirement completion takes priority over starting unrelated modules. Implement and verify one user-facing capability at a time, preserving existing workflows:
 
 1. **BR-02.1 — Quotation catalogue items:** administrator CRUD for reusable quotation descriptions and default prices/tax values; consume active items in quotation creation; retain transaction snapshots. Source increment now includes admin CRUD, active-item selection, multi-line quotation editing, optional vehicle variants for standalone lines, and transaction snapshots. Runtime migration, Pest, TypeScript and browser verification remain open.
-2. **BR-02.2 — Invoice catalogue items:** administrator-managed invoice line-item definitions consumed by invoice workflows, with immutable transaction snapshots.
+2. **BR-02.2 — Invoice catalogue items:** administrator CRUD, active/inactive lifecycle, server validation, audit events and settings UI are implemented. Invoice issuance does not yet consume catalogue records; invoice-line selection, pricing/tax treatment and immutable invoice snapshots remain open pending approved business rules.
 3. **BR-02.3 — Service estimate catalogue:** administrator-managed labour/estimate items and service checklist definitions consumed by workshop estimates.
 4. **BR-01 — Dynamic catalogue and operational form options:** audit remaining hard-coded dealership-maintained values and convert only those intended to be configurable.
 5. **BR-04 — Application-designed documents:** implement the supplied quotation, proforma invoice, advance receipt, sales invoice, repair estimate and battery health report structures with printable/PDF output.
