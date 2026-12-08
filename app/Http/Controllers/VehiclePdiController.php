@@ -34,7 +34,9 @@ class VehiclePdiController extends Controller
         return Inertia::render('Delivery/Pdi/Index', [
             'records' => $records,
             'eligibleOrders' => $eligibleOrders,
-            'templates' => PdiTemplate::query()->where('is_active', true)->with('items')->orderBy('name')->get(),
+            'templates' => PdiTemplate::query()->where('is_active', true)
+                ->with(['items', 'brand:id,name', 'vehicleModel:id,brand_id,name'])
+                ->orderBy('name')->get(),
             'canManage' => $request->user()->can('delivery.pdi.manage'),
         ]);
     }
