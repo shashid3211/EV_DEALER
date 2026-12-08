@@ -6,6 +6,7 @@ use App\Models\Booking;
 use App\Models\SalesInvoice;
 use App\Models\SalesInvoiceLine;
 use App\Models\SalesOrder;
+use App\Models\PaymentMethod;
 use App\Models\Vehicle;
 use App\Enums\VehicleStatus;
 use App\Services\AuditLogger;
