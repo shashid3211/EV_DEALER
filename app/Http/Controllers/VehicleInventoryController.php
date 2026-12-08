@@ -7,6 +7,7 @@ use App\Models\Vehicle;
 use App\Models\VehicleInventoryAdjustment;
 use App\Models\VehicleMovement;
 use App\Models\StockLocation;
+use App\Models\Brand;
 use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -21,18 +22,42 @@ class VehicleInventoryController extends Controller
     {
         abort_unless($request->user()->can('inventory.view'), 403);
 
+        $filters = $request->validate([
+            'location_id' => ['nullable', 'integer', 'exists:stock_locations,id'],
+            'status' => ['nullable', Rule::in(array_map(fn ($case) => $case->value, VehicleStatus::cases()))],
+            'brand_id' => ['nullable', 'integer', 'exists:brands,id'],
+            'search' => ['nullable', 'string', 'max:120'],
+        ]);
+
         $vehicles = Vehicle::query()
             ->with(['variant.vehicleModel.brand', 'colour', 'stockLocation'])
-            ->when($request->filled('location_id'), fn ($q) => $q->where('stock_location_id', $request->integer('location_id')))
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')))
-            ->when($request->filled('brand_id'), fn ($q) => $q->whereHas('variant.vehicleModel', fn ($m) => $m->where('brand_id', $request->integer('brand_id'))))
-            ->orderBy('created_at', 'desc')
+            ->when($filters['location_id'] ?? null, fn ($q, $id) => $q->where('stock_location_id', $id))
+            ->when($filters['status'] ?? null, fn ($q, $status) => $q->where('status', $status))
+            ->when($filters['brand_id'] ?? null, fn ($q, $id) => $q->whereHas('variant.vehicleModel', fn ($m) => $m->where('brand_id', $id)))
+            ->when(trim($filters['search'] ?? '') !== '', function ($query) use ($filters) {
+                $term = trim($filters['search']);
+                $query->where(function ($q) use ($term) {
+                    $q->where('chassis_number', 'like', '%'.$term.'%')
+                        ->orWhere('vin', 'like', '%'.$term.'%')
+                        ->orWhere('motor_serial_number', 'like', '%'.$term.'%')
+                        ->orWhereHas('variant.vehicleModel.brand', fn ($brand) => $brand->where('name', 'like', '%'.$term.'%'))
+                        ->orWhereHas('variant.vehicleModel', fn ($model) => $model->where('name', 'like', '%'.$term.'%'))
+                        ->orWhereHas('variant', fn ($variant) => $variant->where('name', 'like', '%'.$term.'%'));
+                });
+            })
+            ->orderByDesc('created_at')->orderByDesc('id')
             ->paginate(30)->withQueryString();
+
+        $inventorySummary = Vehicle::query()
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')->pluck('total', 'status');
 
         return Inertia::render('Inventory/Vehicles/Index', [
             'vehicles' => $vehicles,
             'locations' => StockLocation::where('is_active', true)->orderBy('name')->get(['id', 'name']),
-            'filters' => $request->only('location_id', 'status', 'brand_id'),
+            'brands' => Brand::where('is_active', true)->orderBy('name')->get(['id', 'name']),
+            'inventorySummary' => $inventorySummary,
+            'filters' => ['location_id' => $filters['location_id'] ?? '', 'status' => $filters['status'] ?? '', 'brand_id' => $filters['brand_id'] ?? '', 'search' => $filters['search'] ?? ''],
         ]);
     }
 
