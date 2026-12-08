@@ -152,16 +152,19 @@ class QuotationController extends Controller
         abort_unless($request->user()->can('sales.view'), 403);
         $quotation->load(['customer', 'lead', 'items.variant.vehicleModel.brand']);
 
-        $whatsappDelivery = CustomerNotificationLog::query()
+        $whatsappDeliveries = CustomerNotificationLog::query()
             ->where('customer_id', $quotation->customer_id)
             ->whereHas('template', fn ($query) => $query->where('code', 'quotation_document'))
             ->where('metadata->document->filename', $quotation->quotation_number.'.pdf')
             ->latest('id')
-            ->first(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'delivered_at', 'read_at', 'attempts']);
+            ->limit(10)
+            ->get(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'delivered_at', 'read_at', 'attempts', 'created_at']);
+        $whatsappDelivery = $whatsappDeliveries->first();
 
         return Inertia::render('Sales/Quotations/Show', [
             'quotation' => $quotation,
             'whatsappDelivery' => $whatsappDelivery,
+            'whatsappDeliveries' => $whatsappDeliveries,
             'canRetryWhatsApp' => $request->user()->can('notifications.logs.retry'),
         ]);
     }

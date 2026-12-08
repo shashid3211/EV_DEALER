@@ -183,16 +183,19 @@ class SalesInvoiceController extends Controller
         abort_unless($request->user()->can('sales-invoices.view'), 403);
         $salesInvoice->load(['customer', 'vehicle', 'lines', 'receipts.paymentMethod']);
 
-        $whatsappDelivery = CustomerNotificationLog::query()
+        $whatsappDeliveries = CustomerNotificationLog::query()
             ->where('customer_id', $salesInvoice->customer_id)
             ->whereHas('template', fn ($query) => $query->where('code', 'sales_invoice_document'))
             ->where('metadata->document->filename', $salesInvoice->invoice_number.'.pdf')
             ->latest('id')
-            ->first(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'delivered_at', 'read_at', 'attempts']);
+            ->limit(10)
+            ->get(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'delivered_at', 'read_at', 'attempts', 'created_at']);
+        $whatsappDelivery = $whatsappDeliveries->first();
 
         return Inertia::render('Sales/Invoices/Show', [
             'invoice' => $salesInvoice,
             'whatsappDelivery' => $whatsappDelivery,
+            'whatsappDeliveries' => $whatsappDeliveries,
             'canRetryWhatsApp' => $request->user()->can('notifications.logs.retry'),
             'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'requires_reference']),
             'canCollectPayment' => $request->user()->can('sales-invoices.collect'),

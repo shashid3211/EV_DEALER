@@ -4,12 +4,12 @@ import { AppLayout } from '@/layouts/app-layout';
 import { StatusBadge } from '@/components/app/status-badge';
 import { ArrowLeft, ReceiptText } from 'lucide-react';
 
-type Props = { invoice: any; paymentMethods: any[]; canCollectPayment: boolean; whatsappDelivery: any; canRetryWhatsApp: boolean };
+type Props = { invoice: any; paymentMethods: any[]; canCollectPayment: boolean; whatsappDelivery: any; whatsappDeliveries: any[]; canRetryWhatsApp: boolean };
 const field = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950';
 const button = 'rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50';
 const money = (value: any) => `₹${Number(value ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-export default function Page({ invoice: i, paymentMethods, canCollectPayment, whatsappDelivery, canRetryWhatsApp }: Props) {
+export default function Page({ invoice: i, paymentMethods, canCollectPayment, whatsappDelivery, whatsappDeliveries, canRetryWhatsApp }: Props) {
   const whatsapp = useForm({});
   const retry = useForm({});
   const receipt = useForm({ amount: String(i.balance_due ?? ''), payment_date: new Date().toISOString().slice(0, 10), payment_method_id: '', transaction_reference: '' });
@@ -24,7 +24,7 @@ export default function Page({ invoice: i, paymentMethods, canCollectPayment, wh
     <header className="flex flex-wrap items-start justify-between gap-3"><div><h1 className="text-2xl font-semibold">{i.invoice_number}</h1><p className="mt-1 text-sm text-slate-500">Vehicle sales invoice · {i.invoice_date}</p></div><div className="flex flex-wrap items-center gap-2"><a href={`/sales/invoices/${i.id}/pdf`} className="rounded-lg border px-3 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-700">Download PDF</a><button type="button" onClick={() => whatsapp.post(`/sales/invoices/${i.id}/whatsapp`)} disabled={whatsapp.processing} className="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-medium text-white disabled:opacity-50">{whatsapp.processing ? 'Queueing…' : 'Send PDF via WhatsApp'}</button><StatusBadge status={i.status} /></div></header>
 
     <section className="rounded-xl border bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900">
-      <div className="flex flex-wrap items-center justify-between gap-2"><strong>WhatsApp delivery</strong><div className="flex items-center gap-2">{whatsappDelivery && <StatusBadge status={whatsappDelivery.status} />}<button type="button" onClick={() => router.reload({ only: ['whatsappDelivery'], preserveScroll: true })} className="rounded-lg border px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700">Refresh status</button></div></div>
+      <div className="flex flex-wrap items-center justify-between gap-2"><strong>WhatsApp delivery</strong><div className="flex items-center gap-2">{whatsappDelivery && <StatusBadge status={whatsappDelivery.status} />}<button type="button" onClick={() => router.reload({ only: ['whatsappDelivery', 'whatsappDeliveries'], preserveScroll: true })} className="rounded-lg border px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700">Refresh status</button></div></div>
       {!whatsappDelivery ? <p className="mt-2 text-slate-500">No WhatsApp delivery has been queued for this invoice.</p> : <>
         <p className="mt-2 text-xs text-slate-500">Attempts: {whatsappDelivery.attempts ?? 0}</p>
         {whatsappDelivery.sent_at && <p className="mt-2 text-xs text-slate-500">Sent at {whatsappDelivery.sent_at}</p>}
@@ -35,6 +35,11 @@ export default function Page({ invoice: i, paymentMethods, canCollectPayment, wh
         {whatsappDelivery.status === 'failed' && canRetryWhatsApp && <button type="button" onClick={() => retry.patch(`/notifications/logs/${whatsappDelivery.id}/retry`, { onSuccess: () => router.reload({ only: ['whatsappDelivery'], preserveScroll: true }) })} disabled={retry.processing} className="mt-3 rounded-lg bg-amber-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-50">{retry.processing ? 'Queueing retry…' : 'Retry WhatsApp delivery'}</button>}
       </>}
       {Object.values(retry.errors).map((error, index) => <p key={index} className="mt-2 text-xs text-red-600">{error}</p>)}
+    </section>
+
+    <section className="rounded-xl border bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900">
+      <div className="mb-3 flex items-center justify-between gap-2"><h2 className="font-semibold">WhatsApp delivery history</h2><span className="text-xs text-slate-500">Latest 10 attempts</span></div>
+      {!whatsappDeliveries?.length ? <p className="text-slate-500">No delivery history yet.</p> : <div className="space-y-3">{whatsappDeliveries.map((delivery: any) => <article key={delivery.id} className="rounded-lg border p-3 dark:border-slate-700"><div className="flex flex-wrap items-center justify-between gap-2"><span className="font-medium">Attempt #{delivery.id}</span><StatusBadge status={delivery.status} /></div><p className="mt-1 text-xs text-slate-500">Queued: {delivery.created_at || delivery.scheduled_at || '—'} · Attempts: {delivery.attempts ?? 0}</p>{delivery.sent_at && <p className="mt-1 text-xs text-slate-500">Sent: {delivery.sent_at}</p>}{delivery.delivered_at && <p className="mt-1 text-xs text-slate-500">Delivered: {delivery.delivered_at}</p>}{delivery.read_at && <p className="mt-1 text-xs text-slate-500">Read: {delivery.read_at}</p>}{delivery.failure_reason && <p className="mt-2 text-red-600">{delivery.failure_reason}</p>}{delivery.provider_reference && <p className="mt-2 break-all text-xs text-slate-500">Provider: {delivery.provider_reference}</p>}{delivery.status === 'failed' && canRetryWhatsApp && <button type="button" onClick={() => retry.patch(`/notifications/logs/${delivery.id}/retry`, { onSuccess: () => router.reload({ only: ['whatsappDelivery', 'whatsappDeliveries'], preserveScroll: true }) })} disabled={retry.processing} className="mt-2 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50">{retry.processing ? 'Queueing…' : 'Retry this attempt'}</button>}</article>)}</div>}
     </section>
 
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4"><Info label="Customer" value={i.customer?.business_name || [i.customer?.first_name, i.customer?.last_name].filter(Boolean).join(' ')} /><Info label="Vehicle chassis" value={i.vehicle?.chassis_number} /><Info label="Invoice total" value={money(i.grand_total)} /><Info label="Balance due" value={money(i.balance_due)} /></div>

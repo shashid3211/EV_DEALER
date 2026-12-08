@@ -2,9 +2,9 @@ import { Link, router, useForm } from '@inertiajs/react';
 import { AppLayout } from '@/layouts/app-layout';
 import { StatusBadge } from '@/components/app/status-badge';
 
-type Props = { quotation: any; whatsappDelivery: any; canRetryWhatsApp: boolean };
+type Props = { quotation: any; whatsappDelivery: any; whatsappDeliveries: any[]; canRetryWhatsApp: boolean };
 
-export default function Page({ quotation: q, whatsappDelivery, canRetryWhatsApp }: Props) {
+export default function Page({ quotation: q, whatsappDelivery, whatsappDeliveries, canRetryWhatsApp }: Props) {
   const submit = useForm({});
   const whatsapp = useForm({});
   const retry = useForm({});
@@ -30,7 +30,7 @@ export default function Page({ quotation: q, whatsappDelivery, canRetryWhatsApp 
         <strong>WhatsApp delivery</strong>
         <div className="flex items-center gap-2">
           {whatsappDelivery && <StatusBadge status={whatsappDelivery.status} />}
-          <button type="button" onClick={() => router.reload({ only: ['whatsappDelivery'], preserveScroll: true })} className="rounded-lg border px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700">Refresh status</button>
+          <button type="button" onClick={() => router.reload({ only: ['whatsappDelivery', 'whatsappDeliveries'], preserveScroll: true })} className="rounded-lg border px-3 py-1.5 text-xs font-medium hover:bg-slate-50 dark:border-slate-700">Refresh status</button>
         </div>
       </div>
       {!whatsappDelivery ? <p className="mt-2 text-sm text-slate-500">No WhatsApp delivery has been queued for this quotation.</p> : <>
@@ -43,6 +43,13 @@ export default function Page({ quotation: q, whatsappDelivery, canRetryWhatsApp 
         {whatsappDelivery.status === 'failed' && canRetryWhatsApp && <button type="button" onClick={() => retry.patch(`/notifications/logs/${whatsappDelivery.id}/retry`, { onSuccess: () => router.reload({ only: ['whatsappDelivery'], preserveScroll: true }) })} disabled={retry.processing} className="mt-3 rounded-lg bg-amber-600 px-3 py-2 text-sm font-medium text-white disabled:opacity-50">{retry.processing ? 'Queueing retry…' : 'Retry WhatsApp delivery'}</button>}
       </>}
       {retry.errors && Object.values(retry.errors).map((error, index) => <p key={index} className="mt-2 text-xs text-red-600">{error}</p>)}
+    </section>
+
+    </section>
+
+    <section className="rounded-xl border bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
+      <div className="mb-3 flex items-center justify-between gap-2"><h2 className="font-semibold">WhatsApp delivery history</h2><span className="text-xs text-slate-500">Latest 10 attempts</span></div>
+      {!whatsappDeliveries?.length ? <p className="text-sm text-slate-500">No delivery history yet.</p> : <div className="space-y-3">{whatsappDeliveries.map((delivery: any) => <article key={delivery.id} className="rounded-lg border p-3 dark:border-slate-700"><div className="flex flex-wrap items-center justify-between gap-2"><div className="text-sm font-medium">Attempt #{delivery.id}</div><StatusBadge status={delivery.status} /></div><p className="mt-1 text-xs text-slate-500">Queued: {delivery.created_at || delivery.scheduled_at || '—'} · Attempts: {delivery.attempts ?? 0}</p>{delivery.sent_at && <p className="mt-1 text-xs text-slate-500">Sent: {delivery.sent_at}</p>}{delivery.delivered_at && <p className="mt-1 text-xs text-slate-500">Delivered: {delivery.delivered_at}</p>}{delivery.read_at && <p className="mt-1 text-xs text-slate-500">Read: {delivery.read_at}</p>}{delivery.failure_reason && <p className="mt-2 text-xs text-red-600">{delivery.failure_reason}</p>}{delivery.provider_reference && <p className="mt-2 break-all text-xs text-slate-500">Provider: {delivery.provider_reference}</p>}{delivery.status === 'failed' && canRetryWhatsApp && <button type="button" onClick={() => retry.patch(`/notifications/logs/${delivery.id}/retry`, { onSuccess: () => router.reload({ only: ['whatsappDelivery', 'whatsappDeliveries'], preserveScroll: true }) })} disabled={retry.processing} className="mt-2 rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-medium text-white disabled:opacity-50">{retry.processing ? 'Queueing…' : 'Retry this attempt'}</button>}</article>)}</div>}
     </section>
 
     <section className="rounded-xl border bg-white p-4 dark:border-slate-800 dark:bg-slate-900">
