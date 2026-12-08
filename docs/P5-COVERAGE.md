@@ -11,7 +11,7 @@
 - Quotation create/list/detail with itemized pricing.
 - Decimal-safe paise calculations and line-level discounts/tax.
 - Quotation submit/approve workflow using dedicated discount approval permission.
-- Booking creation with customer/quotation validation.
+- Booking creation with customer/quotation validation. Booking form now lists approved, unexpired quotations for the selected customer; the linked quotation and its line snapshot are visible on booking detail. The quotation is explicitly a reference: booking price, discount, tax and advance remain separately entered and sales-order conversion continues to use the booking totals only.
 - Vehicle row lock and active reservation check before booking.
 - Vehicle state changes to reserved in the booking transaction.
 - Booking advance receipt record with payment method and transaction reference.
@@ -39,7 +39,7 @@
 - Quotation revision/versioning, PDF print templates and customer acceptance capture.
 - Booking payment edit/reversal and refund approval/payment execution.
 - Reservation expiry/release scheduler and hold duration settings.
-- Customer/vehicle ownership validation and duplicate booking edge-case tests.
+- Customer/vehicle ownership validation and duplicate booking edge-case tests. Quotation-to-booking commercial total reconciliation remains intentionally unresolved; quotation add-ons are not automatically carried into booking, sales order or invoice totals.
 - Full GST/tax calculation and invoice compliance validation by a qualified Indian tax
   professional.
 - Delivery/PDI and invoice integration (next development increments).
