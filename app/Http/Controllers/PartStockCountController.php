@@ -28,6 +28,9 @@ class PartStockCountController extends Controller
                 'notes' => $data['notes'] ?? null,
             ]);
             $balances = PartStockBalance::where('part_location_id', $count->part_location_id)->orderBy('spare_part_id')->orderBy('part_bin_id')->get();
+            if ($balances->isEmpty()) {
+                throw ValidationException::withMessages(['part_location_id' => 'There are no stock balance records at this location to count.']);
+            }
             foreach ($balances as $balance) {
                 $count->lines()->create([
                     'spare_part_id' => $balance->spare_part_id, 'part_bin_id' => $balance->part_bin_id,
@@ -46,11 +49,11 @@ class PartStockCountController extends Controller
     {
         abort_unless($request->user()->can('parts.stock-counts.manage'), 403);
         return \Inertia\Inertia::render('Parts/Operations/StockCount', [
-            'count' => $count->load(['location', 'countedBy:id,name', 'approvedBy:id,name', 'lines.sparePart:id,sku,name']),
+            'count' => $count->load(['location', 'countedBy:id,name', 'approvedBy:id,name', 'lines.sparePart:id,sku,name', 'lines.bin:id,code']),
         ]);
     }
 
-    public function recordLines(Request $request, PartStockCount $count)
+    public function recordLines(Request $request, PartStockCount $count, AuditLogger $audit)
     {
         abort_unless($request->user()->can('parts.stock-counts.manage'), 403);
         $data = $request->validate([
@@ -59,7 +62,7 @@ class PartStockCountController extends Controller
             'lines.*.counted_quantity' => ['required', 'numeric', 'min:0'],
             'lines.*.notes' => ['nullable', 'string', 'max:500'],
         ]);
-        DB::transaction(function () use ($count, $data, $request) {
+        DB::transaction(function () use ($count, $data, $request, $audit) {
             $lockedCount = PartStockCount::query()->lockForUpdate()->findOrFail($count->id);
             abort_unless($lockedCount->status === 'counting', 422);
             foreach ($data['lines'] as $row) {
@@ -70,9 +73,12 @@ class PartStockCountController extends Controller
                     'notes' => $row['notes'] ?? null,
                 ]);
             }
-            if (! $lockedCount->lines()->whereNull('counted_quantity')->exists()) {
-                $lockedCount->update(['counted_at' => now()]);
-            }
+            $complete = ! $lockedCount->lines()->whereNull('counted_quantity')->exists();
+            $lockedCount->update(['counted_at' => $complete ? now() : null]);
+            $audit->record('part_stock_count.lines_recorded', $lockedCount, [], [
+                'submitted_line_count' => count($data['lines']),
+                'all_lines_counted' => $complete,
+            ]);
         });
         return back()->with('success', 'Physical count quantities saved.');
     }
@@ -83,6 +89,7 @@ class PartStockCountController extends Controller
         DB::transaction(function () use ($request, $count, $audit, $inventory) {
             $locked = PartStockCount::with('lines')->lockForUpdate()->findOrFail($count->id);
             abort_unless($locked->status === 'counting', 422);
+            abort_if($locked->lines->isEmpty(), 422, 'A stock count without lines cannot be approved.');
             abort_if($locked->lines->contains(fn ($line) => $line->counted_quantity === null), 422,
                 'Every stock count line must be counted.');
             foreach ($locked->lines as $line) {
