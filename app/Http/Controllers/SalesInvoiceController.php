@@ -114,7 +114,11 @@ class SalesInvoiceController extends Controller
         abort_unless($request->user()->can('sales-invoices.view'), 403);
         $salesInvoice->load(['customer', 'vehicle', 'lines', 'receipts.paymentMethod']);
 
-        return Inertia::render('Sales/Invoices/Show', ['invoice' => $salesInvoice]);
+        return Inertia::render('Sales/Invoices/Show', [
+            'invoice' => $salesInvoice,
+            'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'requires_reference']),
+            'canCollectPayment' => $request->user()->can('sales-invoices.collect'),
+        ]);
     }
 
     public function collectPayment(Request $request, SalesInvoice $salesInvoice, DocumentNumberService $numbers, AuditLogger $audit): RedirectResponse
