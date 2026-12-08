@@ -98,7 +98,7 @@ class PurchaseOrderController extends Controller
     public function show(Request $request, PurchaseOrder $purchaseOrder): Response
     {
         abort_unless($request->user()->can('procurement.view'), 403);
-        $purchaseOrder->load(['supplier', 'items.variant.vehicleModel.brand', 'items.sparePart', 'goodsReceipts.items.vehicle', 'goodsReceipts.partItems.sparePart', 'goodsReceipts.partItems.location', 'goodsReceipts.partItems.bin']);
+        $purchaseOrder->load(['supplier', 'items.variant.vehicleModel.brand', 'items.sparePart', 'goodsReceipts.items.vehicle.colour', 'goodsReceipts.items.vehicle.stockLocation', 'goodsReceipts.partItems.sparePart', 'goodsReceipts.partItems.location', 'goodsReceipts.partItems.bin']);
 
         return Inertia::render('Procurement/PurchaseOrders/Show', [
             'purchaseOrder' => $purchaseOrder,
