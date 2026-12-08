@@ -15,6 +15,8 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/vehicles/{vehicle}/battery-diagnostics', [BatteryDiagnosticController::class, 'index'])->middleware('can:battery-diagnostics.view')->name('battery-diagnostics.index');
     Route::post('/vehicles/{vehicle}/battery-diagnostics', [BatteryDiagnosticController::class, 'store'])->middleware('can:battery-diagnostics.create')->name('battery-diagnostics.store');
+    Route::get('/vehicles/{vehicle}/battery-diagnostics/{diagnostic}/report/pdf', [BatteryDiagnosticController::class, 'downloadReport'])->middleware('can:battery-diagnostics.view')->name('battery-diagnostics.report.pdf');
+    Route::post('/vehicles/{vehicle}/battery-diagnostics/{diagnostic}/report/whatsapp', [BatteryDiagnosticController::class, 'sendReportViaWhatsApp'])->middleware('can:battery-diagnostics.view')->name('battery-diagnostics.report.whatsapp');
 
     Route::get('/warranty/policies', [WarrantyPolicyController::class, 'index'])->middleware('can:warranty.policies.view')->name('warranty.policies.index');
     Route::post('/warranty/policies', [WarrantyPolicyController::class, 'store'])->middleware('can:warranty.policies.manage')->name('warranty.policies.store');
