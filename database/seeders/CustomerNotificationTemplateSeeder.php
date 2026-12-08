@@ -9,6 +9,8 @@ class CustomerNotificationTemplateSeeder extends Seeder
     public function run(): void
     {
         $templates = [
+            ['code' => 'booking_advance_receipt_document', 'name' => 'Booking advance receipt PDF',
+                'channel' => 'whatsapp', 'body_template' => 'Hello {{customer_name}}, your advance payment receipt {{document_number}} for booking {{booking_number}} is attached. Thank you.'],
             ['code' => 'quotation_document', 'name' => 'Quotation PDF',
                 'channel' => 'whatsapp', 'body_template' => 'Hello {{customer_name}}, your quotation {{document_number}} is attached. Please contact our dealership if you have questions.'],
             ['code' => 'service_invoice_document', 'name' => 'Service invoice PDF',

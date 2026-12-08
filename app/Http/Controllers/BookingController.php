@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBookingRequest;
 use App\Models\Booking;
+use App\Models\CustomerNotificationLog;
 use App\Models\Customer;
 use App\Models\PaymentMethod;
 use App\Models\BookingPayment;
@@ -17,6 +18,10 @@ use App\Models\VehicleReservation;
 use App\Enums\VehicleStatus;
 use App\Services\AuditLogger;
 use App\Services\DocumentNumberService;
+use App\Services\PdfDocumentService;
+use App\Services\CustomerNotificationService;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 use App\Services\DecimalAmount;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -161,6 +166,77 @@ class BookingController extends Controller
             'booking' => $booking,
             'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'requires_reference']),
         ]);
+    }
+
+    public function downloadAdvanceReceiptPdf(
+        Request $request,
+        Booking $booking,
+        BookingPayment $payment,
+        PdfDocumentService $documents,
+    ) {
+        abort_unless($request->user()->can('sales.view'), 403);
+        abort_unless((int) $payment->booking_id === (int) $booking->id, 404);
+        abort_unless($payment->status === 'recorded', 422, 'Only recorded payments have an issued receipt.');
+        $booking->load(['customer', 'vehicle.variant.vehicleModel.brand']);
+        $payment->load('paymentMethod');
+        $path = $documents->store(
+            'documents.sales.advance-receipt',
+            ['booking' => $booking, 'payment' => $payment],
+            'generated-documents/advance-receipts',
+        );
+        return Storage::disk('local')->download(
+            $path,
+            $payment->receipt_number.'.pdf',
+            ['Content-Type' => 'application/pdf'],
+        );
+    }
+
+    public function sendAdvanceReceiptPdfViaWhatsApp(
+        Request $request,
+        Booking $booking,
+        BookingPayment $payment,
+        PdfDocumentService $documents,
+        CustomerNotificationService $notifications,
+    ): RedirectResponse {
+        abort_unless($request->user()->can('sales.view'), 403);
+        abort_unless((int) $payment->booking_id === (int) $booking->id, 404);
+        abort_unless($payment->status === 'recorded', 422, 'Only recorded payments have an issued receipt.');
+        $booking->load(['customer', 'vehicle.variant.vehicleModel.brand']);
+        $payment->load('paymentMethod');
+        $generatedPath = $documents->store(
+            'documents.sales.advance-receipt',
+            ['booking' => $booking, 'payment' => $payment],
+            'generated-documents/advance-receipts',
+        );
+        $whatsappPath = 'whatsapp-documents/advance-receipts/'.Str::uuid().'.pdf';
+        $disk = Storage::disk('local');
+
+        try {
+            if (! $disk->copy($generatedPath, $whatsappPath)) {
+                throw new \RuntimeException('Unable to prepare the advance receipt PDF for WhatsApp delivery.');
+            }
+            $customerName = trim(($booking->customer->first_name ?? '').' '.($booking->customer->last_name ?? ''));
+            $log = $notifications->queueDocument(
+                $booking->customer_id,
+                'booking_advance_receipt_document',
+                [
+                    'customer_name' => $customerName ?: ($booking->customer->business_name ?? 'Customer'),
+                    'document_number' => $payment->receipt_number,
+                    'booking_number' => $booking->booking_number,
+                ],
+                $whatsappPath,
+                $payment->receipt_number.'.pdf',
+                'Advance receipt '.$payment->receipt_number,
+                'booking-payment:'.$payment->id.':advance-receipt:'.($payment->updated_at?->timestamp ?? $payment->id),
+            );
+            if (data_get($log->metadata, 'document.path') !== $whatsappPath) {
+                $disk->delete($whatsappPath);
+            }
+        } catch (\Throwable $exception) {
+            $disk->delete($whatsappPath);
+            throw $exception;
+        }
+        return back()->with('success', 'Advance receipt PDF queued for WhatsApp delivery. Delivery requires the customer’s active WhatsApp consent.');
     }
 
     public function allocate(Request $request, Booking $booking, AuditLogger $audit): RedirectResponse

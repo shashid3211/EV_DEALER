@@ -15,6 +15,8 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/sales/bookings', [BookingController::class, 'index'])->middleware('can:sales.view')->name('bookings.index');
     Route::post('/sales/bookings', [BookingController::class, 'store'])->middleware('can:sales.create')->name('bookings.store');
+    Route::get('/sales/bookings/{booking}/payments/{payment}/receipt/pdf', [BookingController::class, 'downloadAdvanceReceiptPdf'])->middleware('can:sales.view')->name('bookings.payments.receipt.pdf');
+    Route::post('/sales/bookings/{booking}/payments/{payment}/receipt/whatsapp', [BookingController::class, 'sendAdvanceReceiptPdfViaWhatsApp'])->middleware('can:sales.view')->name('bookings.payments.receipt.whatsapp');
     Route::get('/sales/bookings/{booking}', [BookingController::class, 'show'])->middleware('can:sales.view')->name('bookings.show');
     Route::patch('/sales/bookings/{booking}/allocate', [BookingController::class, 'allocate'])->middleware('can:sales.allocate')->name('bookings.allocate');
     Route::patch('/sales/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->middleware('can:sales.cancel')->name('bookings.cancel');
