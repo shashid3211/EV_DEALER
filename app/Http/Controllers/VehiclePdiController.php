@@ -25,7 +25,18 @@ class VehiclePdiController extends Controller
         $records = VehiclePdi::with(['vehicle.variant.vehicleModel.brand', 'salesOrder', 'template'])
             ->latest()->paginate(25)->withQueryString();
 
-        return Inertia::render('Delivery/Pdi/Index', ['records' => $records]);
+        $eligibleOrders = SalesOrder::query()
+            ->with(['customer', 'vehicle.variant.vehicleModel.brand'])
+            ->whereIn('status', ['pending_delivery', 'pdi_in_progress'])
+            ->whereDoesntHave('vehiclePdis', fn ($query) => $query->whereIn('status', ['in_progress', 'passed']))
+            ->latest()->limit(100)->get();
+
+        return Inertia::render('Delivery/Pdi/Index', [
+            'records' => $records,
+            'eligibleOrders' => $eligibleOrders,
+            'templates' => PdiTemplate::query()->where('is_active', true)->with('items')->orderBy('name')->get(),
+            'canManage' => $request->user()->can('delivery.pdi.manage'),
+        ]);
     }
 
     public function store(
@@ -76,9 +87,13 @@ class VehiclePdiController extends Controller
     public function show(Request $request, VehiclePdi $pdi): Response
     {
         abort_unless($request->user()->can('delivery.pdi.view'), 403);
-        $pdi->load(['template.items', 'results.templateItem', 'vehicle', 'salesOrder']);
+        $pdi->load(['template.items', 'results.templateItem', 'vehicle.variant.vehicleModel.brand', 'salesOrder.customer']);
 
-        return Inertia::render('Delivery/Pdi/Show', ['pdi' => $pdi]);
+        return Inertia::render('Delivery/Pdi/Show', [
+            'pdi' => $pdi,
+            'canManage' => $request->user()->can('delivery.pdi.manage'),
+            'canApprove' => $request->user()->can('delivery.pdi.approve'),
+        ]);
     }
 
     public function saveResults(
