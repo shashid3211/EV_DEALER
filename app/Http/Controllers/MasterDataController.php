@@ -29,7 +29,7 @@ class MasterDataController extends Controller
             'paymentMethods' => PaymentMethod::orderBy('name')->get(),
             'quotationItems' => QuotationCatalogueItem::orderBy('name')->get(),
             'invoiceItems' => InvoiceCatalogueItem::orderBy('name')->get(),
-            'serviceEstimateItems' => ServiceEstimateCatalogueItem::orderBy('name')->get(),
+            'serviceEstimateItems' => ServiceEstimateCatalogueItem::orderBy('name')->get(),\n            'appointmentSources' => ServiceAppointmentSource::orderBy('name')->get(),
             'canManage' => $request->user()->can('settings.manage'),
         ]);
     }
@@ -249,6 +249,41 @@ class MasterDataController extends Controller
         $audit->record('service_estimate_catalogue_item.deactivated', $serviceEstimateItem, $old, $serviceEstimateItem->only(['is_active']));
 
         return back()->with('success', 'Service estimate item deactivated.');
+    }
+
+
+    public function storeAppointmentSource(Request $request, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'code' => ['required', 'alpha_dash', 'max:40', Rule::unique('service_appointment_sources', 'code')],
+        ]);
+        $record = ServiceAppointmentSource::create($data + ['is_active' => true]);
+        $audit->record('service_appointment_source.created', $record, [], $record->toArray());
+        return back()->with('success', 'Appointment source created.');
+    }
+
+    public function updateAppointmentSource(Request $request, ServiceAppointmentSource $appointmentSource, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'code' => ['required', 'alpha_dash', 'max:40', Rule::unique('service_appointment_sources', 'code')->ignore($appointmentSource->id)],
+        ]);
+        $old = $appointmentSource->only(array_keys($data));
+        $appointmentSource->update($data);
+        $audit->record('service_appointment_source.updated', $appointmentSource, $old, $appointmentSource->only(array_keys($data)));
+        return back()->with('success', 'Appointment source updated.');
+    }
+
+    public function deactivateAppointmentSource(Request $request, ServiceAppointmentSource $appointmentSource, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+        $old = $appointmentSource->only(['is_active']);
+        $appointmentSource->update(['is_active' => false]);
+        $audit->record('service_appointment_source.deactivated', $appointmentSource, $old, $appointmentSource->only(['is_active']));
+        return back()->with('success', 'Appointment source deactivated.');
     }
 
     public function deactivate(Request $request, string $type, int $id, AuditLogger $audit)
