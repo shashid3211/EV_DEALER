@@ -9,9 +9,11 @@ const vehicleName = (v: any) => [v?.variant?.vehicle_model?.brand?.name, v?.vari
 export default function Page({ pdi, canManage, canApprove }: Props) {
  const form = useForm({ results: (pdi.results ?? []).map((r: any) => ({ pdi_template_item_id: r.pdi_template_item_id, result: r.result, observed_value: r.observed_value ?? '', remarks: r.remarks ?? '', corrective_action: r.corrective_action ?? '' })) });
  const reopen = useForm({ reason: '' });
- const save = (e: FormEvent) => { e.preventDefault(); form.put('/delivery/pdi/'+pdi.id+'/results', { preserveScroll: true }); };\n const submitPdi = () => form.put('/delivery/pdi/'+pdi.id+'/results', { preserveScroll: true, onSuccess: () => router.patch('/delivery/pdi/'+pdi.id+'/submit') });
+ const save = (e: FormEvent) => { e.preventDefault(); form.put('/delivery/pdi/'+pdi.id+'/results', { preserveScroll: true }); };
+ const submitPdi = () => form.put('/delivery/pdi/'+pdi.id+'/results', { preserveScroll: true, onSuccess: () => router.patch('/delivery/pdi/'+pdi.id+'/submit') });
  const complete = form.data.results.filter((r: any) => r.result !== 'pending').length;
- const failed = form.data.results.filter((r: any) => r.result === 'fail').length;\n const mandatoryPending = (pdi.template?.items ?? []).filter((item: any) => item.is_mandatory && form.data.results.find((r: any) => Number(r.pdi_template_item_id) === Number(item.id))?.result === 'pending').length;
+ const failed = form.data.results.filter((r: any) => r.result === 'fail').length;
+ const mandatoryPending = (pdi.template?.items ?? []).filter((item: any) => item.is_mandatory && form.data.results.find((r: any) => Number(r.pdi_template_item_id) === Number(item.id))?.result === 'pending').length;
  return <AppLayout><div className="space-y-5">
   <div><Link href="/delivery/pdi" className="text-sm text-emerald-700 hover:underline">← PDI register</Link><div className="mt-3 flex flex-wrap items-start justify-between gap-3"><div><PageHeader title={pdi.pdi_number} description={(pdi.sales_order?.sales_order_number ?? 'Sales order')+' · '+vehicleName(pdi.vehicle)+' · '+(pdi.vehicle?.chassis_number ?? '')}/><p className="mt-2 text-xs text-slate-500">Checklist: {pdi.template?.name ?? 'Template'} · version {pdi.template?.version ?? '—'}</p></div><StatusBadge status={pdi.status}/></div></div>
   <section className="grid gap-3 sm:grid-cols-3"><Info label="Customer" value={pdi.sales_order?.customer?.business_name || [pdi.sales_order?.customer?.first_name,pdi.sales_order?.customer?.last_name].filter(Boolean).join(' ')}/><Info label="Started" value={pdi.started_at ? new Date(pdi.started_at).toLocaleString('en-IN') : '—'}/><Info label="Checklist progress" value={complete+' / '+form.data.results.length+' completed'}/></section>
