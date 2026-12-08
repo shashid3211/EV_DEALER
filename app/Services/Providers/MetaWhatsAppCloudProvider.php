@@ -41,7 +41,7 @@ class MetaWhatsAppCloudProvider implements CustomerMessageProvider
             throw new RuntimeException('WhatsApp recipient must be a valid international phone number.');
         }
 
-        $locale = str_replace('_', '-', (string) ($notification->metadata['locale'] ?? $template->locale ?? 'en'));
+        $locale = str_replace('_', '-', (string) (data_get($notification->metadata ?? [], 'locale') ?: $template->locale ?: 'en'));
         $payload = [
             'messaging_product' => 'whatsapp',
             'recipient_type' => 'individual',
