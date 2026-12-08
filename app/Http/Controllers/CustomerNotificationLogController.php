@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Jobs\DeliverCustomerNotification;
 use App\Models\CustomerNotificationLog;
+use App\Models\CustomerNotificationPreference;
 use App\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -32,6 +33,27 @@ class CustomerNotificationLogController extends Controller
         DB::transaction(function () use ($notification, $audit) {
             $source = CustomerNotificationLog::query()->lockForUpdate()->findOrFail($notification->id);
             abort_unless($source->status === 'failed', 422, 'Only failed notifications can be retried.');
+            abort_if(is_array(data_get($source->metadata ?? [], 'document')), 422,
+                'Document retries are disabled because the stored PDF may be outdated. Generate and send a fresh PDF from the quotation or invoice.');
+
+            $preference = CustomerNotificationPreference::query()
+                ->where('customer_id', $source->customer_id)
+                ->where('channel', $source->channel)
+                ->first();
+            $customer = $source->customer;
+            abort_unless($preference && $preference->is_enabled && $preference->consented_at && ! $preference->revoked_at,
+                422, 'The customer does not have active consent for this notification channel.');
+            $currentRecipient = $preference->recipient ?: match ($source->channel) {
+                'email' => $customer?->email,
+                'sms', 'whatsapp' => $customer?->phone,
+                default => null,
+            };
+            abort_unless(is_string($currentRecipient) && trim($currentRecipient) !== '', 422,
+                'The customer has no current destination for this notification channel.');
+            abort_unless($source->channel !== 'email' || filter_var($currentRecipient, FILTER_VALIDATE_EMAIL),
+                422, 'The customer email destination is invalid.');
+            abort_unless($source->channel === 'email' || preg_match('/^\+?[0-9]{10,15}$/', $currentRecipient),
+                422, 'The customer phone destination is invalid.');
             abort_if($source->retries()->whereIn('status', ['queued', 'processing', 'sent', 'delivered', 'read'])->exists(),
                 422, 'This notification already has an active or successful retry.');
 
@@ -40,7 +62,7 @@ class CustomerNotificationLogController extends Controller
                 'customer_id' => $source->customer_id,
                 'notification_template_id' => $source->notification_template_id,
                 'channel' => $source->channel,
-                'recipient' => $source->recipient,
+                'recipient' => $currentRecipient,
                 'subject' => $source->subject,
                 'body' => $source->body,
                 'status' => 'queued',
