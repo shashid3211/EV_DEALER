@@ -215,3 +215,31 @@ it('updates and deactivates quotation catalogue items without deleting their rec
         'is_active' => false,
     ]);
 });
+
+
+it('forbids users without settings permission from managing quotation catalogue items', function () {
+    $user = User::factory()->create();
+    $item = App\\Models\\QuotationCatalogueItem::create([
+        'name' => 'Accessories',
+        'code' => 'NO-PERMISSION-ITEM',
+        'description' => 'Accessories package',
+        'default_unit_price' => '100.00',
+        'default_tax_rate' => null,
+        'is_active' => true,
+    ]);
+
+    $this->actingAs($user)->put(route('settings.quotation-items.update', $item), [
+        'name' => 'Changed',
+        'code' => 'CHANGED',
+        'description' => 'Changed description',
+        'default_unit_price' => '200.00',
+        'default_tax_rate' => null,
+    ])->assertForbidden();
+
+    $this->assertDatabaseHas('quotation_catalogue_items', [
+        'id' => $item->id,
+        'name' => 'Accessories',
+        'default_unit_price' => '100.00',
+        'is_active' => true,
+    ]);
+});
