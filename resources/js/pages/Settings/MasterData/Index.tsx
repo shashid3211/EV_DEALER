@@ -27,7 +27,8 @@ const groups: { kind: Kind; title: string; description: string; field: keyof Pro
   { kind: 'payment-method', title: 'Payment methods', description: 'Payment options and reference requirements', field: 'paymentMethods' },
   { kind: 'quotation-item', title: 'Quotation line items', description: 'Reusable descriptions and default pricing for quotation documents', field: 'quotationItems' },
   { kind: 'invoice-item', title: 'Invoice line items', description: 'Reusable descriptions and default pricing for future invoice line selection', field: 'invoiceItems' },
-  { kind: 'service-estimate-item', title: 'Service estimate items', description: 'Reusable labour and other line definitions for workshop estimates', field: 'serviceEstimateItems' },\n  { kind: 'appointment-source', title: 'Appointment sources', description: 'Channels through which customers book workshop appointments', field: 'appointmentSources' },
+  { kind: 'service-estimate-item', title: 'Service estimate items', description: 'Reusable labour and other line definitions for workshop estimates', field: 'serviceEstimateItems' },
+  { kind: 'appointment-source', title: 'Appointment sources', description: 'Channels through which customers book workshop appointments', field: 'appointmentSources' },
 ];
 
 function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onClose: () => void }) {
@@ -98,7 +99,8 @@ export default function MasterDataIndex({ stockLocations, colours, serviceCatego
     if (window.confirm(`Deactivate "${record.name}"? It will be unavailable for new selections.`)) {
       if (kind === 'quotation-item') router.patch(`/settings/quotation-items/${record.id}/deactivate`, {}, { preserveScroll: true });
       else if (kind === 'invoice-item') router.patch(`/settings/invoice-items/${record.id}/deactivate`, {}, { preserveScroll: true });
-      else if (kind === 'service-estimate-item') router.patch(`/settings/service-estimate-items/${record.id}/deactivate`, {}, { preserveScroll: true });\n      else if (kind === 'appointment-source') router.patch(`/settings/appointment-sources/${record.id}/deactivate`, {}, { preserveScroll: true });
+      else if (kind === 'service-estimate-item') router.patch(`/settings/service-estimate-items/${record.id}/deactivate`, {}, { preserveScroll: true });
+      else if (kind === 'appointment-source') router.patch(`/settings/appointment-sources/${record.id}/deactivate`, {}, { preserveScroll: true });
       else router.patch(`/settings/master-data/${kind}/${record.id}/deactivate`, {}, { preserveScroll: true });
     }
   };
