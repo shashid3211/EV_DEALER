@@ -170,7 +170,7 @@ it('links a new retry record to its failed source without changing the source re
         'provider_reference' => null,
         'failure_reason' => null,
         'metadata' => $source->metadata ?? [],
-        'idempotency_key' => 'retry:'.\\Illuminate\\Support\\Str::uuid(),
+        'idempotency_key' => 'retry:'.\Illuminate\Support\Str::uuid(),
         'attempts' => 0,
         'max_attempts' => 4,
     ]);
