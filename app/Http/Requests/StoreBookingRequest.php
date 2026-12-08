@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreBookingRequest extends FormRequest
 {
@@ -25,10 +26,24 @@ class StoreBookingRequest extends FormRequest
             'advance_required' => ['required', 'numeric', 'min:0'],
             'advance_received' => ['required', 'numeric', 'min:0'],
             'payment_method_id' => [
-                'nullable', 'integer', 'exists:payment_methods,id',
+                'nullable', 'integer', Rule::exists('payment_methods', 'id')->where('is_active', true),
                 Rule::requiredIf(fn () => (float) $this->input('advance_received', 0) > 0),
             ],
-            'transaction_reference' => ['nullable', 'string', 'max:120'],
+            'transaction_reference' => [
+                'nullable', 'string', 'max:120',
+                Rule::requiredIf(fn () => (float) $this->input('advance_received', 0) > 0
+                    && $this->selectedPaymentMethodRequiresReference()),
+            ],
         ];
+    }
+
+    private function selectedPaymentMethodRequiresReference(): bool
+    {
+        if (! $this->filled('payment_method_id')) {
+            return false;
+        }
+
+        return (bool) PaymentMethod::query()->whereKey($this->input('payment_method_id'))
+            ->where('is_active', true)->value('requires_reference');
     }
 }

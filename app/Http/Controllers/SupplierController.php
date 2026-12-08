@@ -16,19 +16,30 @@ class SupplierController extends Controller
     {
         abort_unless($request->user()->can('procurement.view'), 403);
 
-        $suppliers = Supplier::query()
-            ->when($request->filled('search'), function ($q) use ($request) {
-                $term = '%'.$request->string('search')->trim().'%';
-                $q->where('name', 'like', $term)
-                    ->orWhere('supplier_code', 'like', $term)
-                    ->orWhere('phone', 'like', $term);
+        $filters = $request->validate(['search' => ['nullable', 'string', 'max:120'], 'status' => ['nullable', 'in:active,inactive']]);
+        $suppliers = Supplier::query()->withCount('purchaseOrders')->withSum('purchaseOrders', 'grand_total')
+            ->when(trim($filters['search'] ?? '') !== '', function ($q) use ($filters) {
+                $term = '%'.trim($filters['search']).'%';
+                $q->where(function ($nested) use ($term) {
+                    $nested->where('name', 'like', $term)->orWhere('supplier_code', 'like', $term)
+                        ->orWhere('phone', 'like', $term)->orWhere('email', 'like', $term)->orWhere('gstin', 'like', $term);
+                });
             })
+            ->when(isset($filters['status']), fn ($q) => $q->where('is_active', $filters['status'] === 'active'))
             ->orderBy('name')->paginate(25)->withQueryString();
-
         return Inertia::render('Procurement/Suppliers/Index', [
             'suppliers' => $suppliers,
-            'filters' => $request->only('search'),
+            'filters' => ['search' => $filters['search'] ?? '', 'status' => $filters['status'] ?? ''],
+            'summary' => ['total' => Supplier::count(), 'active' => Supplier::where('is_active', true)->count(), 'inactive' => Supplier::where('is_active', false)->count()],
         ]);
+    }
+
+    public function show(Request $request, Supplier $supplier): Response
+    {
+        abort_unless($request->user()->can('procurement.view'), 403);
+        $supplier->loadCount('purchaseOrders')->loadSum('purchaseOrders', 'grand_total');
+        $orders = $supplier->purchaseOrders()->latest('order_date')->latest('id')->paginate(15)->withQueryString();
+        return Inertia::render('Procurement/Suppliers/Show', ['supplier' => $supplier, 'purchaseOrders' => $orders]);
     }
 
     public function store(StoreSupplierRequest $request, AuditLogger $audit): RedirectResponse

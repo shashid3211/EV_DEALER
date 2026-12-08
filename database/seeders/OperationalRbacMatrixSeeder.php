@@ -52,7 +52,7 @@ class OperationalRbacMatrixSeeder extends Seeder
             'notifications.logs.view', 'notifications.logs.retry', 'notifications.logs.cancel',
             'notifications.send',
             'reports.operational.view', 'reports.operational.export',
-            'settings.manage', 'users.manage', 'audit.view',
+            'settings.manage', 'users.manage', 'branches.manage', 'audit.view',
         ];
 
         foreach (array_unique($all) as $permission) {

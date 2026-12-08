@@ -1,0 +1,75 @@
+name: Frontend validation
+
+on:
+  push:
+    branches:
+      - dev/p12-integration-ci
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.ts"
+      - "tsconfig.json"
+      - "resources/js/**"
+      - "resources/css/**"
+      - ".github/workflows/frontend.yml"
+  pull_request:
+    branches:
+      - dev/p12-integration-ci
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.ts"
+      - "tsconfig.json"
+      - "resources/js/**"
+      - "resources/css/**"
+      - ".github/workflows/frontend.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: frontend-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  frontend:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+          persist-credentials: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.16.0"
+          cache: npm
+
+      - name: Regenerate lockfile from the declared manifest
+        run: npm install --package-lock-only --ignore-scripts
+
+      - name: Install exact locked dependencies
+        run: npm ci
+
+      - name: Commit regenerated lockfile before validation
+        if: github.event_name == 'push' && github.ref == 'refs/heads/dev/p12-integration-ci'
+        run: |
+          if git diff --quiet -- package-lock.json; then
+            echo "package-lock.json is already synchronized."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          git commit -m "chore: regenerate npm lockfile for Inertia v3"
+          git push origin HEAD:dev/p12-integration-ci
+
+      - name: TypeScript validation
+        run: npm run typecheck
+
+      - name: Production asset build
+        run: npm run build

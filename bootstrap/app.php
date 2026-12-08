@@ -1,8 +1,8 @@
 <?php
 
-use Illuminate\Foundation\Application;
-use Illuminate\Foundation\Configuration\Exceptions;
-use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\\Foundation\\Application;
+use Illuminate\\Foundation\\Configuration\\Exceptions;
+use Illuminate\\Foundation\\Configuration\\Middleware;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -12,8 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
-            \App\Http\Middleware\EnsureActiveUser::class,
-            \App\Http\Middleware\HandleInertiaRequests::class,
+            \\App\\Http\\Middleware\\EnsureActiveUser::class,
+            \\App\\Http\\Middleware\\HandleInertiaRequests::class,
+        ]);
+        $middleware->validateCsrfTokens(except: [
+            'webhooks/meta/whatsapp',
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

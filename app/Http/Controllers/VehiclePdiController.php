@@ -22,10 +22,23 @@ class VehiclePdiController extends Controller
     public function index(Request $request): Response
     {
         abort_unless($request->user()->can('delivery.pdi.view'), 403);
-        $records = VehiclePdi::with(['vehicle.variant.vehicleModel.brand', 'salesOrder', 'template'])
+        $records = VehiclePdi::with(['vehicle.variant.vehicleModel.brand', 'salesOrder.customer', 'template'])
             ->latest()->paginate(25)->withQueryString();
 
-        return Inertia::render('Delivery/Pdi/Index', ['records' => $records]);
+        $eligibleOrders = SalesOrder::query()
+            ->with(['customer', 'vehicle.variant.vehicleModel.brand'])
+            ->whereIn('status', ['pending_delivery', 'pdi_in_progress'])
+            ->whereDoesntHave('vehiclePdis', fn ($query) => $query->whereIn('status', ['in_progress', 'passed']))
+            ->latest()->limit(100)->get();
+
+        return Inertia::render('Delivery/Pdi/Index', [
+            'records' => $records,
+            'eligibleOrders' => $eligibleOrders,
+            'templates' => PdiTemplate::query()->where('is_active', true)
+                ->with(['items', 'brand:id,name', 'vehicleModel:id,brand_id,name'])
+                ->orderBy('name')->get(),
+            'canManage' => $request->user()->can('delivery.pdi.manage'),
+        ]);
     }
 
     public function store(
@@ -41,8 +54,20 @@ class VehiclePdiController extends Controller
                 ->whereIn('status', ['in_progress', 'passed'])->exists(), 422,
                 'An active or passed PDI already exists for this sales order.');
 
-            $template = PdiTemplate::where('is_active', true)->findOrFail($request->integer('pdi_template_id'));
             $vehicle = Vehicle::query()->lockForUpdate()->findOrFail($order->vehicle_id);
+            $vehicle->loadMissing('variant.vehicleModel');
+            $vehicleModelId = $vehicle->variant?->vehicle_model_id;
+            $brandId = $vehicle->variant?->vehicleModel?->brand_id;
+            abort_unless($vehicleModelId && $brandId, 422,
+                'The selected vehicle must have a valid brand, model and variant before PDI can start.');
+
+            $template = PdiTemplate::query()->lockForUpdate()
+                ->where('is_active', true)
+                ->findOrFail($request->integer('pdi_template_id'));
+            $brandMatches = $template->brand_id === null || (int) $template->brand_id === (int) $brandId;
+            $modelMatches = $template->vehicle_model_id === null || (int) $template->vehicle_model_id === (int) $vehicleModelId;
+            abort_unless($brandMatches && $modelMatches, 422,
+                'The selected PDI template is not applicable to this vehicle brand and model.');
 
             $pdi = VehiclePdi::create([
                 'pdi_number' => $numbers->next('pdi', 'PDI-'),
@@ -76,9 +101,13 @@ class VehiclePdiController extends Controller
     public function show(Request $request, VehiclePdi $pdi): Response
     {
         abort_unless($request->user()->can('delivery.pdi.view'), 403);
-        $pdi->load(['template.items', 'results.templateItem', 'vehicle', 'salesOrder']);
+        $pdi->load(['template.items', 'results.templateItem', 'vehicle.variant.vehicleModel.brand', 'salesOrder.customer']);
 
-        return Inertia::render('Delivery/Pdi/Show', ['pdi' => $pdi]);
+        return Inertia::render('Delivery/Pdi/Show', [
+            'pdi' => $pdi,
+            'canManage' => $request->user()->can('delivery.pdi.manage'),
+            'canApprove' => $request->user()->can('delivery.pdi.approve'),
+        ]);
     }
 
     public function saveResults(
@@ -112,14 +141,16 @@ class VehiclePdiController extends Controller
 
     public function submitForApproval(Request $request, VehiclePdi $pdi, AuditLogger $audit): RedirectResponse
     {
-        abort_unless($request->user()->can('delivery.pdi.manage'), 403);
+        abort_unless($request->user()->can('delivery.pdi.approve'), 403);
 
         DB::transaction(function () use ($request, $pdi, $audit) {
             $locked = VehiclePdi::query()->lockForUpdate()->findOrFail($pdi->id);
             abort_unless($locked->status === 'in_progress', 422);
-            $pending = $locked->results()->where('result', 'pending')->exists();
+            $pending = $locked->results()->where('result', 'pending')
+                ->whereHas('templateItem', fn ($query) => $query->where('is_mandatory', true))
+                ->exists();
             $failed = $locked->results()->where('result', 'fail')->exists();
-            abort_if($pending, 422, 'Complete every PDI checklist item before submission.');
+            abort_if($pending, 422, 'Complete every mandatory PDI checklist item before submission.');
             abort_if($failed, 422, 'Resolve failed checklist items before submission.');
 
             $locked->update(['status' => 'passed', 'completed_at' => now()]);
@@ -135,7 +166,8 @@ class VehiclePdiController extends Controller
         abort_unless($pdi->status === 'passed', 422, 'Only a passed PDI can be reopened.');
 
         $data = $request->validate(['reason' => ['required', 'string', 'min:8', 'max:1000']]);
-        $pdi->update(['status' => 'in_progress', 'completed_at' => null, 'overall_notes' => trim(($pdi->overall_notes ?? '')."\nReopened: ".$data['reason'])]);
+        $pdi->update(['status' => 'in_progress', 'completed_at' => null, 'overall_notes' => trim(($pdi->overall_notes ?? '')."
+Reopened: ".$data['reason'])]);
         $audit->record('vehicle_pdi.reopened', $pdi, ['status' => 'passed'], ['status' => 'in_progress', 'reason' => $data['reason']]);
 
         return back()->with('success', 'PDI reopened for correction.');

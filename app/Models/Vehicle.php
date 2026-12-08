@@ -30,6 +30,16 @@ class Vehicle extends Model
         return $this->belongsTo(VehicleVariant::class, 'vehicle_variant_id');
     }
 
+    public function colour(): BelongsTo
+    {
+        return $this->belongsTo(Colour::class);
+    }
+
+    public function stockLocation(): BelongsTo
+    {
+        return $this->belongsTo(StockLocation::class);
+    }
+
     public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class, 'current_customer_id');

@@ -23,6 +23,16 @@ class VehicleMovement extends Model
         return $this->belongsTo(Vehicle::class);
     }
 
+    public function fromLocation(): BelongsTo
+    {
+        return $this->belongsTo(StockLocation::class, 'from_location_id');
+    }
+
+    public function toLocation(): BelongsTo
+    {
+        return $this->belongsTo(StockLocation::class, 'to_location_id');
+    }
+
     public function movedBy(): BelongsTo
     {
         return $this->belongsTo(User::class, 'moved_by');

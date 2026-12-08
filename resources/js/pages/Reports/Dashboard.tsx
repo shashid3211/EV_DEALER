@@ -16,6 +16,7 @@ const reports = [
   { slug: 'service', title: 'Workshop performance', description: 'Job cards, technician, repair milestones and QC status.', icon: ClipboardList },
   { slug: 'parts', title: 'Spare-parts movements', description: 'Stock movement history, quantities and locations.', icon: Activity },
   { slug: 'part-stock', title: 'Spare-parts stock balance', description: 'On-hand, reserved and available quantity by location.', icon: Package },
+  { slug: 'stock-counts', title: 'Stock count audit & reconciliation', description: 'Opening balances, physical counts, variances, posted adjustments and approvals.', icon: ClipboardList },
   { slug: 'warranty', title: 'Warranty claims', description: 'Claim status, component, requested and approved amounts.', icon: ShieldCheck },
   { slug: 'feedback', title: 'Customer feedback', description: 'Ratings, feedback categories and follow-up status.', icon: BatteryCharging },
 ];

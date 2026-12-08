@@ -26,20 +26,29 @@ class PurchaseOrderController extends Controller
     {
         abort_unless($request->user()->can('procurement.view'), 403);
 
+        $filters = $request->validate([
+            'status' => ['nullable', 'in:draft,approved,partially_received,received,cancelled'],
+            'search' => ['nullable', 'string', 'max:120'],
+        ]);
         $orders = PurchaseOrder::query()->with('supplier')
-            ->when($request->filled('status'), fn ($q) => $q->where('status', $request->string('status')))
-            ->when($request->filled('search'), function ($q) use ($request) {
-                $term = '%'.$request->string('search')->trim().'%';
+            ->when($filters['status'] ?? null, fn ($q, $status) => $q->where('status', $status))
+            ->when(trim($filters['search'] ?? '') !== '', function ($q) use ($filters) {
+                $term = '%'.trim($filters['search']).'%';
                 $q->where(function ($nested) use ($term) {
                     $nested->where('po_number', 'like', $term)
                         ->orWhereHas('supplier', fn ($supplier) => $supplier->where('name', 'like', $term));
                 });
             })
-            ->latest('order_date')->paginate(25)->withQueryString();
+            ->latest('order_date')->latest('id')->paginate(25)->withQueryString();
+
+        $statusSummary = PurchaseOrder::query()
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')->pluck('total', 'status');
 
         return Inertia::render('Procurement/PurchaseOrders/Index', [
             'purchaseOrders' => $orders,
-            'filters' => $request->only('status', 'search'),
+            'filters' => ['status' => $filters['status'] ?? '', 'search' => $filters['search'] ?? ''],
+            'statusSummary' => $statusSummary,
             'suppliers' => Supplier::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
             'variants' => VehicleVariant::query()->where('is_active', true)->with('vehicleModel.brand')->orderBy('name')->get(['id', 'vehicle_model_id', 'name', 'code']),
             'spareParts' => SparePart::query()->where('is_active', true)->orderBy('name')->get(['id', 'sku', 'name', 'unit_of_measure']),
@@ -89,7 +98,7 @@ class PurchaseOrderController extends Controller
     public function show(Request $request, PurchaseOrder $purchaseOrder): Response
     {
         abort_unless($request->user()->can('procurement.view'), 403);
-        $purchaseOrder->load(['supplier', 'items.variant.vehicleModel.brand', 'items.sparePart', 'goodsReceipts.items.vehicle', 'goodsReceipts.partItems.sparePart', 'goodsReceipts.partItems.location', 'goodsReceipts.partItems.bin']);
+        $purchaseOrder->load(['supplier', 'items.variant.vehicleModel.brand', 'items.sparePart', 'goodsReceipts.receivedBy', 'goodsReceipts.items.vehicle.colour', 'goodsReceipts.items.vehicle.stockLocation', 'goodsReceipts.partItems.sparePart', 'goodsReceipts.partItems.location', 'goodsReceipts.partItems.bin']);
 
         return Inertia::render('Procurement/PurchaseOrders/Show', [
             'purchaseOrder' => $purchaseOrder,

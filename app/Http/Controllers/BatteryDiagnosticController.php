@@ -4,6 +4,11 @@ namespace App\Http\Controllers;
 use App\Models\BatteryDiagnostic;
 use App\Models\Vehicle;
 use App\Models\VehicleComponent;
+use App\Services\PdfDocumentService;
+use App\Services\CustomerNotificationService;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Http\RedirectResponse;
 use App\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -64,4 +69,72 @@ class BatteryDiagnosticController extends Controller
         $audit->record('battery_diagnostic.created', $diagnostic, [], $diagnostic->toArray());
         return back()->with('success', 'Battery diagnostic record saved.');
     }
+
+    public function downloadReport(Request $request, Vehicle $vehicle, BatteryDiagnostic $diagnostic, PdfDocumentService $documents)
+    {
+        abort_unless($request->user()->can('battery-diagnostics.view'), 403);
+        abort_unless((int) $diagnostic->vehicle_id === (int) $vehicle->id, 404);
+        $vehicle->load(['customer', 'variant.vehicleModel.brand']);
+        $diagnostic->load(['component', 'jobCard']);
+        $path = $documents->store(
+            'documents.components.battery-health-report',
+            ['vehicle' => $vehicle, 'diagnostic' => $diagnostic],
+            'generated-documents/battery-health-reports',
+        );
+        return Storage::disk('local')->download(
+            $path,
+            'battery-health-'.$vehicle->chassis_number.'-'.$diagnostic->id.'.pdf',
+            ['Content-Type' => 'application/pdf'],
+        );
+    }
+
+    public function sendReportViaWhatsApp(
+        Request $request,
+        Vehicle $vehicle,
+        BatteryDiagnostic $diagnostic,
+        PdfDocumentService $documents,
+        CustomerNotificationService $notifications,
+    ): RedirectResponse {
+        abort_unless($request->user()->can('battery-diagnostics.view'), 403);
+        abort_unless((int) $diagnostic->vehicle_id === (int) $vehicle->id, 404);
+        abort_unless($vehicle->current_customer_id, 422, 'This vehicle has no current customer linked to receive the report.');
+        $vehicle->load(['customer', 'variant.vehicleModel.brand']);
+        $diagnostic->load(['component', 'jobCard']);
+        $generatedPath = $documents->store(
+            'documents.components.battery-health-report',
+            ['vehicle' => $vehicle, 'diagnostic' => $diagnostic],
+            'generated-documents/battery-health-reports',
+        );
+        $whatsappPath = 'whatsapp-documents/battery-health-reports/'.Str::uuid().'.pdf';
+        $disk = Storage::disk('local');
+
+        try {
+            if (! $disk->copy($generatedPath, $whatsappPath)) {
+                throw new \RuntimeException('Unable to prepare the battery health report for WhatsApp delivery.');
+            }
+            $customerName = trim(($vehicle->customer->first_name ?? '').' '.($vehicle->customer->last_name ?? ''));
+            $log = $notifications->queueDocument(
+                $vehicle->current_customer_id,
+                'battery_health_report_document',
+                [
+                    'customer_name' => $customerName ?: ($vehicle->customer->business_name ?? 'Customer'),
+                    'document_number' => 'BHR-'.$diagnostic->id,
+                    'vehicle_number' => $vehicle->chassis_number,
+                ],
+                $whatsappPath,
+                'battery-health-'.$vehicle->chassis_number.'-'.$diagnostic->id.'.pdf',
+                'Battery health report BHR-'.$diagnostic->id,
+                'battery-diagnostic:'.$diagnostic->id.':health-report:'.($diagnostic->updated_at?->timestamp ?? $diagnostic->id),
+            );
+            if (data_get($log->metadata, 'document.path') !== $whatsappPath) {
+                $disk->delete($whatsappPath);
+            }
+        } catch (\Throwable $exception) {
+            $disk->delete($whatsappPath);
+            throw $exception;
+        }
+
+        return back()->with('success', 'Battery health report queued for WhatsApp delivery. Delivery requires the customer’s active WhatsApp consent.');
+    }
+
 }

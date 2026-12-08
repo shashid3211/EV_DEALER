@@ -9,6 +9,7 @@ use App\Models\CustomerNotificationPreference;
 use App\Models\NotificationTemplate;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -21,6 +22,7 @@ class CustomerNotificationService
         array $variables,
         ?string $idempotencyKey = null,
         string $locale = 'en',
+        array $deliveryMetadata = [],
     ): CustomerNotificationLog {
         $customer = Customer::findOrFail($customerId);
         $template = NotificationTemplate::query()
@@ -79,7 +81,7 @@ class CustomerNotificationService
                     'scheduled_at' => now(),
                     'attempts' => 0,
                     'max_attempts' => (int) config('customer-notifications.retry.max_attempts', 4),
-                    'metadata' => ['locale' => $template->locale],
+                    'metadata' => array_merge(['locale' => $template->locale], $deliveryMetadata),
                 ],
             ));
         } catch (QueryException $exception) {
@@ -97,6 +99,54 @@ class CustomerNotificationService
         return $log;
     }
 
+
+
+    /**
+     * Queue a private PDF attachment through the existing consent-aware WhatsApp queue.
+     * The PDF must already be generated and stored on the private local disk.
+     */
+    public function queueDocument(
+        int $customerId,
+        string $templateCode,
+        array $variables,
+        string $storagePath,
+        string $filename,
+        string $caption,
+        ?string $idempotencyKey = null,
+        string $locale = 'en',
+    ): CustomerNotificationLog {
+        if (! preg_match('#^whatsapp-documents/[A-Za-z0-9/_-]+\.pdf$#', $storagePath)
+            || str_contains($storagePath, '..')) {
+            throw ValidationException::withMessages(['document' => 'The document must be a PDF in private WhatsApp document storage.']);
+        }
+
+        if (basename($filename) !== $filename || ! preg_match('/^[A-Za-z0-9][A-Za-z0-9._ -]{0,119}\.pdf$/i', $filename)) {
+            throw ValidationException::withMessages(['document' => 'The PDF filename is invalid.']);
+        }
+
+        if (mb_strlen($caption) > 1024) {
+            throw ValidationException::withMessages(['document' => 'The WhatsApp document caption is too long.']);
+        }
+
+        if (! Storage::disk('local')->exists($storagePath)) {
+            throw ValidationException::withMessages(['document' => 'The generated PDF could not be found in private storage.']);
+        }
+
+        return $this->queue(
+            $customerId,
+            $templateCode,
+            'whatsapp',
+            $variables,
+            $idempotencyKey,
+            $locale,
+            ['document' => [
+                'disk' => 'local',
+                'path' => $storagePath,
+                'filename' => $filename,
+                'caption' => $caption,
+            ]],
+        );
+    }
 
     /**
      * Queue one notification for each channel with current recorded consent.

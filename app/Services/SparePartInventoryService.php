@@ -3,6 +3,7 @@ namespace App\Services;
 
 use App\Models\PartBin;
 use App\Models\PartLocation;
+use App\Models\PartStockCount;
 use App\Models\PartReservation;
 use App\Models\PartStockBalance;
 use App\Models\PartStockMovement;
@@ -12,6 +13,42 @@ use Illuminate\Validation\ValidationException;
 
 class SparePartInventoryService
 {
+    /**
+     * Serialize stock operations against count creation and prevent physical
+     * quantity changes while a location is being counted. The count's own
+     * approval adjustments are the only permitted movements during that count.
+     */
+    private function lockLocationForStockOperation(
+        int $locationId,
+        ?string $referenceType = null,
+        ?int $referenceId = null,
+        ?string $movementType = null,
+    ): PartLocation {
+        $location = PartLocation::query()
+            ->whereKey($locationId)
+            ->where('is_active', true)
+            ->lockForUpdate()
+            ->firstOrFail();
+
+        $activeCount = PartStockCount::query()
+            ->where('part_location_id', $locationId)
+            ->where('status', 'counting')
+            ->first();
+
+        $isOwnCountAdjustment = $activeCount
+            && $referenceType === PartStockCount::class
+            && $referenceId === (int) $activeCount->id
+            && $movementType === 'stocktake_adjustment';
+
+        if ($activeCount && ! $isOwnCountAdjustment) {
+            throw ValidationException::withMessages([
+                'part_location_id' => 'Stock movements are paused at this location while physical stock count '.$activeCount->count_number.' is in progress.',
+            ]);
+        }
+
+        return $location;
+    }
+
     public function move(
         int $partId, int $locationId, ?int $binId, float $delta,
         string $type, int $userId, ?string $referenceType = null,
@@ -20,8 +57,8 @@ class SparePartInventoryService
         if ($delta == 0.0) throw ValidationException::withMessages(['quantity' => 'Movement quantity cannot be zero.']);
 
         return DB::transaction(function () use ($partId, $locationId, $binId, $delta, $type, $userId, $referenceType, $referenceId, $unitCost, $notes) {
+            $this->lockLocationForStockOperation($locationId, $referenceType, $referenceId, $type);
             $part = SparePart::query()->lockForUpdate()->findOrFail($partId);
-            PartLocation::whereKey($locationId)->where('is_active', true)->firstOrFail();
             if ($binId) {
                 PartBin::whereKey($binId)->where('part_location_id', $locationId)
                     ->where('is_active', true)->firstOrFail();
@@ -78,6 +115,7 @@ class SparePartInventoryService
         if ($quantity <= 0) throw ValidationException::withMessages(['quantity' => 'Reservation quantity must be positive.']);
 
         return DB::transaction(function () use ($partId, $locationId, $binId, $jobCardId, $quantity, $userId) {
+            $this->lockLocationForStockOperation($locationId);
             $balance = PartStockBalance::query()
                 ->where('spare_part_id', $partId)->where('part_location_id', $locationId)
                 ->where('part_bin_id', $binId)->lockForUpdate()->firstOrFail();
@@ -100,6 +138,7 @@ class SparePartInventoryService
     {
         return DB::transaction(function () use ($reservationId) {
             $reservation = PartReservation::query()->lockForUpdate()->findOrFail($reservationId);
+            $this->lockLocationForStockOperation((int) $reservation->part_location_id);
             if (! in_array($reservation->status, ['reserved', 'partially_issued'], true)) {
                 throw ValidationException::withMessages(['reservation' => 'Only active reservations can be released.']);
             }
@@ -129,6 +168,7 @@ class SparePartInventoryService
             $remaining = (float) $reservation->quantity - (float) $reservation->quantity_issued;
             if ($quantity > $remaining) throw ValidationException::withMessages(['quantity' => 'Issue quantity exceeds the unissued reservation quantity.']);
 
+            $this->lockLocationForStockOperation((int) $reservation->part_location_id);
             $part = SparePart::query()->lockForUpdate()->findOrFail($reservation->spare_part_id);
             $balance = PartStockBalance::query()
                 ->where('spare_part_id', $reservation->spare_part_id)

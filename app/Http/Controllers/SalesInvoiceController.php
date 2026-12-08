@@ -4,16 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\SalesInvoice;
+use App\Models\CustomerNotificationLog;
 use App\Models\SalesInvoiceLine;
 use App\Models\SalesOrder;
+use App\Models\PaymentMethod;
 use App\Models\Vehicle;
 use App\Enums\VehicleStatus;
 use App\Services\AuditLogger;
 use App\Services\DecimalAmount;
 use App\Services\DocumentNumberService;
+use App\Services\PdfDocumentService;
+use App\Services\CustomerNotificationService;
+use Illuminate\Support\Str;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -107,12 +114,92 @@ class SalesInvoiceController extends Controller
         return to_route('sales-invoices.show', $invoice)->with('success', 'Sales invoice issued.');
     }
 
+    public function downloadPdf(Request $request, SalesInvoice $salesInvoice, PdfDocumentService $documents)
+    {
+        abort_unless($request->user()->can('sales-invoices.view'), 403);
+
+        $salesInvoice->load(['customer', 'vehicle', 'lines']);
+        $path = $documents->store(
+            'documents.sales.invoice',
+            ['invoice' => $salesInvoice],
+            'generated-documents/sales-invoices',
+        );
+
+        return Storage::disk('local')->download(
+            $path,
+            $salesInvoice->invoice_number.'.pdf',
+            ['Content-Type' => 'application/pdf'],
+        );
+    }
+
+    public function sendPdfViaWhatsApp(
+        Request $request,
+        SalesInvoice $salesInvoice,
+        PdfDocumentService $documents,
+        CustomerNotificationService $notifications,
+    ): RedirectResponse {
+        abort_unless($request->user()->can('sales-invoices.view'), 403);
+
+        $salesInvoice->load(['customer', 'vehicle', 'lines']);
+        $generatedPath = $documents->store(
+            'documents.sales.invoice',
+            ['invoice' => $salesInvoice],
+            'generated-documents/sales-invoices',
+        );
+        $whatsappPath = 'whatsapp-documents/sales-invoices/'.Str::uuid().'.pdf';
+        $disk = Storage::disk('local');
+
+        try {
+            if (! $disk->copy($generatedPath, $whatsappPath)) {
+                throw new \RuntimeException('Unable to prepare the invoice PDF for WhatsApp delivery.');
+            }
+
+            $log = $notifications->queueDocument(
+                $salesInvoice->customer_id,
+                'sales_invoice_document',
+                [
+                    'document_number' => $salesInvoice->invoice_number,
+                    'customer_name' => trim(($salesInvoice->customer->first_name ?? '').' '.($salesInvoice->customer->last_name ?? '')),
+                ],
+                $whatsappPath,
+                $salesInvoice->invoice_number.'.pdf',
+                'Sales invoice '.$salesInvoice->invoice_number,
+                'sales-invoice:'.$salesInvoice->id.':pdf:'.($salesInvoice->updated_at?->timestamp ?? $salesInvoice->id),
+            );
+
+            if (data_get($log->metadata, 'document.path') !== $whatsappPath) {
+                $disk->delete($whatsappPath);
+            }
+        } catch (\Throwable $exception) {
+            $disk->delete($whatsappPath);
+            throw $exception;
+        }
+
+        return back()->with('success', 'Sales invoice PDF queued for WhatsApp delivery. Delivery requires the customer’s active WhatsApp consent.');
+    }
+
     public function show(Request $request, SalesInvoice $salesInvoice): Response
     {
         abort_unless($request->user()->can('sales-invoices.view'), 403);
         $salesInvoice->load(['customer', 'vehicle', 'lines', 'receipts.paymentMethod']);
 
-        return Inertia::render('Sales/Invoices/Show', ['invoice' => $salesInvoice]);
+        $whatsappDeliveries = CustomerNotificationLog::query()
+            ->where('customer_id', $salesInvoice->customer_id)
+            ->whereHas('template', fn ($query) => $query->where('code', 'sales_invoice_document'))
+            ->where('metadata->document->filename', $salesInvoice->invoice_number.'.pdf')
+            ->latest('id')
+            ->limit(10)
+            ->get(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'delivered_at', 'read_at', 'attempts', 'created_at', 'retry_of_notification_id', 'metadata']);
+        $whatsappDelivery = $whatsappDeliveries->first();
+
+        return Inertia::render('Sales/Invoices/Show', [
+            'invoice' => $salesInvoice,
+            'whatsappDelivery' => $whatsappDelivery,
+            'whatsappDeliveries' => $whatsappDeliveries,
+            'canRetryWhatsApp' => $request->user()->can('notifications.logs.retry'),
+            'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'requires_reference']),
+            'canCollectPayment' => $request->user()->can('sales-invoices.collect'),
+        ]);
     }
 
     public function collectPayment(Request $request, SalesInvoice $salesInvoice, DocumentNumberService $numbers, AuditLogger $audit): RedirectResponse
@@ -121,8 +208,12 @@ class SalesInvoiceController extends Controller
         $data = $request->validate([
             'amount' => ['required', 'numeric', 'gt:0'],
             'payment_date' => ['required', 'date'],
-            'payment_method_id' => ['required', 'integer', 'exists:payment_methods,id'],
-            'transaction_reference' => ['nullable', 'string', 'max:120'],
+            'payment_method_id' => ['required', 'integer', Rule::exists('payment_methods', 'id')->where('is_active', true)],
+            'transaction_reference' => [
+                'nullable', 'string', 'max:120',
+                Rule::requiredIf(fn () => PaymentMethod::query()->whereKey($request->input('payment_method_id'))
+                    ->where('is_active', true)->value('requires_reference')),
+            ],
         ]);
 
         DB::transaction(function () use ($request, $salesInvoice, $data, $numbers, $audit) {

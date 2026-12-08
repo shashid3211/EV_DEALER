@@ -15,6 +15,8 @@ Route::middleware(['auth'])->prefix('service')->group(function () {
     Route::post('/appointments/{appointment}/receive', [ServiceJobCardController::class, 'receive'])->middleware('can:service.job-cards.create')->name('service.job-cards.receive');
     Route::get('/job-cards/{jobCard}', [ServiceJobCardController::class, 'show'])->middleware('can:service.job-cards.view')->name('service.job-cards.show');
     Route::post('/job-cards/{jobCard}/diagnosis', [ServiceJobCardController::class, 'diagnose'])->middleware('can:service.job-cards.diagnose')->name('service.job-cards.diagnose');
+    Route::get('/job-cards/{jobCard}/estimate/pdf', [ServiceJobCardController::class, 'downloadEstimatePdf'])->middleware('can:service.job-cards.view')->name('service.job-cards.download-estimate-pdf');
+    Route::post('/job-cards/{jobCard}/estimate/whatsapp', [ServiceJobCardController::class, 'sendEstimatePdfViaWhatsApp'])->middleware('can:service.job-cards.view')->name('service.job-cards.send-estimate-whatsapp');
     Route::post('/job-cards/{jobCard}/estimate', [ServiceJobCardController::class, 'saveEstimate'])->middleware('can:service.estimates.manage')->name('service.job-cards.estimate');
     Route::patch('/job-cards/{jobCard}/estimate-decision', [ServiceJobCardController::class, 'customerDecision'])->middleware('can:service.estimates.approve')->name('service.job-cards.estimate-decision');
     Route::patch('/job-cards/{jobCard}/assign-technician', [ServiceJobCardController::class, 'assignTechnician'])->middleware('can:service.job-cards.assign')->name('service.job-cards.assign');
@@ -25,7 +27,11 @@ Route::middleware(['auth'])->prefix('service')->group(function () {
     Route::patch('/job-cards/{jobCard}/close', [ServiceJobCardController::class, 'close'])->middleware('can:service.job-cards.close')->name('service.job-cards.close');
 
     Route::post('/job-cards/{jobCard}/parts', [ServicePartConsumptionController::class, 'issue'])->middleware('can:service.parts.issue')->name('service.job-cards.parts.issue');
+    Route::post('/job-cards/{jobCard}/parts/{consumption}/reverse', [ServicePartConsumptionController::class, 'reverse'])->middleware('can:service.parts.issue')->name('service.job-cards.parts.reverse');
     Route::post('/job-cards/{jobCard}/invoice', [ServiceInvoiceController::class, 'issue'])->middleware('can:service.invoices.issue')->name('service.invoices.issue');
+    Route::get('/invoices/{invoice}/pdf', [ServiceInvoiceController::class, 'downloadPdf'])->middleware('can:service.invoices.view')->name('service.invoices.download-pdf');
+    Route::get('/invoices', [ServiceInvoiceController::class, 'index'])->middleware('can:service.invoices.view')->name('service.invoices.index');
+    Route::post('/invoices/{invoice}/whatsapp', [ServiceInvoiceController::class, 'sendPdfViaWhatsApp'])->middleware('can:service.invoices.view')->name('service.invoices.send-whatsapp');
     Route::get('/invoices/{invoice}', [ServiceInvoiceController::class, 'show'])->middleware('can:service.invoices.view')->name('service.invoices.show');
     Route::post('/invoices/{invoice}/receipts', [ServiceInvoiceController::class, 'collect'])->middleware('can:service.invoices.collect')->name('service.invoices.collect');
 });

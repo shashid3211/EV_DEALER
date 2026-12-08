@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreBookingRequest;
 use App\Models\Booking;
+use App\Models\CustomerNotificationLog;
 use App\Models\Customer;
 use App\Models\PaymentMethod;
 use App\Models\BookingPayment;
@@ -17,10 +18,15 @@ use App\Models\VehicleReservation;
 use App\Enums\VehicleStatus;
 use App\Services\AuditLogger;
 use App\Services\DocumentNumberService;
+use App\Services\PdfDocumentService;
+use App\Services\CustomerNotificationService;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 use App\Services\DecimalAmount;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -48,6 +54,10 @@ class BookingController extends Controller
             'customers' => Customer::query()->where('is_active', true)->orderBy('first_name')->limit(500)->get(['id', 'first_name', 'last_name', 'business_name', 'phone']),
             'vehicles' => Vehicle::query()->with('variant.vehicleModel.brand')->where('status', VehicleStatus::IN_STOCK)->orderBy('chassis_number')->limit(500)->get(['id', 'vehicle_variant_id', 'chassis_number', 'vin', 'status']),
             'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'requires_reference']),
+            'quotations' => Quotation::query()->with('items')
+                ->whereIn('status', ['approved', 'accepted'])
+                ->whereDate('valid_until', '>=', now()->toDateString())
+                ->latest()->get(['id', 'quotation_number', 'customer_id', 'valid_until', 'grand_total']),
         ]);
     }
 
@@ -79,7 +89,7 @@ class BookingController extends Controller
                     'Quotation customer does not match booking customer.');
                 abort_unless(in_array($quotation->status, ['approved', 'accepted'], true), 422,
                     'Only an approved quotation can be converted to a booking.');
-                abort_if($quotation->valid_until->isPast(), 422, 'Quotation has expired.');
+                abort_if($quotation->valid_until->lt(today()), 422, 'Quotation has expired.');
             }
 
             $vehiclePrice = DecimalAmount::toMinor($data['vehicle_price']);
@@ -154,8 +164,79 @@ class BookingController extends Controller
 
         return Inertia::render('Sales/Bookings/Show', [
             'booking' => $booking,
-            'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
+            'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'requires_reference']),
         ]);
+    }
+
+    public function downloadAdvanceReceiptPdf(
+        Request $request,
+        Booking $booking,
+        BookingPayment $payment,
+        PdfDocumentService $documents,
+    ) {
+        abort_unless($request->user()->can('sales.view'), 403);
+        abort_unless((int) $payment->booking_id === (int) $booking->id, 404);
+        abort_unless($payment->status === 'recorded', 422, 'Only recorded payments have an issued receipt.');
+        $booking->load(['customer', 'vehicle.variant.vehicleModel.brand']);
+        $payment->load('paymentMethod');
+        $path = $documents->store(
+            'documents.sales.advance-receipt',
+            ['booking' => $booking, 'payment' => $payment],
+            'generated-documents/advance-receipts',
+        );
+        return Storage::disk('local')->download(
+            $path,
+            $payment->receipt_number.'.pdf',
+            ['Content-Type' => 'application/pdf'],
+        );
+    }
+
+    public function sendAdvanceReceiptPdfViaWhatsApp(
+        Request $request,
+        Booking $booking,
+        BookingPayment $payment,
+        PdfDocumentService $documents,
+        CustomerNotificationService $notifications,
+    ): RedirectResponse {
+        abort_unless($request->user()->can('sales.view'), 403);
+        abort_unless((int) $payment->booking_id === (int) $booking->id, 404);
+        abort_unless($payment->status === 'recorded', 422, 'Only recorded payments have an issued receipt.');
+        $booking->load(['customer', 'vehicle.variant.vehicleModel.brand']);
+        $payment->load('paymentMethod');
+        $generatedPath = $documents->store(
+            'documents.sales.advance-receipt',
+            ['booking' => $booking, 'payment' => $payment],
+            'generated-documents/advance-receipts',
+        );
+        $whatsappPath = 'whatsapp-documents/advance-receipts/'.Str::uuid().'.pdf';
+        $disk = Storage::disk('local');
+
+        try {
+            if (! $disk->copy($generatedPath, $whatsappPath)) {
+                throw new \RuntimeException('Unable to prepare the advance receipt PDF for WhatsApp delivery.');
+            }
+            $customerName = trim(($booking->customer->first_name ?? '').' '.($booking->customer->last_name ?? ''));
+            $log = $notifications->queueDocument(
+                $booking->customer_id,
+                'booking_advance_receipt_document',
+                [
+                    'customer_name' => $customerName ?: ($booking->customer->business_name ?? 'Customer'),
+                    'document_number' => $payment->receipt_number,
+                    'booking_number' => $booking->booking_number,
+                ],
+                $whatsappPath,
+                $payment->receipt_number.'.pdf',
+                'Advance receipt '.$payment->receipt_number,
+                'booking-payment:'.$payment->id.':advance-receipt:'.($payment->updated_at?->timestamp ?? $payment->id),
+            );
+            if (data_get($log->metadata, 'document.path') !== $whatsappPath) {
+                $disk->delete($whatsappPath);
+            }
+        } catch (\Throwable $exception) {
+            $disk->delete($whatsappPath);
+            throw $exception;
+        }
+        return back()->with('success', 'Advance receipt PDF queued for WhatsApp delivery. Delivery requires the customer’s active WhatsApp consent.');
     }
 
     public function allocate(Request $request, Booking $booking, AuditLogger $audit): RedirectResponse
@@ -192,8 +273,16 @@ class BookingController extends Controller
         $data = $request->validate([
             'reason' => ['required', 'string', 'min:8', 'max:1000'],
             'refund_amount' => ['nullable', 'numeric', 'min:0'],
-            'payment_method_id' => ['nullable', 'integer', 'exists:payment_methods,id'],
-            'transaction_reference' => ['nullable', 'string', 'max:120'],
+            'payment_method_id' => [
+                'nullable', 'integer', Rule::exists('payment_methods', 'id')->where('is_active', true),
+                Rule::requiredIf(fn () => (float) $request->input('refund_amount', 0) > 0),
+            ],
+            'transaction_reference' => [
+                'nullable', 'string', 'max:120',
+                Rule::requiredIf(fn () => (float) $request->input('refund_amount', 0) > 0
+                    && PaymentMethod::query()->whereKey($request->input('payment_method_id'))
+                        ->where('is_active', true)->value('requires_reference')),
+            ],
         ]);
 
         DB::transaction(function () use ($request, $booking, $data, $audit) {
@@ -294,4 +383,69 @@ class BookingController extends Controller
 
         return back()->with('success', "Sales order {$order->sales_order_number} created.");
     }
+
+    public function downloadProformaInvoicePdf(
+        Request $request,
+        SalesOrder $salesOrder,
+        PdfDocumentService $documents,
+    ) {
+        abort_unless($request->user()->can('sales.view'), 403);
+        $salesOrder->load(['customer', 'vehicle.variant.vehicleModel.brand', 'items', 'booking.payments.paymentMethod']);
+        $path = $documents->store(
+            'documents.sales.proforma-invoice',
+            ['salesOrder' => $salesOrder],
+            'generated-documents/proforma-invoices',
+        );
+
+        return Storage::disk('local')->download(
+            $path,
+            'PROFORMA-'.$salesOrder->sales_order_number.'.pdf',
+            ['Content-Type' => 'application/pdf'],
+        );
+    }
+
+    public function sendProformaInvoiceViaWhatsApp(
+        Request $request,
+        SalesOrder $salesOrder,
+        PdfDocumentService $documents,
+        CustomerNotificationService $notifications,
+    ): RedirectResponse {
+        abort_unless($request->user()->can('sales.view'), 403);
+        $salesOrder->load(['customer', 'vehicle.variant.vehicleModel.brand', 'items', 'booking.payments.paymentMethod']);
+        $generatedPath = $documents->store(
+            'documents.sales.proforma-invoice',
+            ['salesOrder' => $salesOrder],
+            'generated-documents/proforma-invoices',
+        );
+        $whatsappPath = 'whatsapp-documents/proforma-invoices/'.Str::uuid().'.pdf';
+        $disk = Storage::disk('local');
+
+        try {
+            if (! $disk->copy($generatedPath, $whatsappPath)) {
+                throw new \RuntimeException('Unable to prepare the proforma invoice PDF for WhatsApp delivery.');
+            }
+            $customerName = trim(($salesOrder->customer->first_name ?? '').' '.($salesOrder->customer->last_name ?? ''));
+            $log = $notifications->queueDocument(
+                $salesOrder->customer_id,
+                'proforma_invoice_document',
+                [
+                    'customer_name' => $customerName ?: ($salesOrder->customer->business_name ?? 'Customer'),
+                    'document_number' => 'PF-'.$salesOrder->sales_order_number,
+                ],
+                $whatsappPath,
+                'PROFORMA-'.$salesOrder->sales_order_number.'.pdf',
+                'Proforma invoice PF-'.$salesOrder->sales_order_number,
+                'proforma-invoice:'.$salesOrder->id.':pdf:'.($salesOrder->updated_at?->timestamp ?? $salesOrder->id),
+            );
+            if (data_get($log->metadata, 'document.path') !== $whatsappPath) {
+                $disk->delete($whatsappPath);
+            }
+        } catch (\Throwable $exception) {
+            $disk->delete($whatsappPath);
+            throw $exception;
+        }
+
+        return back()->with('success', 'Proforma invoice PDF queued for WhatsApp delivery. Delivery requires the customer’s active WhatsApp consent.');
+    }
+
 }

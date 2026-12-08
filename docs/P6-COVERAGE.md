@@ -2,8 +2,10 @@
 
 ## Added
 - PDI template and checklist item data models.
-- PDI creation from a sales order, snapshotting template checklist rows into PDI results.
-- Mandatory checklist completion and failure gating before PDI pass.
+- PDI creation from an eligible sales order, snapshotting template checklist rows into PDI results.
+- Operational PDI register with eligible-order/template selection and inspection history.
+- PDI detail checklist UI for pass/fail/not-applicable results, observed values, remarks, corrective actions, save, submit and authorized reopen.
+- Mandatory checklist completion and failure gating before PDI pass; optional checklist items may remain pending.
 - Reopen passed PDI with authorized reason.
 - Sales invoice issuance only after passed PDI, with duplicate invoice protection.
 - Invoice operational receipt collection and outstanding balance update under row lock.
@@ -14,7 +16,7 @@
 - Audit records, permissions, route declarations, document sequences and migration.
 
 ## Not yet certified / known integration work
-- PDI template CRUD/versioning and brand/model applicability resolver.
+- PDI template administration supports creation, immutable successor versions, checklist-item copying, audit events and deactivation. Brand/model applicability is stored and displayed, but automatic operational matching/fallback rules remain open.
 - PDI photo/video attachments, battery/charger diagnostic test readings and QC sign-off.
 - Re-inspection lifecycle should retain failed-result history rather than overwrite only latest status.
 - GST calculation is deliberately not hard-coded: tax split, place-of-supply, HSN/SAC,

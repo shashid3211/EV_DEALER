@@ -13,4 +13,5 @@ class PartStockCountLine extends Model
     }
     public function count(): BelongsTo { return $this->belongsTo(PartStockCount::class, 'part_stock_count_id'); }
     public function sparePart(): BelongsTo { return $this->belongsTo(SparePart::class); }
+    public function bin(): BelongsTo { return $this->belongsTo(PartBin::class, 'part_bin_id'); }
 }

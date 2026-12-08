@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreBrandRequest;
 use App\Http\Requests\StoreVehicleModelRequest;
 use App\Http\Requests\StoreVehicleVariantRequest;
+use App\Http\Requests\UpdateBrandRequest;
+use App\Http\Requests\UpdateVehicleModelRequest;
+use App\Http\Requests\UpdateVehicleVariantRequest;
 use App\Models\Brand;
 use App\Models\VehicleModel;
 use App\Models\VehicleVariant;
@@ -23,6 +26,7 @@ class CatalogueController extends Controller
 
         return Inertia::render('Catalogue/Index', [
             'brands' => Brand::query()->with(['models.variants'])->orderBy('name')->get(),
+            'canManage' => $request->user()->can('catalogue.manage'),
             'filters' => $request->only('search'),
         ]);
     }
@@ -51,6 +55,50 @@ class CatalogueController extends Controller
         return back()->with('success', 'Vehicle variant created.');
     }
 
+    public function updateBrand(UpdateBrandRequest $request, Brand $brand, AuditLogger $audit): RedirectResponse
+    {
+        $old = $brand->only(['name', 'code', 'description', 'is_active']);
+        $brand->update($request->validated());
+        $audit->record('catalogue.brand.updated', $brand, $old, $brand->only(array_keys($old)));
+
+        return back()->with('success', 'Brand updated.');
+    }
+
+    public function updateModel(UpdateVehicleModelRequest $request, VehicleModel $model, AuditLogger $audit): RedirectResponse
+    {
+        $old = $model->only(['brand_id', 'name', 'code', 'vehicle_type', 'description', 'is_active']);
+        $model->update($request->validated());
+        $audit->record('catalogue.model.updated', $model, $old, $model->only(array_keys($old)));
+
+        return back()->with('success', 'Vehicle model updated.');
+    }
+
+    public function updateVariant(UpdateVehicleVariantRequest $request, VehicleVariant $variant, AuditLogger $audit): RedirectResponse
+    {
+        $old = $variant->only([
+            'vehicle_model_id', 'name', 'code', 'battery_capacity_kwh',
+            'claimed_range_km', 'motor_power_kw', 'ex_showroom_price',
+            'specifications', 'is_active',
+        ]);
+        $variant->update($request->validated());
+        $audit->record('catalogue.variant.updated', $variant, $old, $variant->only(array_keys($old)));
+
+        return back()->with('success', 'Vehicle variant updated.');
+    }
+
+    public function deactivateModel(VehicleModel $model, AuditLogger $audit): RedirectResponse
+    {
+        abort_unless(request()->user()->can('catalogue.manage'), 403);
+        abort_if($model->variants()->where('is_active', true)->exists(), 422,
+            'Deactivate active variants before deactivating this model.');
+
+        $old = $model->only(['is_active']);
+        $model->update(['is_active' => false]);
+        $audit->record('catalogue.model.deactivated', $model, $old, $model->only(['is_active']));
+
+        return back()->with('success', 'Vehicle model deactivated.');
+    }
+
     public function deactivateBrand(Brand $brand, AuditLogger $audit): RedirectResponse
     {
         abort_unless(request()->user()->can('catalogue.manage'), 403);
@@ -67,9 +115,6 @@ class CatalogueController extends Controller
     public function deactivateVariant(VehicleVariant $variant, AuditLogger $audit): RedirectResponse
     {
         abort_unless(request()->user()->can('catalogue.manage'), 403);
-        abort_if($variant->vehicles()->exists(), 422,
-            'This variant has vehicle records. It can only be deactivated.');
-
         $old = $variant->only(['is_active']);
         $variant->update(['is_active' => false]);
         $audit->record('catalogue.variant.deactivated', $variant, $old, $variant->only(['is_active']));
