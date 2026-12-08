@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Colour;
+use App\Models\InvoiceCatalogueItem;
 use App\Models\PaymentMethod;
 use App\Models\QuotationCatalogueItem;
 use App\Models\ServiceCategory;
@@ -26,6 +27,7 @@ class MasterDataController extends Controller
             'serviceCategories' => ServiceCategory::orderBy('name')->get(),
             'paymentMethods' => PaymentMethod::orderBy('name')->get(),
             'quotationItems' => QuotationCatalogueItem::orderBy('name')->get(),
+            'invoiceItems' => InvoiceCatalogueItem::orderBy('name')->get(),
             'canManage' => $request->user()->can('settings.manage'),
         ]);
     }
@@ -147,6 +149,55 @@ class MasterDataController extends Controller
         $audit->record('quotation_catalogue_item.deactivated', $quotationItem, $old, $quotationItem->only(['is_active']));
 
         return back()->with('success', 'Quotation item deactivated.');
+    }
+
+
+    public function storeInvoiceItem(Request $request, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:180'],
+            'code' => ['required', 'alpha_dash', 'max:40', Rule::unique('invoice_catalogue_items', 'code')],
+            'description' => ['required', 'string', 'max:240'],
+            'default_unit_price' => ['required', 'numeric', 'min:0', 'max:999999999'],
+            'default_tax_rate' => ['nullable', 'numeric', 'min:0', 'max:100'],
+        ]);
+
+        $record = InvoiceCatalogueItem::create($data + ['is_active' => true]);
+        $audit->record('invoice_catalogue_item.created', $record, [], $record->toArray());
+
+        return back()->with('success', 'Invoice item created.');
+    }
+
+    public function updateInvoiceItem(Request $request, InvoiceCatalogueItem $invoiceItem, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:180'],
+            'code' => ['required', 'alpha_dash', 'max:40', Rule::unique('invoice_catalogue_items', 'code')->ignore($invoiceItem->id)],
+            'description' => ['required', 'string', 'max:240'],
+            'default_unit_price' => ['required', 'numeric', 'min:0', 'max:999999999'],
+            'default_tax_rate' => ['nullable', 'numeric', 'min:0', 'max:100'],
+        ]);
+
+        $old = $invoiceItem->only(array_keys($data));
+        $invoiceItem->update($data);
+        $audit->record('invoice_catalogue_item.updated', $invoiceItem, $old, $invoiceItem->only(array_keys($data)));
+
+        return back()->with('success', 'Invoice item updated.');
+    }
+
+    public function deactivateInvoiceItem(Request $request, InvoiceCatalogueItem $invoiceItem, AuditLogger $audit)
+    {
+        abort_unless($request->user()->can('settings.manage'), 403);
+
+        $old = $invoiceItem->only(['is_active']);
+        $invoiceItem->update(['is_active' => false]);
+        $audit->record('invoice_catalogue_item.deactivated', $invoiceItem, $old, $invoiceItem->only(['is_active']));
+
+        return back()->with('success', 'Invoice item deactivated.');
     }
 
     public function deactivate(Request $request, string $type, int $id, AuditLogger $audit)
