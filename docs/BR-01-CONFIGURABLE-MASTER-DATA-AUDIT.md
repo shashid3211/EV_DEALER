@@ -13,7 +13,7 @@ Identify dealership-maintained reference values that should be administered as m
 |---|---|---|---|
 | Vehicle colours | Master Data settings CRUD; active/inactive lifecycle | Vehicle register and vehicle detail forms load active colours | Configurable and connected |
 | Stock locations | Master Data settings CRUD; active/inactive lifecycle | Vehicle registration and transfer forms load active locations | Configurable and connected; deactivation blocks locations with active vehicle stock |
-| Payment methods | Master Data settings CRUD; `requires_reference` setting | Booking form loads payment methods for advance receipts | Configurable and connected |
+| Payment methods | Master Data settings CRUD; `requires_reference` setting | Booking advances, booking refunds, sales-invoice receipts and service-invoice receipts validate active methods; receipt forms load active methods | Configurable and connected across reviewed payment flows |
 | Service appointment sources | Master Data settings CRUD; active/inactive lifecycle | Appointment form loads active sources and submits source code | Configurable and connected |
 | Service categories | Master Data settings CRUD; default labour rate | No operational consumer was confirmed in the reviewed controller/page set | Existing master; integration/use needs a focused follow-up audit |
 | Quotation catalogue items | Master Data settings CRUD; active/inactive lifecycle | Quotation editor loads reusable descriptions and price/tax defaults | Configurable and connected |
@@ -39,16 +39,15 @@ Changing these values can invalidate state transitions, authorization, reporting
 
 1. **Service categories:** CRUD exists, including a default labour rate, but the inspected workshop appointment and estimate flows do not establish where service categories are selected or applied. Do not remove or expand this master until its intended workflow is confirmed.
 2. **Invoice catalogue:** Admin maintenance exists, but invoice issuance does not consume these records. Do not connect it until invoice line composition, tax treatment and snapshot requirements are approved.
-3. **Payment method references:** The master supports a `requires_reference` flag and the booking form presents payment methods. Booking advance capture, booking refunds, sales-invoice receipts and service-invoice receipts now validate that the selected payment method is active and conditionally require the reference field when `requires_reference=true`. Booking advance, booking refund and service-invoice forms reflect the requirement in the UI. Sales invoice details currently use the generic resource page; its receipt UI needs a separate review before claiming client-side parity.
+3. **Payment method references:** The master supports a `requires_reference` flag and the booking form presents payment methods. Booking advance capture, booking refunds, sales-invoice receipts and service-invoice receipts validate that the selected payment method is active and conditionally require the reference field when `requires_reference=true`. Booking advance, booking refund, sales-invoice and service-invoice forms reflect the requirement in the UI. Both invoice detail pages display recorded receipts and provide permission-aware receipt entry.
 4. **Other hard-coded UI lists:** Status filters and workflow decision choices are intentionally fixed application vocabulary in the reviewed pages, not evidence of missing configurable master data.
 5. **Completeness boundary:** This is a focused source audit of the current master-data administration and representative consumers, not a claim that every form across every phase has been exhaustively inspected.
 
 ## Recommended next increments
 
 1. Trace service category intended use before adding it to appointment/job-card workflows.
-2. Enforce payment-method `requires_reference` in server validation for booking advances, then mirror it in the form. Confirm applicability to other receipt flows separately.
-3. Leave invoice catalogue disconnected pending approved invoice-line and tax requirements.
-4. Continue a form-by-form audit only where a dealership-maintained value is evidenced; do not convert workflow enums into editable settings.
+2. Leave invoice catalogue disconnected pending approved invoice-line and tax requirements.
+3. Continue a form-by-form audit only where a dealership-maintained value is evidenced; do not convert workflow enums into editable settings.
 
 ## Verification
 
