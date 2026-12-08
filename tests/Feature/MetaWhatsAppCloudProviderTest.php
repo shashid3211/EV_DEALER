@@ -78,7 +78,6 @@ it('does not treat a non-success Meta response as a sent message', function () {
         ->toThrow(RuntimeException::class, 'HTTP 400');
 });
 
-
 it('uploads a private PDF to Meta and sends it in an approved document-header template', function () {
     Storage::fake('local');
     Storage::disk('local')->put('whatsapp-documents/test-invoice.pdf', "%PDF-1.7\nEV Dealer test invoice\n%%EOF");
