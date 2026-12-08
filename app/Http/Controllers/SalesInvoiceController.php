@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\SalesInvoice;
+use App\Models\CustomerNotificationLog;
 use App\Models\SalesInvoiceLine;
 use App\Models\SalesOrder;
 use App\Models\PaymentMethod;
@@ -182,8 +183,16 @@ class SalesInvoiceController extends Controller
         abort_unless($request->user()->can('sales-invoices.view'), 403);
         $salesInvoice->load(['customer', 'vehicle', 'lines', 'receipts.paymentMethod']);
 
+        $whatsappDelivery = CustomerNotificationLog::query()
+            ->where('customer_id', $salesInvoice->customer_id)
+            ->whereHas('template', fn ($query) => $query->where('code', 'sales_invoice_document'))
+            ->where('metadata->document->filename', $salesInvoice->invoice_number.'.pdf')
+            ->latest('id')
+            ->first(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'attempts']);
+
         return Inertia::render('Sales/Invoices/Show', [
             'invoice' => $salesInvoice,
+            'whatsappDelivery' => $whatsappDelivery,
             'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'requires_reference']),
             'canCollectPayment' => $request->user()->can('sales-invoices.collect'),
         ]);

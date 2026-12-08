@@ -6,6 +6,7 @@ use App\Http\Requests\StoreQuotationRequest;
 use App\Models\Quotation;
 use App\Models\QuotationCatalogueItem;
 use App\Models\Customer;
+use App\Models\CustomerNotificationLog;
 use App\Models\VehicleVariant;
 use App\Services\AuditLogger;
 use App\Services\DocumentNumberService;
@@ -151,7 +152,17 @@ class QuotationController extends Controller
         abort_unless($request->user()->can('sales.view'), 403);
         $quotation->load(['customer', 'lead', 'items.variant.vehicleModel.brand']);
 
-        return Inertia::render('Sales/Quotations/Show', ['quotation' => $quotation]);
+        $whatsappDelivery = CustomerNotificationLog::query()
+            ->where('customer_id', $quotation->customer_id)
+            ->whereHas('template', fn ($query) => $query->where('code', 'quotation_document'))
+            ->where('metadata->document->filename', $quotation->quotation_number.'.pdf')
+            ->latest('id')
+            ->first(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'attempts']);
+
+        return Inertia::render('Sales/Quotations/Show', [
+            'quotation' => $quotation,
+            'whatsappDelivery' => $whatsappDelivery,
+        ]);
     }
 
     public function submitForApproval(Request $request, Quotation $quotation): RedirectResponse

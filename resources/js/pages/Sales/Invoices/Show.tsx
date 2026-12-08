@@ -4,12 +4,12 @@ import { AppLayout } from '@/layouts/app-layout';
 import { StatusBadge } from '@/components/app/status-badge';
 import { ArrowLeft, ReceiptText } from 'lucide-react';
 
-type Props = { invoice: any; paymentMethods: any[]; canCollectPayment: boolean };
+type Props = { invoice: any; paymentMethods: any[]; canCollectPayment: boolean; whatsappDelivery: any };
 const field = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950';
 const button = 'rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white disabled:opacity-50';
 const money = (value: any) => `₹${Number(value ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
-export default function Page({ invoice: i, paymentMethods, canCollectPayment }: Props) {
+export default function Page({ invoice: i, paymentMethods, canCollectPayment, whatsappDelivery }: Props) {
   const whatsapp = useForm({});
   const receipt = useForm({
     amount: String(i.balance_due ?? ''),
@@ -46,6 +46,8 @@ export default function Page({ invoice: i, paymentMethods, canCollectPayment }: 
             <StatusBadge status={i.status} />
           </div>
         </header>
+
+        {whatsappDelivery && <section className="rounded-xl border bg-white p-4 text-sm dark:border-slate-800 dark:bg-slate-900"><div className="flex flex-wrap items-center justify-between gap-2"><strong>WhatsApp delivery</strong><StatusBadge status={whatsappDelivery.status} /></div>{whatsappDelivery.sent_at && <p className="mt-2 text-xs text-slate-500">Sent at {whatsappDelivery.sent_at}</p>}{whatsappDelivery.failure_reason && <p className="mt-2 text-sm text-red-600">{whatsappDelivery.failure_reason}</p>}{whatsappDelivery.provider_reference && <p className="mt-2 text-xs text-slate-500">Provider reference: {whatsappDelivery.provider_reference}</p>}</section>}
 
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Info label="Customer" value={i.customer?.business_name || [i.customer?.first_name, i.customer?.last_name].filter(Boolean).join(' ')} />
