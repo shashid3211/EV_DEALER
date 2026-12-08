@@ -59,7 +59,7 @@ class OperationalReportController extends Controller
     {
         $map = [
             'sales' => 'sales', 'invoices' => 'invoices', 'receipts' => 'receipts', 'brand-models' => 'brandModels', 'enquiries' => 'enquiries', 'inventory' => 'inventory',
-            'procurement' => 'procurement', 'service' => 'service', 'parts' => 'parts', 'part-stock' => 'partStock',
+            'procurement' => 'procurement', 'service' => 'service', 'parts' => 'parts', 'part-stock' => 'partStock', 'stock-counts' => 'stockCounts',
             'warranty' => 'warranty', 'feedback' => 'feedback',
         ];
         abort_unless(isset($map[$report]), 404);

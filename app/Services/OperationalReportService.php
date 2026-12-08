@@ -181,6 +181,47 @@ class OperationalReportService
         return $query->orderBy('p.name')->orderBy('l.name')->limit(10000)->get()->map(fn ($r) => (array) $r)->all();
     }
 
+    public function stockCounts(array $filters): array
+    {
+        $postedAdjustments = DB::table('part_stock_movements')
+            ->select([
+                'reference_id', 'spare_part_id', 'part_location_id', 'part_bin_id',
+                DB::raw('SUM(quantity_delta) as posted_adjustment_quantity'),
+            ])
+            ->where('reference_type', \\App\\Models\\PartStockCount::class)
+            ->where('movement_type', 'stocktake_adjustment')
+            ->groupBy('reference_id', 'spare_part_id', 'part_location_id', 'part_bin_id');
+
+        $query = DB::table('part_stock_count_lines as cl')
+            ->join('part_stock_counts as c', 'c.id', '=', 'cl.part_stock_count_id')
+            ->join('spare_parts as p', 'p.id', '=', 'cl.spare_part_id')
+            ->join('part_locations as l', 'l.id', '=', 'c.part_location_id')
+            ->leftJoin('part_bins as b', 'b.id', '=', 'cl.part_bin_id')
+            ->leftJoin('users as opened_by', 'opened_by.id', '=', 'c.counted_by')
+            ->leftJoin('users as approved_by', 'approved_by.id', '=', 'c.approved_by')
+            ->leftJoinSub($postedAdjustments, 'pa', function ($join) {
+                $join->on('pa.reference_id', '=', 'c.id')
+                    ->on('pa.spare_part_id', '=', 'cl.spare_part_id')
+                    ->on('pa.part_location_id', '=', 'c.part_location_id')
+                    ->whereRaw('pa.part_bin_id <=> cl.part_bin_id');
+            })
+            ->select([
+                'c.count_number', 'c.status', 'l.name as location_name',
+                'p.sku', 'p.name as part_name', 'b.code as bin_code',
+                'cl.system_quantity', 'cl.counted_quantity', 'cl.variance_quantity',
+                DB::raw('COALESCE(pa.posted_adjustment_quantity, 0) as posted_adjustment_quantity'),
+                'c.created_at as count_opened_at', 'c.counted_at', 'c.approved_at',
+                'opened_by.name as opened_by', 'approved_by.name as approved_by',
+                'cl.notes as line_notes',
+            ]);
+
+        $this->dateFilter($query, 'c.created_at', $filters);
+        if (!empty($filters['status'])) $query->where('c.status', $filters['status']);
+
+        return $query->orderByDesc('c.created_at')->orderBy('c.count_number')
+            ->orderBy('p.name')->limit(10000)->get()->map(fn ($row) => (array) $row)->all();
+    }
+
     public function warranty(array $filters): array
     {
         $query = DB::table('warranty_claims as wc')->leftJoin('customers as c', 'c.id', '=', 'wc.customer_id')

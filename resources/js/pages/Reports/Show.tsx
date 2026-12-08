@@ -3,7 +3,7 @@ import { router, usePage } from '@inertiajs/react';
 import { ArrowLeft, Download, Search } from 'lucide-react';
 import { AppLayout } from '@/layouts/app-layout';
 
-const titles: Record<string,string> = { sales:'Sales order register', invoices:'Sales invoices', receipts:'Customer receipts', 'brand-models':'Brand & model performance', enquiries:'Enquiry funnel', inventory:'Vehicle stock register', procurement:'Purchase orders', service:'Workshop performance', parts:'Spare-parts movements', 'part-stock':'Spare-parts stock balance', warranty:'Warranty claims', feedback:'Customer feedback' };
+const titles: Record<string,string> = { sales:'Sales order register', invoices:'Sales invoices', receipts:'Customer receipts', 'brand-models':'Brand & model performance', enquiries:'Enquiry funnel', inventory:'Vehicle stock register', procurement:'Purchase orders', service:'Workshop performance', parts:'Spare-parts movements', 'part-stock':'Spare-parts stock balance', 'stock-counts':'Stock count audit & reconciliation', warranty:'Warranty claims', feedback:'Customer feedback' };
 const label=(key:string)=>key.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
 const value=(v:unknown)=>v===null||v===undefined||v===''?'—':typeof v==='boolean'?(v?'Yes':'No'):String(v);
 function Page(){
