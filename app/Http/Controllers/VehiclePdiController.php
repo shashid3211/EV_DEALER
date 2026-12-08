@@ -127,7 +127,7 @@ class VehiclePdiController extends Controller
 
     public function submitForApproval(Request $request, VehiclePdi $pdi, AuditLogger $audit): RedirectResponse
     {
-        abort_unless($request->user()->can('delivery.pdi.manage'), 403);
+        abort_unless($request->user()->can('delivery.pdi.approve'), 403);
 
         DB::transaction(function () use ($request, $pdi, $audit) {
             $locked = VehiclePdi::query()->lockForUpdate()->findOrFail($pdi->id);
