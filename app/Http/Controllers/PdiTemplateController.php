@@ -38,7 +38,10 @@ class PdiTemplateController extends Controller
                 'name' => $data['name'],
                 'brand_id' => $data['brand_id'] ?? null,
                 'vehicle_model_id' => $data['vehicle_model_id'] ?? null,
-                'version' => 1,
+                'version' => ((int) PdiTemplate::where('name', $data['name'])
+                    ->where('brand_id', $data['brand_id'] ?? null)
+                    ->where('vehicle_model_id', $data['vehicle_model_id'] ?? null)
+                    ->max('version')) + 1,
                 'is_active' => true,
             ]);
             foreach ($data['items'] as $item) {
