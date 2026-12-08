@@ -27,15 +27,43 @@ class PartStockCountController extends Controller
                 'status' => 'counting', 'counted_by' => $request->user()->id,
                 'notes' => $data['notes'] ?? null,
             ]);
-            $balances = PartStockBalance::where('part_location_id', $count->part_location_id)->orderBy('spare_part_id')->orderBy('part_bin_id')->get();
-            if ($balances->isEmpty()) {
-                throw ValidationException::withMessages(['part_location_id' => 'There are no stock balance records at this location to count.']);
-            }
+            // Capture every existing location/bin balance, including balances for
+            // inactive catalogue parts that still carry stock.
+            $balances = PartStockBalance::where('part_location_id', $count->part_location_id)
+                ->orderBy('spare_part_id')->orderBy('part_bin_id')->get();
+
             foreach ($balances as $balance) {
                 $count->lines()->create([
                     'spare_part_id' => $balance->spare_part_id, 'part_bin_id' => $balance->part_bin_id,
                     'system_quantity' => $balance->quantity_on_hand,
                     'counted_quantity' => null, 'variance_quantity' => null,
+                ]);
+            }
+
+            // Active parts with no balance at this location must still be
+            // physically checked. They are represented as zero-quantity,
+            // unbinned lines because no bin assignment exists for them.
+            $partsWithoutLocationBalance = SparePart::query()
+                ->where('is_active', true)
+                ->whereNotIn('id', PartStockBalance::query()
+                    ->select('spare_part_id')
+                    ->where('part_location_id', $count->part_location_id))
+                ->orderBy('id')
+                ->get(['id']);
+
+            foreach ($partsWithoutLocationBalance as $part) {
+                $count->lines()->create([
+                    'spare_part_id' => $part->id,
+                    'part_bin_id' => null,
+                    'system_quantity' => 0,
+                    'counted_quantity' => null,
+                    'variance_quantity' => null,
+                ]);
+            }
+
+            if ($balances->isEmpty() && $partsWithoutLocationBalance->isEmpty()) {
+                throw ValidationException::withMessages([
+                    'part_location_id' => 'There are no active spare parts or stock balances to count at this location.',
                 ]);
             }
             $audit->record('part_stock_count.created', $count, [], $count->toArray());
