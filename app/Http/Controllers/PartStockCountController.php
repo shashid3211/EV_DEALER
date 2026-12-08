@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Models\PartStockBalance;
 use App\Models\PartStockCount;
+use App\Models\PartLocation;
 use App\Models\SparePart;
 use App\Services\AuditLogger;
 use App\Services\DocumentNumberService;
@@ -21,6 +22,22 @@ class PartStockCountController extends Controller
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
         $count = DB::transaction(function () use ($data, $numbers, $request, $audit) {
+            // Lock the location row shared with inventory operations. This
+            // serializes count opening against stock movements and prevents
+            // overlapping physical counts at one location.
+            PartLocation::query()->whereKey($data['part_location_id'])
+                ->where('is_active', true)->lockForUpdate()->firstOrFail();
+
+            $existingCount = PartStockCount::query()
+                ->where('part_location_id', $data['part_location_id'])
+                ->where('status', 'counting')
+                ->exists();
+            if ($existingCount) {
+                throw ValidationException::withMessages([
+                    'part_location_id' => 'A physical stock count is already in progress at this location.',
+                ]);
+            }
+
             $count = PartStockCount::create([
                 'count_number' => $numbers->next('part_stock_count', 'PSC-'),
                 'part_location_id' => $data['part_location_id'],
