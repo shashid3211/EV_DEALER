@@ -422,7 +422,7 @@ class BookingController extends Controller
 
         try {
             if (! $disk->copy($generatedPath, $whatsappPath)) {
-                throw new \\RuntimeException('Unable to prepare the proforma invoice PDF for WhatsApp delivery.');
+                throw new \RuntimeException('Unable to prepare the proforma invoice PDF for WhatsApp delivery.');
             }
             $customerName = trim(($salesOrder->customer->first_name ?? '').' '.($salesOrder->customer->last_name ?? ''));
             $log = $notifications->queueDocument(
@@ -440,7 +440,7 @@ class BookingController extends Controller
             if (data_get($log->metadata, 'document.path') !== $whatsappPath) {
                 $disk->delete($whatsappPath);
             }
-        } catch (\\Throwable $exception) {
+        } catch (\Throwable $exception) {
             $disk->delete($whatsappPath);
             throw $exception;
         }
