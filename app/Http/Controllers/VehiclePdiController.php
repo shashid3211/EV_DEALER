@@ -132,7 +132,9 @@ class VehiclePdiController extends Controller
         DB::transaction(function () use ($request, $pdi, $audit) {
             $locked = VehiclePdi::query()->lockForUpdate()->findOrFail($pdi->id);
             abort_unless($locked->status === 'in_progress', 422);
-            $pending = $locked->results()->where('result', 'pending')\n                ->whereHas('templateItem', fn ($query) => $query->where('is_mandatory', true))\n                ->exists();
+            $pending = $locked->results()->where('result', 'pending')
+                ->whereHas('templateItem', fn ($query) => $query->where('is_mandatory', true))
+                ->exists();
             $failed = $locked->results()->where('result', 'fail')->exists();
             abort_if($pending, 422, 'Complete every mandatory PDI checklist item before submission.');
             abort_if($failed, 422, 'Resolve failed checklist items before submission.');
@@ -150,7 +152,8 @@ class VehiclePdiController extends Controller
         abort_unless($pdi->status === 'passed', 422, 'Only a passed PDI can be reopened.');
 
         $data = $request->validate(['reason' => ['required', 'string', 'min:8', 'max:1000']]);
-        $pdi->update(['status' => 'in_progress', 'completed_at' => null, 'overall_notes' => trim(($pdi->overall_notes ?? '')."\nReopened: ".$data['reason'])]);
+        $pdi->update(['status' => 'in_progress', 'completed_at' => null, 'overall_notes' => trim(($pdi->overall_notes ?? '')."
+Reopened: ".$data['reason'])]);
         $audit->record('vehicle_pdi.reopened', $pdi, ['status' => 'passed'], ['status' => 'in_progress', 'reason' => $data['reason']]);
 
         return back()->with('success', 'PDI reopened for correction.');
