@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/procurement/suppliers', [SupplierController::class, 'index'])->middleware('can:procurement.view')->name('suppliers.index');
+    Route::get('/procurement/suppliers/{supplier}', [SupplierController::class, 'show'])->middleware('can:procurement.view')->name('suppliers.show');
     Route::post('/procurement/suppliers', [SupplierController::class, 'store'])->middleware('can:procurement.manage')->name('suppliers.store');
     Route::put('/procurement/suppliers/{supplier}', [SupplierController::class, 'update'])->middleware('can:procurement.manage')->name('suppliers.update');
     Route::patch('/procurement/suppliers/{supplier}/deactivate', [SupplierController::class, 'deactivate'])->middleware('can:procurement.manage')->name('suppliers.deactivate');
