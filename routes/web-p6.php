@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\PdiTemplateController;
 use App\Http\Controllers\SalesInvoiceController;
 use App\Http\Controllers\VehicleDeliveryController;
 use App\Http\Controllers\VehiclePdiController;
