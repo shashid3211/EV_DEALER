@@ -36,4 +36,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/settings/service-estimate-items', [MasterDataController::class, 'storeServiceEstimateItem'])->middleware('can:settings.manage')->name('settings.service-estimate-items.store');
     Route::put('/settings/service-estimate-items/{serviceEstimateItem}', [MasterDataController::class, 'updateServiceEstimateItem'])->middleware('can:settings.manage')->name('settings.service-estimate-items.update');
     Route::patch('/settings/service-estimate-items/{serviceEstimateItem}/deactivate', [MasterDataController::class, 'deactivateServiceEstimateItem'])->middleware('can:settings.manage')->name('settings.service-estimate-items.deactivate');
+    Route::post('/settings/appointment-sources', [MasterDataController::class, 'storeAppointmentSource'])->middleware('can:settings.manage')->name('settings.appointment-sources.store');
+    Route::put('/settings/appointment-sources/{appointmentSource}', [MasterDataController::class, 'updateAppointmentSource'])->middleware('can:settings.manage')->name('settings.appointment-sources.update');
+    Route::patch('/settings/appointment-sources/{appointmentSource}/deactivate', [MasterDataController::class, 'deactivateAppointmentSource'])->middleware('can:settings.manage')->name('settings.appointment-sources.deactivate');
 });
