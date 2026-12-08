@@ -5,6 +5,7 @@ namespace App\Services\Providers;
 use App\Contracts\CustomerMessageProvider;
 use App\Models\CustomerNotificationLog;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 
 class MetaWhatsAppCloudProvider implements CustomerMessageProvider
@@ -42,6 +43,24 @@ class MetaWhatsAppCloudProvider implements CustomerMessageProvider
         }
 
         $locale = str_replace('_', '-', (string) (data_get($notification->metadata ?? [], 'locale') ?: $template->locale ?: 'en'));
+        $document = data_get($notification->metadata ?? [], 'document');
+        $documentMediaId = is_array($document) ? $this->uploadPdf($document, $phoneNumberId, $accessToken, $graphVersion, $settings) : null;
+        $components = [];
+
+        if ($documentMediaId) {
+            $components[] = [
+                'type' => 'header',
+                'parameters' => [[
+                    'type' => 'document',
+                    'document' => [
+                        'id' => $documentMediaId,
+                        'filename' => $document['filename'],
+                    ],
+                ]],
+            ];
+        }
+
+        $components[] = [
         $payload = [
             'messaging_product' => 'whatsapp',
             'recipient_type' => 'individual',
@@ -50,13 +69,13 @@ class MetaWhatsAppCloudProvider implements CustomerMessageProvider
             'template' => [
                 'name' => $templateName,
                 'language' => ['code' => $locale],
-                'components' => [[
+                'components' => array_merge($components, [[
                     'type' => 'body',
                     'parameters' => [[
                         'type' => 'text',
                         'text' => $notification->body,
                     ]],
-                ]],
+                ]]),
             ],
             'biz_opaque_callback_data' => (string) ($notification->idempotency_key ?: $notification->id),
         ];
@@ -85,7 +104,80 @@ class MetaWhatsAppCloudProvider implements CustomerMessageProvider
                 'graph_version' => $graphVersion,
                 'meta_message_id' => $messageId,
                 'meta_template_name' => $templateName,
+                'meta_media_id' => $documentMediaId,
             ],
         ];
     }
+
+    /**
+     * Upload a PDF from private application storage to Meta and return its media ID.
+     */
+    private function uploadPdf(
+        array $document,
+        string $phoneNumberId,
+        string $accessToken,
+        string $graphVersion,
+        array $settings,
+    ): string {
+        $path = $document['path'] ?? null;
+        $filename = $document['filename'] ?? null;
+
+        if (($document['disk'] ?? null) !== 'local'
+            || ! is_string($path)
+            || ! preg_match('#^whatsapp-documents/[A-Za-z0-9/_-]+\.pdf$#', $path)
+            || str_contains($path, '..')
+            || ! is_string($filename)
+            || basename($filename) !== $filename
+            || ! preg_match('/^[A-Za-z0-9][A-Za-z0-9._ -]{0,119}\.pdf$/i', $filename)) {
+            throw new RuntimeException('WhatsApp document metadata is invalid or references a non-private PDF path.');
+        }
+
+        $disk = Storage::disk('local');
+        if (! $disk->exists($path)) {
+            throw new RuntimeException('The private WhatsApp PDF does not exist.');
+        }
+
+        $size = $disk->size($path);
+        if ($size < 8 || $size > 100 * 1024 * 1024) {
+            throw new RuntimeException('WhatsApp PDF must be non-empty and no larger than 100 MB.');
+        }
+
+        $absolutePath = $disk->path($path);
+        $handle = fopen($absolutePath, 'rb');
+        if ($handle === false) {
+            throw new RuntimeException('The private WhatsApp PDF could not be opened for upload.');
+        }
+
+        try {
+            $signature = fread($handle, 5);
+            if ($signature !== '%PDF-') {
+                throw new RuntimeException('The WhatsApp attachment is not a valid PDF file.');
+            }
+            rewind($handle);
+
+            $response = Http::acceptJson()
+                ->withToken($accessToken)
+                ->timeout((int) ($settings['timeout'] ?? 20))
+                ->attach('file', $handle, $filename, ['Content-Type' => 'application/pdf'])
+                ->post("https://graph.facebook.com/{$graphVersion}/{$phoneNumberId}/media", [
+                    'messaging_product' => 'whatsapp',
+                ]);
+        } finally {
+            fclose($handle);
+        }
+
+        if ($response->failed()) {
+            throw new RuntimeException(
+                'Meta WhatsApp media upload returned HTTP '.$response->status().': '.substr($response->body(), 0, 1000),
+            );
+        }
+
+        $mediaId = data_get($response->json(), 'id');
+        if (! is_string($mediaId) || $mediaId === '') {
+            throw new RuntimeException('Meta WhatsApp media upload returned no media ID.');
+        }
+
+        return $mediaId;
+    }
+
 }
