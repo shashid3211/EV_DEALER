@@ -1,23 +1,51 @@
 <?php
 
-use App\Jobs\DeliverCustomerNotification;
-use App\Models\Customer;
-use App\Models\CustomerNotificationPreference;\nuse App\Models\CustomerNotificationLog;
-use App\Models\NotificationTemplate;
-use App\Services\CustomerNotificationService;\nuse App\Services\CustomerNotificationDeliveryService;\nuse App\Services\CustomerNotificationProviderManager;
-use Illuminate\Support\Facades\Queue;
-use Illuminate\Validation\ValidationException;
+use App\\Jobs\\DeliverCustomerNotification;
+use App\\Models\\Customer;
+use App\\Models\\CustomerNotificationLog;
+use App\\Models\\CustomerNotificationPreference;
+use App\\Models\\NotificationTemplate;
+use App\\Services\\CustomerNotificationDeliveryService;
+use App\\Services\\CustomerNotificationProviderManager;
+use App\\Services\\CustomerNotificationService;
+use Illuminate\\Support\\Facades\\Queue;
+use Illuminate\\Support\\Facades\\Storage;
+use Illuminate\\Validation\\ValidationException;
 
 function notificationTestCustomer(): Customer
 {
     return Customer::create([
-        'customer_code' => 'NTF-'.strtoupper(\Illuminate\Support\Str::random(8)),
+        'customer_code' => 'NTF-'.strtoupper(\\Illuminate\\Support\\Str::random(8)),
         'customer_type' => 'individual',
         'first_name' => 'Test',
         'last_name' => 'Customer',
         'phone' => '9876543210',
         'email' => 'test.customer@example.test',
         'is_active' => true,
+    ]);
+}
+
+function notificationTestWhatsAppTemplate(string $code = 'test_document'): NotificationTemplate
+{
+    return NotificationTemplate::create([
+        'code' => $code,
+        'name' => 'Test WhatsApp document',
+        'channel' => 'whatsapp',
+        'locale' => 'en',
+        'body_template' => 'Hello {{customer_name}}, document {{document_number}} is attached.',
+        'is_active' => true,
+    ]);
+}
+
+function notificationTestWhatsAppConsent(Customer $customer): CustomerNotificationPreference
+{
+    return CustomerNotificationPreference::create([
+        'customer_id' => $customer->id,
+        'channel' => 'whatsapp',
+        'recipient' => '+919876543210',
+        'is_enabled' => true,
+        'consented_at' => now(),
+        'consent_source' => 'customer_signed_form',
     ]);
 }
 
@@ -38,7 +66,7 @@ it('refuses to queue a notification when channel consent is missing', function (
 
 it('queues an opted-in notification and reuses its idempotency key', function () {
     $customer = notificationTestCustomer();
-    $template = NotificationTemplate::create([
+    NotificationTemplate::create([
         'code' => 'test_notice', 'name' => 'Test notice', 'channel' => 'email',
         'locale' => 'en', 'subject_template' => 'Hello {{customer_name}}',
         'body_template' => 'Welcome {{customer_name}}', 'is_active' => true,
@@ -48,6 +76,7 @@ it('queues an opted-in notification and reuses its idempotency key', function ()
         'is_enabled' => true, 'consented_at' => now(),
         'consent_source' => 'customer_signed_form',
     ]);
+    Queue::fake();
 
     $service = app(CustomerNotificationService::class);
     $first = $service->queue($customer->id, 'test_notice', 'email', ['customer_name' => 'Asha'], 'test:customer:1');
@@ -55,6 +84,7 @@ it('queues an opted-in notification and reuses its idempotency key', function ()
 
     expect($first->id)->toBe($second->id);
     $this->assertDatabaseCount('customer_notification_logs', 1);
+    Queue::assertPushed(DeliverCustomerNotification::class, 1);
 });
 
 it('does not send after consent has been revoked', function () {
@@ -73,7 +103,6 @@ it('does not send after consent has been revoked', function () {
         $customer->id, 'test_notice', 'sms', [],
     ))->toThrow(ValidationException::class);
 });
-
 
 it('cancels a queued notification if consent is revoked before delivery', function () {
     $customer = notificationTestCustomer();
@@ -104,4 +133,76 @@ it('cancels a queued notification if consent is revoked before delivery', functi
         'id' => $log->id,
         'status' => 'cancelled',
     ]);
+});
+
+it('queues a private WhatsApp PDF with document metadata for an opted-in customer', function () {
+    $customer = notificationTestCustomer();
+    notificationTestWhatsAppTemplate();
+    notificationTestWhatsAppConsent($customer);
+    Queue::fake();
+    Storage::fake('local');
+
+    $path = 'whatsapp-documents/quotations/quotation-test.pdf';
+    Storage::disk('local')->put($path, '%PDF-1.7 test document bytes');
+
+    $log = app(CustomerNotificationService::class)->queueDocument(
+        $customer->id,
+        'test_document',
+        ['customer_name' => 'Test Customer', 'document_number' => 'QUO-000001'],
+        $path,
+        'QUO-000001.pdf',
+        'Quotation QUO-000001',
+        'quotation:1:pdf:1',
+    );
+
+    expect($log->status)->toBe('queued')
+        ->and($log->channel)->toBe('whatsapp')
+        ->and($log->body)->toContain('QUO-000001')
+        ->and(data_get($log->metadata, 'document.disk'))->toBe('local')
+        ->and(data_get($log->metadata, 'document.path'))->toBe($path)
+        ->and(data_get($log->metadata, 'document.filename'))->toBe('QUO-000001.pdf')
+        ->and(data_get($log->metadata, 'document.caption'))->toBe('Quotation QUO-000001');
+
+    Queue::assertPushed(DeliverCustomerNotification::class, 1);
+});
+
+it('rejects a public or traversal path when queueing a WhatsApp PDF', function () {
+    $customer = notificationTestCustomer();
+    notificationTestWhatsAppTemplate();
+    notificationTestWhatsAppConsent($customer);
+    Queue::fake();
+    Storage::fake('local');
+
+    expect(fn () => app(CustomerNotificationService::class)->queueDocument(
+        $customer->id,
+        'test_document',
+        ['customer_name' => 'Test Customer', 'document_number' => 'QUO-000001'],
+        'public/../quotation.pdf',
+        'QUO-000001.pdf',
+        'Quotation QUO-000001',
+    ))->toThrow(ValidationException::class);
+
+    $this->assertDatabaseCount('customer_notification_logs', 0);
+    Queue::assertNothingPushed();
+});
+
+it('rejects WhatsApp PDF queueing when consent is absent even if the PDF exists', function () {
+    $customer = notificationTestCustomer();
+    notificationTestWhatsAppTemplate();
+    Queue::fake();
+    Storage::fake('local');
+    $path = 'whatsapp-documents/quotations/quotation-no-consent.pdf';
+    Storage::disk('local')->put($path, '%PDF-1.7 test document bytes');
+
+    expect(fn () => app(CustomerNotificationService::class)->queueDocument(
+        $customer->id,
+        'test_document',
+        ['customer_name' => 'Test Customer', 'document_number' => 'QUO-000002'],
+        $path,
+        'QUO-000002.pdf',
+        'Quotation QUO-000002',
+    ))->toThrow(ValidationException::class);
+
+    $this->assertDatabaseCount('customer_notification_logs', 0);
+    Queue::assertNothingPushed();
 });
