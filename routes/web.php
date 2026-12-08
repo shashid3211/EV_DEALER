@@ -1,12 +1,19 @@
 <?php
 
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\BranchManagementController;
-use App\Http\Controllers\CustomerController;
-use App\Http\Controllers\PasswordResetController;
-use App\Http\Controllers\UserManagementController;
-use Illuminate\Support\Facades\Route;
+use App\\Http\\Controllers\\AuthController;
+use App\\Http\\Controllers\\BranchManagementController;
+use App\\Http\\Controllers\\CustomerController;
+use App\\Http\\Controllers\\MetaWhatsAppWebhookController;
+use App\\Http\\Controllers\\PasswordResetController;
+use App\\Http\\Controllers\\UserManagementController;
+use Illuminate\\Support\\Facades\\Route;
 
+Route::get('/webhooks/meta/whatsapp', [MetaWhatsAppWebhookController::class, 'verify'])
+    ->middleware('throttle:30,1')
+    ->name('webhooks.meta.whatsapp.verify');
+Route::post('/webhooks/meta/whatsapp', [MetaWhatsAppWebhookController::class, 'receive'])
+    ->middleware('throttle:120,1')
+    ->name('webhooks.meta.whatsapp.receive');
 
 // Application homepage.
 Route::get('/', function () {
@@ -16,7 +23,6 @@ Route::get('/', function () {
 
     return redirect()->route('login');
 })->name('home');
-
 
 // Public authentication endpoints.
 Route::middleware('guest')->group(function () {

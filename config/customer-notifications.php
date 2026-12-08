@@ -18,6 +18,8 @@ return [
             'access_token' => env('META_WHATSAPP_ACCESS_TOKEN'),
             'graph_version' => env('META_WHATSAPP_GRAPH_VERSION'),
             'timeout' => (int) env('META_WHATSAPP_TIMEOUT', 20),
+            'webhook_verify_token' => env('META_WHATSAPP_WEBHOOK_VERIFY_TOKEN'),
+            'app_secret' => env('META_WHATSAPP_APP_SECRET'),
         ],
     ],
     'retry' => [

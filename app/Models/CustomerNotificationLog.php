@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Models;
+namespace App\\Models;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\\Database\\Eloquent\\Model;
+use Illuminate\\Database\\Eloquent\\Relations\\BelongsTo;
 
 class CustomerNotificationLog extends Model
 {
     protected $fillable = [
         'customer_id', 'notification_template_id', 'channel', 'recipient',
         'subject', 'body', 'status', 'provider', 'provider_reference',
-        'failure_reason', 'scheduled_at', 'sent_at', 'metadata',
+        'failure_reason', 'scheduled_at', 'sent_at', 'delivered_at', 'read_at', 'metadata',
         'idempotency_key', 'attempts', 'max_attempts', 'last_attempt_at',
         'next_attempt_at', 'processing_started_at',
     ];
@@ -20,6 +20,8 @@ class CustomerNotificationLog extends Model
         return [
             'scheduled_at' => 'datetime',
             'sent_at' => 'datetime',
+            'delivered_at' => 'datetime',
+            'read_at' => 'datetime',
             'last_attempt_at' => 'datetime',
             'next_attempt_at' => 'datetime',
             'processing_started_at' => 'datetime',
