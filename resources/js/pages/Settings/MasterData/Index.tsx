@@ -9,10 +9,10 @@ type RecordItem = {
 };
 type Props = {
   stockLocations: RecordItem[]; colours: RecordItem[];
-  serviceCategories: RecordItem[]; paymentMethods: RecordItem[]; quotationItems: RecordItem[];
+  serviceCategories: RecordItem[]; paymentMethods: RecordItem[]; quotationItems: RecordItem[]; invoiceItems: RecordItem[];
   canManage: boolean;
 };
-type Kind = 'stock-location' | 'colour' | 'service-category' | 'payment-method' | 'quotation-item';
+type Kind = 'stock-location' | 'colour' | 'service-category' | 'payment-method' | 'quotation-item' | 'invoice-item';
 type Editor = { kind: Kind; record?: RecordItem } | null;
 
 const input = 'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950';
@@ -26,6 +26,7 @@ const groups: { kind: Kind; title: string; description: string; field: keyof Pro
   { kind: 'service-category', title: 'Service categories', description: 'Workshop categories and default labour rates', field: 'serviceCategories' },
   { kind: 'payment-method', title: 'Payment methods', description: 'Payment options and reference requirements', field: 'paymentMethods' },
   { kind: 'quotation-item', title: 'Quotation line items', description: 'Reusable descriptions and default pricing for quotation documents', field: 'quotationItems' },
+  { kind: 'invoice-item', title: 'Invoice line items', description: 'Reusable descriptions and default pricing for future invoice line selection', field: 'invoiceItems' },
 ];
 
 function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onClose: () => void }) {
@@ -43,10 +44,12 @@ function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onCl
   const title = groups.find(g => g.kind === editor.kind)?.title ?? 'Master record';
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    const url = editor.kind === 'quotation-item'
-      ? (r ? `/settings/quotation-items/${r.id}` : '/settings/quotation-items')
+    const catalogueKind = editor.kind === 'quotation-item' || editor.kind === 'invoice-item';
+    const base = editor.kind === 'invoice-item' ? 'invoice-items' : 'quotation-items';
+    const url = catalogueKind
+      ? (r ? `/settings/${base}/${r.id}` : `/settings/${base}`)
       : (r ? `/settings/master-data/${editor.kind}/${r.id}` : '/settings/master-data');
-    if (editor.kind === 'quotation-item') {
+    if (catalogueKind) {
       if (r) form.put(url, { onSuccess: onClose });
       else form.post(url, { onSuccess: onClose });
       return;
@@ -65,7 +68,7 @@ function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onCl
         <label className={label}>Description<textarea rows={3} className={input} value={form.data.description} onChange={e=>form.setData('description',e.target.value)}/></label>
         <label className={label}>Default labour rate (₹)<input type="number" min="0" step="0.01" className={input} value={form.data.default_labour_rate} onChange={e=>form.setData('default_labour_rate',e.target.value)}/></label>
       </>}
-      {editor.kind === 'quotation-item' && <>
+      {(editor.kind === 'quotation-item' || editor.kind === 'invoice-item') && <>
         <label className={label}>Document description<input required maxLength={240} className={input} value={form.data.description} onChange={e=>form.setData('description',e.target.value)}/></label>
         <label className={label}>Default unit price (₹)<input required type="number" min="0" step="0.01" className={input} value={form.data.default_unit_price} onChange={e=>form.setData('default_unit_price',e.target.value)}/></label>
         <label className={label}>Default tax rate (%)<input type="number" min="0" max="100" step="0.001" placeholder="Leave blank if not configured" className={input} value={form.data.default_tax_rate} onChange={e=>form.setData('default_tax_rate',e.target.value)}/></label>
@@ -77,15 +80,16 @@ function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onCl
   </div>;
 }
 
-export default function MasterDataIndex({ stockLocations, colours, serviceCategories, paymentMethods, quotationItems, canManage }: Props) {
+export default function MasterDataIndex({ stockLocations, colours, serviceCategories, paymentMethods, quotationItems, invoiceItems, canManage }: Props) {
   const [editor, setEditor] = useState<Editor>(null);
   const records: Record<Kind, RecordItem[]> = {
     'stock-location': stockLocations, colour: colours,
-    'service-category': serviceCategories, 'payment-method': paymentMethods, 'quotation-item': quotationItems,
+    'service-category': serviceCategories, 'payment-method': paymentMethods, 'quotation-item': quotationItems, 'invoice-item': invoiceItems,
   };
   const deactivate = (kind: Kind, record: RecordItem) => {
     if (window.confirm(`Deactivate "${record.name}"? It will be unavailable for new selections.`)) {
       if (kind === 'quotation-item') router.patch(`/settings/quotation-items/${record.id}/deactivate`, {}, { preserveScroll: true });
+      else if (kind === 'invoice-item') router.patch(`/settings/invoice-items/${record.id}/deactivate`, {}, { preserveScroll: true });
       else router.patch(`/settings/master-data/${kind}/${record.id}/deactivate`, {}, { preserveScroll: true });
     }
   };
@@ -98,7 +102,7 @@ export default function MasterDataIndex({ stockLocations, colours, serviceCatego
         return <section key={group.kind} className="overflow-hidden rounded-2xl border bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <header className="flex items-start justify-between gap-3 border-b bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40"><div><h2 className="font-semibold">{group.title}</h2><p className="mt-1 text-xs text-slate-500">{group.description}</p><p className="mt-2 text-xs font-medium text-slate-500">{rows.length} records</p></div>{canManage&&<button className={primary} onClick={()=>setEditor({kind:group.kind})}>Add new</button>}</header>
           <div className="divide-y dark:divide-slate-800">
-            {rows.map(record=><div key={record.id} className="flex items-center justify-between gap-3 p-4"><div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="truncate text-sm font-semibold">{record.name}</p><span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${record.is_active?'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300':'bg-slate-100 text-slate-600 dark:bg-slate-800'}`}>{record.is_active?'Active':'Inactive'}</span></div><p className="mt-1 text-xs text-slate-500">{record.code}{group.kind==='colour'&&record.hex_code? ` · ${record.hex_code}`:''}{group.kind==='service-category'? ` · ₹${Number(record.default_labour_rate??0).toLocaleString('en-IN')}/hr`:''}{group.kind==='payment-method'&&record.requires_reference?' · Reference required':''}{group.kind==='stock-location'&&record.address? ` · ${record.address}`:''}{group.kind==='quotation-item'?` · ₹${Number(record.default_unit_price??0).toLocaleString('en-IN')} · Tax ${record.default_tax_rate==null?'not set':`${record.default_tax_rate}%`}`:''}</p></div>{canManage&&<div className="flex shrink-0 gap-2"><button className={secondary} onClick={()=>setEditor({kind:group.kind,record})}>Edit</button>{record.is_active&&<button className={secondary} onClick={()=>deactivate(group.kind,record)}>Deactivate</button>}</div>}</div>)}
+            {rows.map(record=><div key={record.id} className="flex items-center justify-between gap-3 p-4"><div className="min-w-0"><div className="flex flex-wrap items-center gap-2"><p className="truncate text-sm font-semibold">{record.name}</p><span className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${record.is_active?'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300':'bg-slate-100 text-slate-600 dark:bg-slate-800'}`}>{record.is_active?'Active':'Inactive'}</span></div><p className="mt-1 text-xs text-slate-500">{record.code}{group.kind==='colour'&&record.hex_code? ` · ${record.hex_code}`:''}{group.kind==='service-category'? ` · ₹${Number(record.default_labour_rate??0).toLocaleString('en-IN')}/hr`:''}{group.kind==='payment-method'&&record.requires_reference?' · Reference required':''}{group.kind==='stock-location'&&record.address? ` · ${record.address}`:''}{(group.kind==='quotation-item'||group.kind==='invoice-item')?` · ₹${Number(record.default_unit_price??0).toLocaleString('en-IN')} · Tax ${record.default_tax_rate==null?'not set':`${record.default_tax_rate}%`}`:''}</p></div>{canManage&&<div className="flex shrink-0 gap-2"><button className={secondary} onClick={()=>setEditor({kind:group.kind,record})}>Edit</button>{record.is_active&&<button className={secondary} onClick={()=>deactivate(group.kind,record)}>Deactivate</button>}</div>}</div>)}
             {!rows.length&&<p className="p-8 text-center text-sm text-slate-500">No records yet. Add the first one to make it available in operational forms.</p>}
           </div>
         </section>;
