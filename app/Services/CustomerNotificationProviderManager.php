@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Contracts\CustomerMessageProvider;
 use App\Services\Providers\EmailMessageProvider;
 use App\Services\Providers\HttpMessageProvider;
+use App\Services\Providers\MetaWhatsAppCloudProvider;
 use InvalidArgumentException;
 
 class CustomerNotificationProviderManager
@@ -13,7 +14,8 @@ class CustomerNotificationProviderManager
     {
         return match ($channel) {
             'email' => app(EmailMessageProvider::class),
-            'sms', 'whatsapp' => new HttpMessageProvider($channel),
+            'sms' => new HttpMessageProvider($channel),
+            'whatsapp' => app(MetaWhatsAppCloudProvider::class),
             default => throw new InvalidArgumentException("Unsupported notification channel [{$channel}]."),
         };
     }
