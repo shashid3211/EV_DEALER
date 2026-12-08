@@ -52,8 +52,20 @@ class VehiclePdiController extends Controller
                 ->whereIn('status', ['in_progress', 'passed'])->exists(), 422,
                 'An active or passed PDI already exists for this sales order.');
 
-            $template = PdiTemplate::where('is_active', true)->findOrFail($request->integer('pdi_template_id'));
             $vehicle = Vehicle::query()->lockForUpdate()->findOrFail($order->vehicle_id);
+            $vehicle->loadMissing('variant.vehicleModel');
+            $vehicleModelId = $vehicle->variant?->vehicle_model_id;
+            $brandId = $vehicle->variant?->vehicleModel?->brand_id;
+            abort_unless($vehicleModelId && $brandId, 422,
+                'The selected vehicle must have a valid brand, model and variant before PDI can start.');
+
+            $template = PdiTemplate::query()->lockForUpdate()
+                ->where('is_active', true)
+                ->findOrFail($request->integer('pdi_template_id'));
+            $brandMatches = $template->brand_id === null || (int) $template->brand_id === (int) $brandId;
+            $modelMatches = $template->vehicle_model_id === null || (int) $template->vehicle_model_id === (int) $vehicleModelId;
+            abort_unless($brandMatches && $modelMatches, 422,
+                'The selected PDI template is not applicable to this vehicle brand and model.');
 
             $pdi = VehiclePdi::create([
                 'pdi_number' => $numbers->next('pdi', 'PDI-'),
