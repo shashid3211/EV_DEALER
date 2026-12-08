@@ -48,6 +48,10 @@ class BookingController extends Controller
             'customers' => Customer::query()->where('is_active', true)->orderBy('first_name')->limit(500)->get(['id', 'first_name', 'last_name', 'business_name', 'phone']),
             'vehicles' => Vehicle::query()->with('variant.vehicleModel.brand')->where('status', VehicleStatus::IN_STOCK)->orderBy('chassis_number')->limit(500)->get(['id', 'vehicle_variant_id', 'chassis_number', 'vin', 'status']),
             'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'requires_reference']),
+            'quotations' => Quotation::query()->with('items')
+                ->whereIn('status', ['approved', 'accepted'])
+                ->whereDate('valid_until', '>=', now()->toDateString())
+                ->latest()->get(['id', 'quotation_number', 'customer_id', 'valid_until', 'grand_total']),
         ]);
     }
 
