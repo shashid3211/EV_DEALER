@@ -1,15 +1,15 @@
 <?php
 
-use App\Models\Brand;
+use Brand;
 use App\Models\Colour;
 use App\Models\PaymentMethod;
-use App\Models\QuotationCatalogueItem;
+use QuotationCatalogueItem;
 use App\Models\ServiceCategory;
 use App\Models\StockLocation;
 use App\Models\User;
-use App\Models\Vehicle;
-use App\Models\VehicleModel;
-use App\Models\VehicleVariant;
+use Vehicle;
+use VehicleModel;
+use VehicleVariant;
 use Spatie\Permission\Models\Permission;
 
 function settingsManager(): User
@@ -132,19 +132,19 @@ it('forbids users without settings permission from managing master data', functi
 
 it('prevents deactivating a stock location while active vehicle stock remains there', function () {
     $user = settingsManager();
-    $brand = App\Models\Brand::create(['name' => 'Location Test Brand', 'code' => 'LOC-BRAND']);
-    $model = App\Models\VehicleModel::create([
+    $brand = Brand::create(['name' => 'Location Test Brand', 'code' => 'LOC-BRAND']);
+    $model = VehicleModel::create([
         'brand_id' => $brand->id, 'name' => 'Location Model', 'code' => 'LOC-MODEL',
         'vehicle_type' => 'electric_two_wheeler',
     ]);
-    $variant = App\Models\VehicleVariant::create([
+    $variant = VehicleVariant::create([
         'vehicle_model_id' => $model->id, 'name' => 'Standard', 'code' => 'LOC-STD',
     ]);
     $location = StockLocation::create([
         'name' => 'Main Stockyard', 'code' => 'MAIN-STOCKYARD',
         'location_type' => 'warehouse',
     ]);
-    App\Models\Vehicle::create([
+    Vehicle::create([
         'vehicle_variant_id' => $variant->id,
         'stock_location_id' => $location->id,
         'chassis_number' => 'LOC-TEST-CHASSIS-001',
@@ -186,7 +186,7 @@ it('creates a configurable quotation catalogue item and audits it', function () 
 
 it('updates and deactivates quotation catalogue items without deleting their records', function () {
     $user = settingsManager();
-    $item = App\Models\QuotationCatalogueItem::create([
+    $item = QuotationCatalogueItem::create([
         'name' => 'Accessories',
         'code' => 'ACCESSORIES',
         'description' => 'Accessories package',
