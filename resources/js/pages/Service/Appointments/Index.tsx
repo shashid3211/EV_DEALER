@@ -4,12 +4,12 @@ import { CalendarDays, ClipboardPlus, XCircle } from 'lucide-react';
 import { AppLayout } from '@/layouts/app-layout';
 import { StatusBadge } from '@/components/app/status-badge';
 
-type Props = { appointments: any; customerOptions: any[]; vehicleOptions: any[] };
+type Props = { appointments: any; customerOptions: any[]; vehicleOptions: any[]; appointmentSourceOptions: {id:number;name:string;code:string}[] };
 const input = 'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-600 dark:border-slate-700 dark:bg-slate-950';
 const button = 'rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-800 disabled:opacity-50';
-export default function Page({ appointments, customerOptions, vehicleOptions }: Props) {
+export default function Page({ appointments, customerOptions, vehicleOptions, appointmentSourceOptions }: Props) {
   const [showCreate, setShowCreate] = useState(false);
-  const create = useForm({ customer_id: '', vehicle_id: '', scheduled_at: '', complaint_summary: '', source: 'phone' });
+  const create = useForm({ customer_id: '', vehicle_id: '', scheduled_at: '', complaint_summary: '', source: appointmentSourceOptions[0]?.code ?? '' });
   const receive = useForm({ odometer_km: '', battery_soc_percent: '', customer_complaint: '', complaints: [] as string[] });
   const [receiving, setReceiving] = useState<number | null>(null);
   const submitCreate = (e: React.FormEvent) => { e.preventDefault(); create.post('/service/appointments', { onSuccess: () => { create.reset(); setShowCreate(false); } }); };
@@ -20,7 +20,7 @@ export default function Page({ appointments, customerOptions, vehicleOptions }: 
       <div><label className="mb-1 block text-sm font-medium">Customer *</label><select className={input} value={create.data.customer_id} onChange={e => { create.setData('customer_id', e.target.value); create.setData('vehicle_id', ''); }} required><option value="">Select customer</option>{customerOptions.map(c => <option key={c.id} value={c.id}>{c.business_name || `${c.first_name ?? ''} ${c.last_name ?? ''}`.trim()} · {c.phone}</option>)}</select>{create.errors.customer_id && <p className="mt-1 text-xs text-red-600">{create.errors.customer_id}</p>}</div>
       <div><label className="mb-1 block text-sm font-medium">Vehicle *</label><select className={input} value={create.data.vehicle_id} onChange={e => create.setData('vehicle_id', e.target.value)} required><option value="">Select vehicle</option>{vehicleOptions.filter(v => String(v.current_customer_id) === create.data.customer_id).map(v => <option key={v.id} value={v.id}>{v.chassis_number} · {v.variant?.vehicle_model?.brand?.name} {v.variant?.vehicle_model?.name} {v.variant?.name}</option>)}</select>{create.errors.vehicle_id && <p className="mt-1 text-xs text-red-600">{create.errors.vehicle_id}</p>}</div>
       <div><label className="mb-1 block text-sm font-medium">Scheduled date & time *</label><input className={input} type="datetime-local" value={create.data.scheduled_at} onChange={e => create.setData('scheduled_at', e.target.value)} required/></div>
-      <div><label className="mb-1 block text-sm font-medium">Booking source</label><select className={input} value={create.data.source} onChange={e => create.setData('source', e.target.value)}><option value="phone">Phone</option><option value="walk_in">Walk-in</option><option value="web">Website</option><option value="whatsapp">WhatsApp</option></select></div>
+      <div><label className="mb-1 block text-sm font-medium">Booking source</label><select className={input} value={create.data.source} onChange={e => create.setData('source', e.target.value)}>{appointmentSourceOptions.map(source => <option key={source.id} value={source.code}>{source.name}</option>)}</select></div>
       <div className="md:col-span-2"><label className="mb-1 block text-sm font-medium">Customer complaint / requested work *</label><textarea className={input} rows={3} value={create.data.complaint_summary} onChange={e => create.setData('complaint_summary', e.target.value)} required maxLength={2000}/></div>
       <div className="flex gap-2 md:col-span-2"><button className={button} disabled={create.processing}>Save appointment</button><button type="button" className="rounded-lg border px-4 py-2 text-sm" onClick={() => setShowCreate(false)}>Cancel</button></div>
     </form>}
