@@ -15,6 +15,8 @@ Route::middleware(['auth'])->prefix('service')->group(function () {
     Route::post('/appointments/{appointment}/receive', [ServiceJobCardController::class, 'receive'])->middleware('can:service.job-cards.create')->name('service.job-cards.receive');
     Route::get('/job-cards/{jobCard}', [ServiceJobCardController::class, 'show'])->middleware('can:service.job-cards.view')->name('service.job-cards.show');
     Route::post('/job-cards/{jobCard}/diagnosis', [ServiceJobCardController::class, 'diagnose'])->middleware('can:service.job-cards.diagnose')->name('service.job-cards.diagnose');
+    Route::get('/job-cards/{jobCard}/estimate/pdf', [ServiceJobCardController::class, 'downloadEstimatePdf'])->middleware('can:service.job-cards.view')->name('service.job-cards.download-estimate-pdf');
+    Route::post('/job-cards/{jobCard}/estimate/whatsapp', [ServiceJobCardController::class, 'sendEstimatePdfViaWhatsApp'])->middleware('can:service.job-cards.view')->name('service.job-cards.send-estimate-whatsapp');
     Route::post('/job-cards/{jobCard}/estimate', [ServiceJobCardController::class, 'saveEstimate'])->middleware('can:service.estimates.manage')->name('service.job-cards.estimate');
     Route::patch('/job-cards/{jobCard}/estimate-decision', [ServiceJobCardController::class, 'customerDecision'])->middleware('can:service.estimates.approve')->name('service.job-cards.estimate-decision');
     Route::patch('/job-cards/{jobCard}/assign-technician', [ServiceJobCardController::class, 'assignTechnician'])->middleware('can:service.job-cards.assign')->name('service.job-cards.assign');

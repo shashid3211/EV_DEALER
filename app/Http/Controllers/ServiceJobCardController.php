@@ -16,6 +16,10 @@ use App\Models\ServiceJobUpdate;
 use App\Services\AuditLogger;
 use App\Services\DocumentNumberService;
 use App\Services\DecimalAmount;
+use App\Services\PdfDocumentService;
+use App\Services\CustomerNotificationService;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
@@ -93,6 +97,73 @@ class ServiceJobCardController extends Controller
             'estimateCatalogueItems' => ServiceEstimateCatalogueItem::query()->where('is_active', true)
                 ->orderBy('name')->get(['id', 'name', 'item_type', 'description', 'default_unit_rate']),
         ]);
+    }
+
+    public function downloadEstimatePdf(Request $request, ServiceJobCard $jobCard, PdfDocumentService $documents)
+    {
+        abort_unless($request->user()->can('service.job-cards.view'), 403);
+        abort_unless($jobCard->estimateItems()->exists(), 404, 'No repair estimate exists for this job card.');
+
+        $jobCard->load(['customer', 'vehicle.variant.vehicleModel.brand', 'estimateItems']);
+        $path = $documents->store(
+            'documents.service.repair-estimate',
+            ['jobCard' => $jobCard],
+            'generated-documents/repair-estimates',
+        );
+
+        return Storage::disk('local')->download(
+            $path,
+            $jobCard->job_card_number.'-repair-estimate.pdf',
+            ['Content-Type' => 'application/pdf'],
+        );
+    }
+
+    public function sendEstimatePdfViaWhatsApp(
+        Request $request,
+        ServiceJobCard $jobCard,
+        PdfDocumentService $documents,
+        CustomerNotificationService $notifications,
+    ) {
+        abort_unless($request->user()->can('service.job-cards.view'), 403);
+        abort_unless($jobCard->estimateItems()->exists(), 404, 'No repair estimate exists for this job card.');
+
+        $jobCard->load(['customer', 'vehicle.variant.vehicleModel.brand', 'estimateItems']);
+        $generatedPath = $documents->store(
+            'documents.service.repair-estimate',
+            ['jobCard' => $jobCard],
+            'generated-documents/repair-estimates',
+        );
+        $whatsappPath = 'whatsapp-documents/repair-estimates/'.Str::uuid().'.pdf';
+        $disk = Storage::disk('local');
+
+        try {
+            if (! $disk->copy($generatedPath, $whatsappPath)) {
+                throw new \RuntimeException('Unable to prepare the repair estimate PDF for WhatsApp delivery.');
+            }
+
+            $latestItemUpdate = $jobCard->estimateItems->max(fn ($item) => $item->updated_at?->timestamp ?? 0);
+            $log = $notifications->queueDocument(
+                $jobCard->customer_id,
+                'repair_estimate_document',
+                [
+                    'document_number' => $jobCard->job_card_number,
+                    'customer_name' => trim(($jobCard->customer->first_name ?? '').' '.($jobCard->customer->last_name ?? '')),
+                ],
+                $whatsappPath,
+                $jobCard->job_card_number.'-repair-estimate.pdf',
+                'Repair estimate '.$jobCard->job_card_number,
+                'repair-estimate:'.$jobCard->id.':pdf:'.$latestItemUpdate,
+            );
+
+            if (data_get($log->metadata, 'document.path') !== $whatsappPath) {
+                $disk->delete($whatsappPath);
+            }
+        } catch (\Throwable $exception) {
+            $disk->delete($whatsappPath);
+            throw $exception;
+        }
+
+        return back()->with('success', 'Repair estimate PDF queued for WhatsApp delivery. Delivery requires the customer’s active WhatsApp consent.');
     }
 
     public function diagnose(Request $request, ServiceJobCard $jobCard, AuditLogger $audit)
