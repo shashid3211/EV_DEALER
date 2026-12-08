@@ -27,4 +27,5 @@ class SalesOrder extends Model
     public function customer(): BelongsTo { return $this->belongsTo(Customer::class); }
     public function vehicle(): BelongsTo { return $this->belongsTo(Vehicle::class); }
     public function items(): HasMany { return $this->hasMany(SalesOrderItem::class); }
+    public function vehiclePdis(): HasMany { return $this->hasMany(VehiclePdi::class); }
 }
