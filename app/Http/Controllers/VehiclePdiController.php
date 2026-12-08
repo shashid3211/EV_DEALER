@@ -132,9 +132,9 @@ class VehiclePdiController extends Controller
         DB::transaction(function () use ($request, $pdi, $audit) {
             $locked = VehiclePdi::query()->lockForUpdate()->findOrFail($pdi->id);
             abort_unless($locked->status === 'in_progress', 422);
-            $pending = $locked->results()->where('result', 'pending')->exists();
+            $pending = $locked->results()->where('result', 'pending')\n                ->whereHas('templateItem', fn ($query) => $query->where('is_mandatory', true))\n                ->exists();
             $failed = $locked->results()->where('result', 'fail')->exists();
-            abort_if($pending, 422, 'Complete every PDI checklist item before submission.');
+            abort_if($pending, 422, 'Complete every mandatory PDI checklist item before submission.');
             abort_if($failed, 422, 'Resolve failed checklist items before submission.');
 
             $locked->update(['status' => 'passed', 'completed_at' => now()]);
