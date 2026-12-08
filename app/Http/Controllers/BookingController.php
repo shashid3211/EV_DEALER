@@ -158,7 +158,7 @@ class BookingController extends Controller
 
         return Inertia::render('Sales/Bookings/Show', [
             'booking' => $booking,
-            'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
+            'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'requires_reference']),
         ]);
     }
 
@@ -196,8 +196,16 @@ class BookingController extends Controller
         $data = $request->validate([
             'reason' => ['required', 'string', 'min:8', 'max:1000'],
             'refund_amount' => ['nullable', 'numeric', 'min:0'],
-            'payment_method_id' => ['nullable', 'integer', 'exists:payment_methods,id'],
-            'transaction_reference' => ['nullable', 'string', 'max:120'],
+            'payment_method_id' => [
+                'nullable', 'integer', Rule::exists('payment_methods', 'id')->where('is_active', true),
+                Rule::requiredIf(fn () => (float) $request->input('refund_amount', 0) > 0),
+            ],
+            'transaction_reference' => [
+                'nullable', 'string', 'max:120',
+                Rule::requiredIf(fn () => (float) $request->input('refund_amount', 0) > 0
+                    && PaymentMethod::query()->whereKey($request->input('payment_method_id'))
+                        ->where('is_active', true)->value('requires_reference')),
+            ],
         ]);
 
         DB::transaction(function () use ($request, $booking, $data, $audit) {
