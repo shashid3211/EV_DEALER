@@ -9,10 +9,10 @@ type RecordItem = {
 };
 type Props = {
   stockLocations: RecordItem[]; colours: RecordItem[];
-  serviceCategories: RecordItem[]; paymentMethods: RecordItem[]; quotationItems: RecordItem[]; invoiceItems: RecordItem[]; serviceEstimateItems: RecordItem[];
+  serviceCategories: RecordItem[]; paymentMethods: RecordItem[]; quotationItems: RecordItem[]; invoiceItems: RecordItem[]; serviceEstimateItems: RecordItem[]; appointmentSources: RecordItem[];
   canManage: boolean;
 };
-type Kind = 'stock-location' | 'colour' | 'service-category' | 'payment-method' | 'quotation-item' | 'invoice-item' | 'service-estimate-item';
+type Kind = 'stock-location' | 'colour' | 'service-category' | 'payment-method' | 'quotation-item' | 'invoice-item' | 'service-estimate-item' | 'appointment-source';
 type Editor = { kind: Kind; record?: RecordItem } | null;
 
 const input = 'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-100 dark:border-slate-700 dark:bg-slate-950';
@@ -27,7 +27,7 @@ const groups: { kind: Kind; title: string; description: string; field: keyof Pro
   { kind: 'payment-method', title: 'Payment methods', description: 'Payment options and reference requirements', field: 'paymentMethods' },
   { kind: 'quotation-item', title: 'Quotation line items', description: 'Reusable descriptions and default pricing for quotation documents', field: 'quotationItems' },
   { kind: 'invoice-item', title: 'Invoice line items', description: 'Reusable descriptions and default pricing for future invoice line selection', field: 'invoiceItems' },
-  { kind: 'service-estimate-item', title: 'Service estimate items', description: 'Reusable labour and other line definitions for workshop estimates', field: 'serviceEstimateItems' },
+  { kind: 'service-estimate-item', title: 'Service estimate items', description: 'Reusable labour and other line definitions for workshop estimates', field: 'serviceEstimateItems' },\n  { kind: 'appointment-source', title: 'Appointment sources', description: 'Channels through which customers book workshop appointments', field: 'appointmentSources' },
 ];
 
 function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onClose: () => void }) {
@@ -47,8 +47,8 @@ function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onCl
   const title = groups.find(g => g.kind === editor.kind)?.title ?? 'Master record';
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    const catalogueKind = ['quotation-item', 'invoice-item', 'service-estimate-item'].includes(editor.kind);
-    const base = editor.kind === 'invoice-item' ? 'invoice-items' : editor.kind === 'service-estimate-item' ? 'service-estimate-items' : 'quotation-items';
+    const catalogueKind = ['quotation-item', 'invoice-item', 'service-estimate-item', 'appointment-source'].includes(editor.kind);
+    const base = editor.kind === 'invoice-item' ? 'invoice-items' : editor.kind === 'service-estimate-item' ? 'service-estimate-items' : editor.kind === 'appointment-source' ? 'appointment-sources' : 'quotation-items';
     const url = catalogueKind
       ? (r ? `/settings/${base}/${r.id}` : `/settings/${base}`)
       : (r ? `/settings/master-data/${editor.kind}/${r.id}` : '/settings/master-data');
@@ -88,17 +88,17 @@ function MasterEditor({ editor, onClose }: { editor: Exclude<Editor, null>; onCl
   </div>;
 }
 
-export default function MasterDataIndex({ stockLocations, colours, serviceCategories, paymentMethods, quotationItems, invoiceItems, serviceEstimateItems, canManage }: Props) {
+export default function MasterDataIndex({ stockLocations, colours, serviceCategories, paymentMethods, quotationItems, invoiceItems, serviceEstimateItems, appointmentSources, canManage }: Props) {
   const [editor, setEditor] = useState<Editor>(null);
   const records: Record<Kind, RecordItem[]> = {
     'stock-location': stockLocations, colour: colours,
-    'service-category': serviceCategories, 'payment-method': paymentMethods, 'quotation-item': quotationItems, 'invoice-item': invoiceItems, 'service-estimate-item': serviceEstimateItems,
+    'service-category': serviceCategories, 'payment-method': paymentMethods, 'quotation-item': quotationItems, 'invoice-item': invoiceItems, 'service-estimate-item': serviceEstimateItems, 'appointment-source': appointmentSources,
   };
   const deactivate = (kind: Kind, record: RecordItem) => {
     if (window.confirm(`Deactivate "${record.name}"? It will be unavailable for new selections.`)) {
       if (kind === 'quotation-item') router.patch(`/settings/quotation-items/${record.id}/deactivate`, {}, { preserveScroll: true });
       else if (kind === 'invoice-item') router.patch(`/settings/invoice-items/${record.id}/deactivate`, {}, { preserveScroll: true });
-      else if (kind === 'service-estimate-item') router.patch(`/settings/service-estimate-items/${record.id}/deactivate`, {}, { preserveScroll: true });
+      else if (kind === 'service-estimate-item') router.patch(`/settings/service-estimate-items/${record.id}/deactivate`, {}, { preserveScroll: true });\n      else if (kind === 'appointment-source') router.patch(`/settings/appointment-sources/${record.id}/deactivate`, {}, { preserveScroll: true });
       else router.patch(`/settings/master-data/${kind}/${record.id}/deactivate`, {}, { preserveScroll: true });
     }
   };
