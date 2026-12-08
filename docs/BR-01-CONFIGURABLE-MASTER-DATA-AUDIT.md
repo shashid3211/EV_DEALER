@@ -39,7 +39,7 @@ Changing these values can invalidate state transitions, authorization, reporting
 
 1. **Service categories:** CRUD exists, including a default labour rate, but the inspected workshop appointment and estimate flows do not establish where service categories are selected or applied. Do not remove or expand this master until its intended workflow is confirmed.
 2. **Invoice catalogue:** Admin maintenance exists, but invoice issuance does not consume these records. Do not connect it until invoice line composition, tax treatment and snapshot requirements are approved.
-3. **Payment method references:** The master supports a `requires_reference` flag and the booking form presents payment methods. The reviewed form does not conditionally enforce reference entry based on the selected method; this should be a separate small implementation after confirming whether the rule applies to every payment flow.
+3. **Payment method references:** The master supports a `requires_reference` flag and the booking form presents payment methods. Booking advance capture now conditionally requires the transaction reference when the selected active payment method has `requires_reference=true`; server-side validation enforces the rule and rejects inactive methods. This is currently scoped to booking advance capture; refund and other receipt flows require their own review.
 4. **Other hard-coded UI lists:** Status filters and workflow decision choices are intentionally fixed application vocabulary in the reviewed pages, not evidence of missing configurable master data.
 5. **Completeness boundary:** This is a focused source audit of the current master-data administration and representative consumers, not a claim that every form across every phase has been exhaustively inspected.
 
