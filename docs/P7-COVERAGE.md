@@ -1,6 +1,8 @@
 # P7 coverage and integration blockers
 
 ## Source included
+- Administrator-managed service estimate catalogue for reusable labour and other estimate lines, with unique code, description, default unit rate, active/inactive lifecycle, settings UI, permission-protected CRUD and audit events. Feature-test source covers create/update/deactivate and denied access.
+- Parts are deliberately excluded from this catalogue: workshop spare parts must continue to use the P9 spare-parts catalogue and stock ledger.
 - Appointment create/list/cancel with document numbering and audit.
 - Vehicle reception and job card creation; duplicate appointment job-card protection.
 - Customer complaints, odometer and battery state-of-charge capture.
@@ -17,7 +19,8 @@
 
 ## Explicitly incomplete
 - Return approval controls, return condition/disposition, and financial/cost reconciliation remain incomplete.
-- Labour catalogue CRUD, labour time clock, warranty-covered labour, service packages,
+- Consumption of the new service estimate catalogue by the job-card estimate editor is not yet implemented; existing estimate lines continue to accept manually entered descriptions/rates. Catalogue-to-estimate snapshots and source traceability remain open.
+- Labour time clock, warranty-covered labour, service packages,
   periodic maintenance schedule, free-service entitlement and OEM labour standards.
 - Customer-facing estimate acceptance link/OTP/signature and immutable approval evidence.
 - Partial part returns, stock valuation/cost posting and approval for adjustments.
