@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Models\ServiceAppointment;
 use App\Models\Customer;
 use App\Models\Vehicle;
+use App\Models\ServiceAppointmentSource;
 use App\Services\AuditLogger;
 use App\Services\DocumentNumberService;
 use Illuminate\Http\Request;
@@ -21,7 +22,8 @@ class ServiceAppointmentController extends Controller
             'appointments' => ServiceAppointment::with(['customer', 'vehicle'])
                 ->latest('scheduled_at')->paginate(25)->withQueryString(),
             'customerOptions' => Customer::query()->where('is_active', true)->orderBy('first_name')->get(['id', 'first_name', 'last_name', 'business_name', 'phone']),
-            'appointmentSourceOptions' => ServiceAppointmentSource::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'code']),\n            'vehicleOptions' => Vehicle::query()->with('variant.vehicleModel.brand')->whereIn('status', ['in_stock', 'delivered', 'in_service'])->orderBy('chassis_number')->get(['id', 'vehicle_variant_id', 'current_customer_id', 'chassis_number', 'vin', 'status']),
+            'appointmentSourceOptions' => ServiceAppointmentSource::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'code']),
+            'vehicleOptions' => Vehicle::query()->with('variant.vehicleModel.brand')->whereIn('status', ['in_stock', 'delivered', 'in_service'])->orderBy('chassis_number')->get(['id', 'vehicle_variant_id', 'current_customer_id', 'chassis_number', 'vin', 'status']),
         ]);
     }
 
