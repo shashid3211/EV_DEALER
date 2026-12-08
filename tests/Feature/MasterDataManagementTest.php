@@ -2,6 +2,7 @@
 
 use App\Models\Colour;
 use App\Models\PaymentMethod;
+use App\Models\QuotationCatalogueItem;
 use App\Models\ServiceCategory;
 use App\Models\StockLocation;
 use App\Models\User;
@@ -219,7 +220,7 @@ it('updates and deactivates quotation catalogue items without deleting their rec
 
 it('forbids users without settings permission from managing quotation catalogue items', function () {
     $user = User::factory()->create();
-    $item = App\\Models\\QuotationCatalogueItem::create([
+    $item = QuotationCatalogueItem::create([
         'name' => 'Accessories',
         'code' => 'NO-PERMISSION-ITEM',
         'description' => 'Accessories package',
