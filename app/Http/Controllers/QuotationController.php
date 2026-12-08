@@ -162,6 +162,7 @@ class QuotationController extends Controller
         return Inertia::render('Sales/Quotations/Show', [
             'quotation' => $quotation,
             'whatsappDelivery' => $whatsappDelivery,
+            'canRetryWhatsApp' => $request->user()->can('notifications.logs.retry'),
         ]);
     }
 

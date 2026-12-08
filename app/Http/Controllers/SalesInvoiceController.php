@@ -193,6 +193,7 @@ class SalesInvoiceController extends Controller
         return Inertia::render('Sales/Invoices/Show', [
             'invoice' => $salesInvoice,
             'whatsappDelivery' => $whatsappDelivery,
+            'canRetryWhatsApp' => $request->user()->can('notifications.logs.retry'),
             'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'requires_reference']),
             'canCollectPayment' => $request->user()->can('sales-invoices.collect'),
         ]);
