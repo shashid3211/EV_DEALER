@@ -83,7 +83,7 @@ class BookingController extends Controller
                     'Quotation customer does not match booking customer.');
                 abort_unless(in_array($quotation->status, ['approved', 'accepted'], true), 422,
                     'Only an approved quotation can be converted to a booking.');
-                abort_if($quotation->valid_until->isPast(), 422, 'Quotation has expired.');
+                abort_if($quotation->valid_until->lt(today()), 422, 'Quotation has expired.');
             }
 
             $vehiclePrice = DecimalAmount::toMinor($data['vehicle_price']);
