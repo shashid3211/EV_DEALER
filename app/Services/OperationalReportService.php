@@ -1,6 +1,7 @@
 <?php
 namespace App\Services;
 
+use App\Models\PartStockCount;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -188,7 +189,7 @@ class OperationalReportService
                 'reference_id', 'spare_part_id', 'part_location_id', 'part_bin_id',
                 DB::raw('SUM(quantity_delta) as posted_adjustment_quantity'),
             ])
-            ->where('reference_type', \\App\\Models\\PartStockCount::class)
+            ->where('reference_type', PartStockCount::class)
             ->where('movement_type', 'stocktake_adjustment')
             ->groupBy('reference_id', 'spare_part_id', 'part_location_id', 'part_bin_id');
 
