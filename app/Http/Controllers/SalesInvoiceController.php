@@ -189,7 +189,7 @@ class SalesInvoiceController extends Controller
             ->where('metadata->document->filename', $salesInvoice->invoice_number.'.pdf')
             ->latest('id')
             ->limit(10)
-            ->get(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'delivered_at', 'read_at', 'attempts', 'created_at']);
+            ->get(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'delivered_at', 'read_at', 'attempts', 'created_at', 'retry_of_notification_id']);
         $whatsappDelivery = $whatsappDeliveries->first();
 
         return Inertia::render('Sales/Invoices/Show', [

@@ -154,3 +154,30 @@ it('keeps a failed provider message terminal when a later read event arrives', f
     expect($log->fresh()->status)->toBe('failed')
         ->and($log->fresh()->failure_reason)->toBe('Meta rejected the message.');
 });
+
+it('links a new retry record to its failed source without changing the source record', function () {
+    $source = webhookTestLog('wamid.retry-source', 'failed');
+    $source->update(['failure_reason' => 'Original provider failure.']);
+
+    $retry = CustomerNotificationLog::create([
+        'retry_of_notification_id' => $source->id,
+        'customer_id' => $source->customer_id,
+        'channel' => $source->channel,
+        'recipient' => $source->recipient,
+        'body' => $source->body,
+        'status' => 'queued',
+        'provider' => $source->provider,
+        'provider_reference' => null,
+        'failure_reason' => null,
+        'metadata' => $source->metadata ?? [],
+        'idempotency_key' => 'retry:'.\\Illuminate\\Support\\Str::uuid(),
+        'attempts' => 0,
+        'max_attempts' => 4,
+    ]);
+
+    expect($source->fresh()->status)->toBe('failed')
+        ->and($source->fresh()->provider_reference)->toBe('wamid.retry-source')
+        ->and($source->fresh()->failure_reason)->toBe('Original provider failure.')
+        ->and($retry->retryOf->id)->toBe($source->id)
+        ->and($source->retries()->count())->toBe(1);
+});
