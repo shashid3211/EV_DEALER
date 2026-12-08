@@ -78,6 +78,19 @@ jobs:
             git push
           fi
 
+      - name: Resolve newly added locked dependencies
+        run: |
+          if ! composer show --locked barryvdh/laravel-dompdf >/dev/null 2>&1; then
+            composer update barryvdh/laravel-dompdf --with-dependencies --no-interaction --no-progress
+            if ! git diff --quiet -- composer.lock; then
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git add composer.lock
+              git commit -m "chore: lock PDF rendering dependency"
+              git push
+            fi
+          fi
+
       - name: Validate Composer manifests
         run: composer validate --strict
 
