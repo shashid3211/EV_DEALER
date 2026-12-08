@@ -13,6 +13,8 @@ use App\Services\AuditLogger;
 use App\Services\DecimalAmount;
 use App\Services\DocumentNumberService;
 use App\Services\PdfDocumentService;
+use App\Services\CustomerNotificationService;
+use Illuminate\Support\Str;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -127,6 +129,52 @@ class SalesInvoiceController extends Controller
             $salesInvoice->invoice_number.'.pdf',
             ['Content-Type' => 'application/pdf'],
         );
+    }
+
+    public function sendPdfViaWhatsApp(
+        Request $request,
+        SalesInvoice $salesInvoice,
+        PdfDocumentService $documents,
+        CustomerNotificationService $notifications,
+    ): RedirectResponse {
+        abort_unless($request->user()->can('sales-invoices.view'), 403);
+
+        $salesInvoice->load(['customer', 'vehicle', 'lines']);
+        $generatedPath = $documents->store(
+            'documents.sales.invoice',
+            ['invoice' => $salesInvoice],
+            'generated-documents/sales-invoices',
+        );
+        $whatsappPath = 'whatsapp-documents/sales-invoices/'.Str::uuid().'.pdf';
+        $disk = Storage::disk('local');
+
+        try {
+            if (! $disk->copy($generatedPath, $whatsappPath)) {
+                throw new \RuntimeException('Unable to prepare the invoice PDF for WhatsApp delivery.');
+            }
+
+            $log = $notifications->queueDocument(
+                $salesInvoice->customer_id,
+                'sales_invoice_document',
+                [
+                    'document_number' => $salesInvoice->invoice_number,
+                    'customer_name' => trim(($salesInvoice->customer->first_name ?? '').' '.($salesInvoice->customer->last_name ?? '')),
+                ],
+                $whatsappPath,
+                $salesInvoice->invoice_number.'.pdf',
+                'Sales invoice '.$salesInvoice->invoice_number,
+                'sales-invoice:'.$salesInvoice->id.':pdf:'.($salesInvoice->updated_at?->timestamp ?? $salesInvoice->id),
+            );
+
+            if (data_get($log->metadata, 'document.path') !== $whatsappPath) {
+                $disk->delete($whatsappPath);
+            }
+        } catch (\Throwable $exception) {
+            $disk->delete($whatsappPath);
+            throw $exception;
+        }
+
+        return back()->with('success', 'Sales invoice PDF queued for WhatsApp delivery. Delivery requires the customer’s active WhatsApp consent.');
     }
 
     public function show(Request $request, SalesInvoice $salesInvoice): Response

@@ -11,6 +11,8 @@ use App\Services\AuditLogger;
 use App\Services\DocumentNumberService;
 use App\Services\SalesPricingService;
 use App\Services\PdfDocumentService;
+use App\Services\CustomerNotificationService;
+use Illuminate\Support\Str;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -96,6 +98,52 @@ class QuotationController extends Controller
             $quotation->quotation_number.'.pdf',
             ['Content-Type' => 'application/pdf'],
         );
+    }
+
+    public function sendPdfViaWhatsApp(
+        Request $request,
+        Quotation $quotation,
+        PdfDocumentService $documents,
+        CustomerNotificationService $notifications,
+    ): RedirectResponse {
+        abort_unless($request->user()->can('sales.view'), 403);
+
+        $quotation->load(['customer', 'items.variant.vehicleModel.brand']);
+        $generatedPath = $documents->store(
+            'documents.sales.quotation',
+            ['quotation' => $quotation],
+            'generated-documents/quotations',
+        );
+        $whatsappPath = 'whatsapp-documents/quotations/'.Str::uuid().'.pdf';
+        $disk = Storage::disk('local');
+
+        try {
+            if (! $disk->copy($generatedPath, $whatsappPath)) {
+                throw new \RuntimeException('Unable to prepare the quotation PDF for WhatsApp delivery.');
+            }
+
+            $log = $notifications->queueDocument(
+                $quotation->customer_id,
+                'quotation_document',
+                [
+                    'document_number' => $quotation->quotation_number,
+                    'customer_name' => trim(($quotation->customer->first_name ?? '').' '.($quotation->customer->last_name ?? '')),
+                ],
+                $whatsappPath,
+                $quotation->quotation_number.'.pdf',
+                'Quotation '.$quotation->quotation_number,
+                'quotation:'.$quotation->id.':pdf:'.($quotation->updated_at?->timestamp ?? $quotation->id),
+            );
+
+            if (data_get($log->metadata, 'document.path') !== $whatsappPath) {
+                $disk->delete($whatsappPath);
+            }
+        } catch (\Throwable $exception) {
+            $disk->delete($whatsappPath);
+            throw $exception;
+        }
+
+        return back()->with('success', 'Quotation PDF queued for WhatsApp delivery. Delivery requires the customer’s active WhatsApp consent.');
     }
 
     public function show(Request $request, Quotation $quotation): Response

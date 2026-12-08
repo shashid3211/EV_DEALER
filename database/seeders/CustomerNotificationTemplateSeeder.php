@@ -9,6 +9,10 @@ class CustomerNotificationTemplateSeeder extends Seeder
     public function run(): void
     {
         $templates = [
+            ['code' => 'quotation_document', 'name' => 'Quotation PDF',
+                'channel' => 'whatsapp', 'body_template' => 'Hello {{customer_name}}, your quotation {{document_number}} is attached. Please contact our dealership if you have questions.'],
+            ['code' => 'sales_invoice_document', 'name' => 'Sales invoice PDF',
+                'channel' => 'whatsapp', 'body_template' => 'Hello {{customer_name}}, your sales invoice {{document_number}} is attached. Please contact our dealership if you have questions.'],
             ['code' => 'service_appointment_reminder', 'name' => 'Service appointment reminder',
                 'channel' => 'sms', 'body_template' => 'Reminder: your EV service appointment is on {{appointment_date}} at {{showroom_name}}.'],
             ['code' => 'service_job_status', 'name' => 'Service job status update',

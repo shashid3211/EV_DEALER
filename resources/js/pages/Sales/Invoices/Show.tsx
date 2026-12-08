@@ -10,6 +10,7 @@ const button = 'rounded-lg bg-emerald-700 px-4 py-2 text-sm font-medium text-whi
 const money = (value: any) => `₹${Number(value ?? 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 export default function Page({ invoice: i, paymentMethods, canCollectPayment }: Props) {
+  const whatsapp = useForm({});
   const receipt = useForm({
     amount: String(i.balance_due ?? ''),
     payment_date: new Date().toISOString().slice(0, 10),
@@ -41,6 +42,7 @@ export default function Page({ invoice: i, paymentMethods, canCollectPayment }: 
           </div>
           <div className="flex items-center gap-2">
             <a href={`/sales/invoices/${i.id}/pdf`} className="rounded-lg border px-3 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">Download PDF</a>
+            <button type="button" onClick={() => whatsapp.post(`/sales/invoices/${i.id}/whatsapp`)} disabled={whatsapp.processing} className="rounded-lg bg-emerald-700 px-3 py-2 text-sm font-medium text-white disabled:opacity-50">{whatsapp.processing ? 'Queueing…' : 'Send PDF via WhatsApp'}</button>
             <StatusBadge status={i.status} />
           </div>
         </header>
