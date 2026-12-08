@@ -15,7 +15,7 @@ Identify dealership-maintained reference values that should be administered as m
 | Stock locations | Master Data settings CRUD; active/inactive lifecycle | Vehicle registration and transfer forms load active locations | Configurable and connected; deactivation blocks locations with active vehicle stock |
 | Payment methods | Master Data settings CRUD; `requires_reference` setting | Booking advances, booking refunds, sales-invoice receipts and service-invoice receipts validate active methods; receipt forms load active methods | Configurable and connected across reviewed payment flows |
 | Service appointment sources | Master Data settings CRUD; active/inactive lifecycle | Appointment form loads active sources and submits source code | Configurable and connected |
-| Service categories | Master Data settings CRUD; default labour rate | No operational consumer was confirmed in the reviewed controller/page set | Existing master; integration/use needs a focused follow-up audit |
+| Service categories | Master Data settings CRUD; default labour rate | No category field or relationship exists in appointment, job-card, estimate or invoice workflows; estimate labour pricing is supplied by the separate service-estimate catalogue | Administration-only legacy master; no operational integration is authorized by the current requirements |
 | Quotation catalogue items | Master Data settings CRUD; active/inactive lifecycle | Quotation editor loads reusable descriptions and price/tax defaults | Configurable and connected |
 | Invoice catalogue items | Master Data settings CRUD; active/inactive lifecycle | No invoice issuance consumption is implemented; catalogue remains administration-only | Configurable, operational integration pending approved invoice rules |
 | Service estimate catalogue items | Master Data settings CRUD; active/inactive lifecycle | Workshop estimate editor loads active labour/other items and prefills description/rate | Configurable and connected; spare parts remain in P9 |
@@ -37,7 +37,7 @@ Changing these values can invalidate state transitions, authorization, reporting
 
 ## Findings and gaps
 
-1. **Service categories:** CRUD exists, including a default labour rate, but the inspected workshop appointment and estimate flows do not establish where service categories are selected or applied. Do not remove or expand this master until its intended workflow is confirmed.
+1. **Service categories:** CRUD exists, including a default labour rate, but no category field/relationship or consumer exists in the inspected appointment, job-card, estimate and invoice workflows. The dealership requirements do not call for service-category selection. The current estimate workflow uses the separate service-estimate catalogue for labour/other line descriptions and rates. Treat service categories as an unused legacy master: retain existing records and CRUD for now, do not add operational selectors or apply its default rate, and do not delete/deprecate it without an explicit owner decision.
 2. **Invoice catalogue:** Admin maintenance exists, but invoice issuance does not consume these records. Do not connect it until invoice line composition, tax treatment and snapshot requirements are approved.
 3. **Payment method references:** The master supports a `requires_reference` flag and the booking form presents payment methods. Booking advance capture, booking refunds, sales-invoice receipts and service-invoice receipts validate that the selected payment method is active and conditionally require the reference field when `requires_reference=true`. Booking advance, booking refund, sales-invoice and service-invoice forms reflect the requirement in the UI. Both invoice detail pages display recorded receipts and provide permission-aware receipt entry.
 4. **Other hard-coded UI lists:** Status filters and workflow decision choices are intentionally fixed application vocabulary in the reviewed pages, not evidence of missing configurable master data.
@@ -45,7 +45,7 @@ Changing these values can invalidate state transitions, authorization, reporting
 
 ## Recommended next increments
 
-1. Trace service category intended use before adding it to appointment/job-card workflows.
+1. Retain the service-category master as administration-only until the owner confirms whether it should be retired or assigned a defined operational purpose.
 2. Leave invoice catalogue disconnected pending approved invoice-line and tax requirements.
 3. Continue a form-by-form audit only where a dealership-maintained value is evidenced; do not convert workflow enums into editable settings.
 
