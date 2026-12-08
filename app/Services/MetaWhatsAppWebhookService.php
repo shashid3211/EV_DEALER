@@ -84,6 +84,21 @@ class MetaWhatsAppWebhookService
                         if ($state === 'sent' && ! $notification->sent_at) {
                             $updates['sent_at'] = $timestamp ?? now();
                         }
+                        if ($state === 'delivered') {
+                            $updates['delivered_at'] = $timestamp ?? now();
+                            if (! $notification->sent_at) {
+                                $updates['sent_at'] = $timestamp ?? now();
+                            }
+                        }
+                        if ($state === 'read') {
+                            $updates['read_at'] = $timestamp ?? now();
+                            if (! $notification->delivered_at) {
+                                $updates['delivered_at'] = $timestamp ?? now();
+                            }
+                            if (! $notification->sent_at) {
+                                $updates['sent_at'] = $timestamp ?? now();
+                            }
+                        }
                         if ($state === 'failed') {
                             $updates['failure_reason'] = $failureReason;
                         } else {

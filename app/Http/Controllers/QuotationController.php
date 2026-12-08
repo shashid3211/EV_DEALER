@@ -157,7 +157,7 @@ class QuotationController extends Controller
             ->whereHas('template', fn ($query) => $query->where('code', 'quotation_document'))
             ->where('metadata->document->filename', $quotation->quotation_number.'.pdf')
             ->latest('id')
-            ->first(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'attempts']);
+            ->first(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'delivered_at', 'read_at', 'attempts']);
 
         return Inertia::render('Sales/Quotations/Show', [
             'quotation' => $quotation,

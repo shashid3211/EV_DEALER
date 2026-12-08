@@ -12,9 +12,9 @@ class MetaWhatsAppWebhookController extends Controller
     {
         $settings = config('customer-notifications.channels.whatsapp', []);
         $verifyToken = $settings['webhook_verify_token'] ?? null;
-        $mode = $request->query('hub.mode');
-        $providedToken = $request->query('hub.verify_token');
-        $challenge = $request->query('hub.challenge');
+        $mode = $request->query('hub_mode');
+        $providedToken = $request->query('hub_verify_token');
+        $challenge = $request->query('hub_challenge');
 
         abort_unless(
             $mode === 'subscribe'

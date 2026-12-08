@@ -188,7 +188,7 @@ class SalesInvoiceController extends Controller
             ->whereHas('template', fn ($query) => $query->where('code', 'sales_invoice_document'))
             ->where('metadata->document->filename', $salesInvoice->invoice_number.'.pdf')
             ->latest('id')
-            ->first(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'attempts']);
+            ->first(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'delivered_at', 'read_at', 'attempts']);
 
         return Inertia::render('Sales/Invoices/Show', [
             'invoice' => $salesInvoice,
