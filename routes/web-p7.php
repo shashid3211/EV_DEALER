@@ -30,6 +30,7 @@ Route::middleware(['auth'])->prefix('service')->group(function () {
     Route::post('/job-cards/{jobCard}/parts/{consumption}/reverse', [ServicePartConsumptionController::class, 'reverse'])->middleware('can:service.parts.issue')->name('service.job-cards.parts.reverse');
     Route::post('/job-cards/{jobCard}/invoice', [ServiceInvoiceController::class, 'issue'])->middleware('can:service.invoices.issue')->name('service.invoices.issue');
     Route::get('/invoices/{invoice}/pdf', [ServiceInvoiceController::class, 'downloadPdf'])->middleware('can:service.invoices.view')->name('service.invoices.download-pdf');
+    Route::get('/invoices', [ServiceInvoiceController::class, 'index'])->middleware('can:service.invoices.view')->name('service.invoices.index');
     Route::post('/invoices/{invoice}/whatsapp', [ServiceInvoiceController::class, 'sendPdfViaWhatsApp'])->middleware('can:service.invoices.view')->name('service.invoices.send-whatsapp');
     Route::get('/invoices/{invoice}', [ServiceInvoiceController::class, 'show'])->middleware('can:service.invoices.view')->name('service.invoices.show');
     Route::post('/invoices/{invoice}/receipts', [ServiceInvoiceController::class, 'collect'])->middleware('can:service.invoices.collect')->name('service.invoices.collect');

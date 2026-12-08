@@ -21,6 +21,40 @@ use Inertia\Response;
 
 class ServiceInvoiceController extends Controller
 {
+    public function index(Request $request): Response
+    {
+        abort_unless($request->user()->can('service.invoices.view'), 403);
+
+        $filters = $request->validate([
+            'status' => ['nullable', 'in:issued,partially_paid,paid'],
+            'search' => ['nullable', 'string', 'max:120'],
+        ]);
+        $invoices = ServiceInvoice::query()
+            ->with(['customer', 'vehicle', 'jobCard'])
+            ->when($filters['status'] ?? null, fn ($query, $status) => $query->where('status', $status))
+            ->when(trim($filters['search'] ?? '') !== '', function ($query) use ($filters) {
+                $term = trim($filters['search']);
+                $query->where(function ($q) use ($term) {
+                    $q->where('invoice_number', 'like', '%'.$term.'%')
+                        ->orWhereHas('customer', fn ($customer) => $customer
+                            ->where('first_name', 'like', '%'.$term.'%')
+                            ->orWhere('last_name', 'like', '%'.$term.'%')
+                            ->orWhere('business_name', 'like', '%'.$term.'%')
+                            ->orWhere('phone', 'like', '%'.$term.'%'))
+                        ->orWhereHas('vehicle', fn ($vehicle) => $vehicle
+                            ->where('chassis_number', 'like', '%'.$term.'%'))
+                        ->orWhereHas('jobCard', fn ($job) => $job
+                            ->where('job_card_number', 'like', '%'.$term.'%'));
+                });
+            })
+            ->latest('invoice_date')->latest('id')->paginate(25)->withQueryString();
+
+        return Inertia::render('Service/Invoices/Index', [
+            'invoices' => $invoices,
+            'filters' => ['status' => $filters['status'] ?? '', 'search' => $filters['search'] ?? ''],
+        ]);
+    }
+
     public function show(Request $request, ServiceInvoice $invoice): Response
     {
         abort_unless($request->user()->can('service.invoices.view'), 403);
