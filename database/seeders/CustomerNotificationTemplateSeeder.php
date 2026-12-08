@@ -11,6 +11,8 @@ class CustomerNotificationTemplateSeeder extends Seeder
         $templates = [
             ['code' => 'quotation_document', 'name' => 'Quotation PDF',
                 'channel' => 'whatsapp', 'body_template' => 'Hello {{customer_name}}, your quotation {{document_number}} is attached. Please contact our dealership if you have questions.'],
+            ['code' => 'service_invoice_document', 'name' => 'Service invoice PDF',
+                'channel' => 'whatsapp', 'body_template' => 'Hello {{customer_name}}, your service invoice {{document_number}} is attached. Please contact our service team if you have questions.'],
             ['code' => 'repair_estimate_document', 'name' => 'Repair estimate PDF',
                 'channel' => 'whatsapp', 'body_template' => 'Hello {{customer_name}}, your repair estimate {{document_number}} is attached. Please review the proposed work and contact our service team if you have questions.'],
             ['code' => 'sales_invoice_document', 'name' => 'Sales invoice PDF',

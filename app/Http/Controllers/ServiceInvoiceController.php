@@ -2,6 +2,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\ServiceInvoice;
+use App\Models\CustomerNotificationLog;
+use App\Services\PdfDocumentService;
+use App\Services\CustomerNotificationService;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 use App\Models\ServiceJobCard;
 use App\Models\ServiceInvoiceLine;
 use App\Models\PaymentMethod;
@@ -20,10 +25,64 @@ class ServiceInvoiceController extends Controller
     {
         abort_unless($request->user()->can('service.invoices.view'), 403);
         $invoice->load(['customer', 'vehicle', 'lines', 'receipts.paymentMethod', 'jobCard']);
+        $whatsappDeliveries = CustomerNotificationLog::query()
+            ->where('customer_id', $invoice->customer_id)
+            ->whereHas('template', fn ($query) => $query->where('code', 'service_invoice_document'))
+            ->where('metadata->document->filename', $invoice->invoice_number.'.pdf')
+            ->latest('id')->limit(10)
+            ->get(['id', 'status', 'provider_reference', 'failure_reason', 'scheduled_at', 'sent_at', 'delivered_at', 'read_at', 'attempts', 'created_at', 'retry_of_notification_id', 'metadata']);
         return Inertia::render('Service/Invoices/Show', [
             'invoice' => $invoice,
+            'whatsappDeliveries' => $whatsappDeliveries,
+            'canRetryWhatsApp' => $request->user()->can('notifications.logs.retry'),
             'paymentMethods' => PaymentMethod::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'requires_reference']),
         ]);
+    }
+
+    public function downloadPdf(Request $request, ServiceInvoice $invoice, PdfDocumentService $documents)
+    {
+        abort_unless($request->user()->can('service.invoices.view'), 403);
+        $invoice->load(['customer', 'vehicle', 'lines', 'receipts.paymentMethod', 'jobCard']);
+        $path = $documents->store('documents.service.invoice', ['invoice' => $invoice], 'generated-documents/service-invoices');
+        return Storage::disk('local')->download($path, $invoice->invoice_number.'.pdf', ['Content-Type' => 'application/pdf']);
+    }
+
+    public function sendPdfViaWhatsApp(
+        Request $request,
+        ServiceInvoice $invoice,
+        PdfDocumentService $documents,
+        CustomerNotificationService $notifications,
+    ): RedirectResponse {
+        abort_unless($request->user()->can('service.invoices.view'), 403);
+        $invoice->load(['customer', 'vehicle', 'lines', 'receipts.paymentMethod', 'jobCard']);
+        $generatedPath = $documents->store('documents.service.invoice', ['invoice' => $invoice], 'generated-documents/service-invoices');
+        $whatsappPath = 'whatsapp-documents/service-invoices/'.Str::uuid().'.pdf';
+        $disk = Storage::disk('local');
+
+        try {
+            if (! $disk->copy($generatedPath, $whatsappPath)) {
+                throw new \RuntimeException('Unable to prepare the service invoice PDF for WhatsApp delivery.');
+            }
+            $log = $notifications->queueDocument(
+                $invoice->customer_id,
+                'service_invoice_document',
+                [
+                    'document_number' => $invoice->invoice_number,
+                    'customer_name' => trim(($invoice->customer->first_name ?? '').' '.($invoice->customer->last_name ?? '')) ?: ($invoice->customer->business_name ?? ''),
+                ],
+                $whatsappPath,
+                $invoice->invoice_number.'.pdf',
+                'Service invoice '.$invoice->invoice_number,
+                'service-invoice:'.$invoice->id.':pdf:'.($invoice->updated_at?->timestamp ?? $invoice->id),
+            );
+            if (data_get($log->metadata, 'document.path') !== $whatsappPath) {
+                $disk->delete($whatsappPath);
+            }
+        } catch (\Throwable $exception) {
+            $disk->delete($whatsappPath);
+            throw $exception;
+        }
+        return back()->with('success', 'Service invoice PDF queued for WhatsApp delivery. Delivery requires the customer’s active WhatsApp consent.');
     }
 
     public function issue(Request $request, ServiceJobCard $jobCard, DocumentNumberService $numbers, AuditLogger $audit)
