@@ -1,21 +1,23 @@
 <?php
 
-use App\\Jobs\\DeliverCustomerNotification;
-use App\\Models\\Customer;
-use App\\Models\\CustomerNotificationLog;
-use App\\Models\\CustomerNotificationPreference;
-use App\\Models\\NotificationTemplate;
-use App\\Services\\CustomerNotificationDeliveryService;
-use App\\Services\\CustomerNotificationProviderManager;
-use App\\Services\\CustomerNotificationService;
-use Illuminate\\Support\\Facades\\Queue;
-use Illuminate\\Support\\Facades\\Storage;
-use Illuminate\\Validation\\ValidationException;
+use App\Jobs\DeliverCustomerNotification;
+use App\Models\Customer;
+use App\Models\CustomerNotificationLog;
+use App\Models\CustomerNotificationPreference;
+use App\Models\User;
+use Spatie\Permission\Models\Permission;
+use App\Models\NotificationTemplate;
+use App\Services\CustomerNotificationDeliveryService;
+use App\Services\CustomerNotificationProviderManager;
+use App\Services\CustomerNotificationService;
+use Illuminate\Support\Facades\Queue;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 
 function notificationTestCustomer(): Customer
 {
     return Customer::create([
-        'customer_code' => 'NTF-'.strtoupper(\\Illuminate\\Support\\Str::random(8)),
+        'customer_code' => 'NTF-'.strtoupper(\Illuminate\Support\Str::random(8)),
         'customer_type' => 'individual',
         'first_name' => 'Test',
         'last_name' => 'Customer',
@@ -204,5 +206,111 @@ it('rejects WhatsApp PDF queueing when consent is absent even if the PDF exists'
     ))->toThrow(ValidationException::class);
 
     $this->assertDatabaseCount('customer_notification_logs', 0);
+    Queue::assertNothingPushed();
+});
+
+
+function notificationRetryUser(): User
+{
+    $user = User::create([
+        'name' => 'Notification Retry Tester',
+        'email' => 'retry.tester+'.\Illuminate\Support\Str::random(8).'@example.test',
+        'password' => 'password',
+        'is_active' => true,
+    ]);
+    $permission = Permission::findOrCreate('notifications.logs.retry', 'web');
+    $user->givePermissionTo($permission);
+
+    return $user;
+}
+
+function failedNotificationForRetry(Customer $customer, array $metadata = []): CustomerNotificationLog
+{
+    $template = NotificationTemplate::create([
+        'code' => 'retry_notice_'.\Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(6)),
+        'name' => 'Retry notice',
+        'channel' => 'whatsapp',
+        'locale' => 'en',
+        'body_template' => 'Retry notice',
+        'is_active' => true,
+    ]);
+
+    return CustomerNotificationLog::create([
+        'customer_id' => $customer->id,
+        'notification_template_id' => $template->id,
+        'channel' => 'whatsapp',
+        'recipient' => '+919876543210',
+        'body' => 'Retry notice',
+        'status' => 'failed',
+        'provider' => 'meta_whatsapp',
+        'failure_reason' => 'Original failure',
+        'metadata' => $metadata,
+        'idempotency_key' => 'retry-source:'.\Illuminate\Support\Str::uuid(),
+        'attempts' => 4,
+        'max_attempts' => 4,
+    ]);
+}
+
+it('creates a separate retry using the latest consented WhatsApp destination', function () {
+    $customer = notificationTestCustomer();
+    $preference = notificationTestWhatsAppConsent($customer);
+    $source = failedNotificationForRetry($customer);
+    $preference->update(['recipient' => '+919999999999']);
+    Queue::fake();
+
+    $this->actingAs(notificationRetryUser())
+        ->patch(route('notifications.logs.retry', $source))
+        ->assertRedirect();
+
+    $retry = CustomerNotificationLog::query()->where('retry_of_notification_id', $source->id)->sole();
+    expect($retry->recipient)->toBe('+919999999999')
+        ->and($retry->status)->toBe('queued')
+        ->and($retry->attempts)->toBe(0)
+        ->and($source->fresh()->status)->toBe('failed')
+        ->and($source->fresh()->failure_reason)->toBe('Original failure');
+
+    Queue::assertPushed(DeliverCustomerNotification::class, 1);
+});
+
+it('rejects retry when WhatsApp consent has been revoked and leaves the source unchanged', function () {
+    $customer = notificationTestCustomer();
+    $preference = notificationTestWhatsAppConsent($customer);
+    $source = failedNotificationForRetry($customer);
+    $preference->update(['is_enabled' => false, 'revoked_at' => now()]);
+    Queue::fake();
+
+    $this->actingAs(notificationRetryUser())
+        ->patch(route('notifications.logs.retry', $source))
+        ->assertUnprocessable();
+
+    expect($source->fresh()->status)->toBe('failed')
+        ->and($source->fresh()->failure_reason)->toBe('Original failure');
+    $this->assertDatabaseMissing('customer_notification_logs', [
+        'retry_of_notification_id' => $source->id,
+    ]);
+    Queue::assertNothingPushed();
+});
+
+it('rejects retry of a stored document snapshot and requires a fresh PDF', function () {
+    $customer = notificationTestCustomer();
+    notificationTestWhatsAppConsent($customer);
+    $source = failedNotificationForRetry($customer, [
+        'document' => [
+            'disk' => 'local',
+            'path' => 'whatsapp-documents/quotations/old.pdf',
+            'filename' => 'QUO-000001.pdf',
+        ],
+    ]);
+    Queue::fake();
+
+    $this->actingAs(notificationRetryUser())
+        ->patch(route('notifications.logs.retry', $source))
+        ->assertUnprocessable();
+
+    expect($source->fresh()->status)->toBe('failed')
+        ->and($source->fresh()->failure_reason)->toBe('Original failure');
+    $this->assertDatabaseMissing('customer_notification_logs', [
+        'retry_of_notification_id' => $source->id,
+    ]);
     Queue::assertNothingPushed();
 });
