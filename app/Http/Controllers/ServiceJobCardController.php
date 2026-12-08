@@ -11,6 +11,7 @@ use App\Enums\VehicleStatus;
 use App\Models\ServiceJobComplaint;
 use App\Models\ServiceDiagnosisItem;
 use App\Models\ServiceEstimateItem;
+use App\Models\ServiceEstimateCatalogueItem;
 use App\Models\ServiceJobUpdate;
 use App\Services\AuditLogger;
 use App\Services\DocumentNumberService;
@@ -89,6 +90,8 @@ class ServiceJobCardController extends Controller
             'partOptions' => SparePart::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'sku', 'average_cost']),
             'locationOptions' => PartLocation::query()->with(['bins' => fn ($q) => $q->where('is_active', true)])
                 ->where('is_active', true)->orderBy('name')->get(['id', 'name', 'code']),
+            'estimateCatalogueItems' => ServiceEstimateCatalogueItem::query()->where('is_active', true)
+                ->orderBy('name')->get(['id', 'name', 'item_type', 'description', 'default_unit_rate']),
         ]);
     }
 
@@ -124,7 +127,7 @@ class ServiceJobCardController extends Controller
         $data = $request->validate([
             'items' => ['required', 'array', 'min:1'],
             'items.*.item_type' => ['required', 'in:labour,part,other'],
-            'items.*.catalogue_item_id' => ['nullable', 'integer'],
+            'items.*.catalogue_item_id' => ['nullable', 'integer', 'exists:service_estimate_catalogue_items,id'],
             'items.*.description' => ['required', 'string', 'max:240'],
             'items.*.quantity' => ['required', 'numeric', 'gt:0'],
             'items.*.unit_rate' => ['required', 'numeric', 'min:0'],
@@ -138,6 +141,12 @@ class ServiceJobCardController extends Controller
                 'An approved estimate cannot be silently replaced.');
             $job->estimateItems()->where('approval_status', 'pending')->delete();
             foreach ($data['items'] as $item) {
+                if (! empty($item['catalogue_item_id'])) {
+                    $catalogueItem = ServiceEstimateCatalogueItem::query()
+                        ->whereKey($item['catalogue_item_id'])->where('is_active', true)->first();
+                    abort_unless($catalogueItem && $catalogueItem->item_type === $item['item_type'], 422,
+                        'The selected estimate catalogue item is inactive or has a different item type.');
+                }
                 $gross = round((float) $item['quantity'] * (float) $item['unit_rate'], 2);
                 $discount = (float) ($item['discount_amount'] ?? 0);
                 abort_if($discount > $gross, 422, 'Discount cannot exceed line value.');
