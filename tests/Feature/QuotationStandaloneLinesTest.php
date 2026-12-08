@@ -1,10 +1,10 @@
 <?php
 
-use App\\Models\\Customer;
-use App\\Models\\DocumentSequence;
-use App\\Models\\Quotation;
-use App\\Models\\User;
-use Spatie\\Permission\\Models\\Permission;
+use App\Models\Customer;
+use App\Models\DocumentSequence;
+use App\Models\Quotation;
+use App\Models\User;
+use Spatie\Permission\Models\Permission;
 
 it('creates and persists multiple standalone quotation lines with calculated snapshots', function () {
     $permission = Permission::findOrCreate('sales.create', 'web');
