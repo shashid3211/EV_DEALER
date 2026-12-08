@@ -1,6 +1,8 @@
 # P5 Sales — source coverage and remaining work
 
 ## Implemented source
+- Administrator-managed quotation catalogue items with name/code, reusable description, default unit price, optional default tax rate, active/inactive lifecycle, server validation and audit events.
+- Quotation creation loads active configured catalogue items and can apply their description and defaults to the current vehicle quotation line; the saved quotation line retains its own description, unit price and tax snapshot.
 - Quotation create/list/detail with itemized pricing.
 - Decimal-safe paise calculations and line-level discounts/tax.
 - Quotation submit/approve workflow using dedicated discount approval permission.
@@ -29,7 +31,7 @@
 - Pricing configuration (ex-showroom, insurance, registration, accessories, subsidy,
   handling, logistics) and effective-dated price lists.
 - Per-role/per-user discount ceilings and multi-level approval matrix.
-- Quotation revision/versioning, PDF print templates, customer acceptance capture.
+- Quotation revision/versioning, PDF print templates, customer acceptance capture. Configured catalogue selection currently fills the existing vehicle line; independent non-vehicle/add-on lines and multi-line quotation editing remain incomplete.
 - Booking payment edit/reversal and refund approval/payment execution.
 - Reservation expiry/release scheduler and hold duration settings.
 - Customer/vehicle ownership validation and duplicate booking edge-case tests.
