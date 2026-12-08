@@ -1,15 +1,15 @@
 <?php
 
-use Brand;
+use App\Models\Brand;
 use App\Models\Colour;
 use App\Models\PaymentMethod;
-use QuotationCatalogueItem;
+use App\Models\QuotationCatalogueItem;
 use App\Models\ServiceCategory;
 use App\Models\StockLocation;
 use App\Models\User;
-use Vehicle;
-use VehicleModel;
-use VehicleVariant;
+use App\Models\Vehicle;
+use App\Models\VehicleModel;
+use App\Models\VehicleVariant;
 use Spatie\Permission\Models\Permission;
 
 function settingsManager(): User
