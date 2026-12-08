@@ -19,7 +19,7 @@
 
 ## Explicitly incomplete
 - Return approval controls, return condition/disposition, and financial/cost reconciliation remain incomplete.
-- Consumption of the new service estimate catalogue by the job-card estimate editor is not yet implemented; existing estimate lines continue to accept manually entered descriptions/rates. Catalogue-to-estimate snapshots and source traceability remain open.
+- The job-card estimate editor now offers active labour/other catalogue items, prefills description and default unit rate, and retains manual entry. Selected catalogue IDs are stored alongside the copied description/rate on each estimate line; later catalogue changes do not rewrite saved estimate lines. The server rechecks active status and item type when saving.
 - Labour time clock, warranty-covered labour, service packages,
   periodic maintenance schedule, free-service entitlement and OEM labour standards.
 - Customer-facing estimate acceptance link/OTP/signature and immutable approval evidence.
