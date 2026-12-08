@@ -1,11 +1,15 @@
 <?php
 
+use App\Models\Brand;
 use App\Models\Colour;
 use App\Models\PaymentMethod;
 use App\Models\QuotationCatalogueItem;
 use App\Models\ServiceCategory;
 use App\Models\StockLocation;
 use App\Models\User;
+use App\Models\Vehicle;
+use App\Models\VehicleModel;
+use App\Models\VehicleVariant;
 use Spatie\Permission\Models\Permission;
 
 function settingsManager(): User
@@ -156,7 +160,6 @@ it('prevents deactivating a stock location while active vehicle stock remains th
     ]);
 });
 
-
 it('creates a configurable quotation catalogue item and audits it', function () {
     $user = settingsManager();
 
@@ -216,7 +219,6 @@ it('updates and deactivates quotation catalogue items without deleting their rec
         'is_active' => false,
     ]);
 });
-
 
 it('forbids users without settings permission from managing quotation catalogue items', function () {
     $user = User::factory()->create();
