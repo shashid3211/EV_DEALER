@@ -110,14 +110,16 @@ These should not be guessed in code:
 | G7 — Security / operations | Security review, backup/restore, queue/scheduler and deployment rehearsal | Open |
 | G8 — UAT / release | Dealership acceptance and controlled production release | Not started |
 
-## 7. Immediate next development slice
+## 7. Immediate business-requirements development sequence
 
-**P12.20 — Inertia dependency alignment and reproducible validation foundation.**
+Business-requirement completion takes priority over starting unrelated modules. Implement and verify one user-facing capability at a time, preserving existing workflows:
 
-1. Upgrade `@inertiajs/react` to the v3 adapter compatible with the Laravel v3 adapter.
-2. Regenerate and commit `package-lock.json` using npm, rather than hand-editing dependency metadata.
-3. Check and update frontend imports/configuration only where the official v3 upgrade requires it.
-4. Run npm install, TypeScript typecheck and Vite production build.
-5. Add CI only after the local/reproducible commands and lockfile are correct.
+1. **BR-02.1 — Quotation catalogue items:** administrator CRUD for reusable quotation descriptions and default prices/tax values; consume active items in quotation creation; retain transaction snapshots. The initial source increment is present, but only pre-fills the existing vehicle quotation line. Independent/add-on lines and multi-line editing remain open.
+2. **BR-02.2 — Invoice catalogue items:** administrator-managed invoice line-item definitions consumed by invoice workflows, with immutable transaction snapshots.
+3. **BR-02.3 — Service estimate catalogue:** administrator-managed labour/estimate items and service checklist definitions consumed by workshop estimates.
+4. **BR-01 — Dynamic catalogue and operational form options:** audit remaining hard-coded dealership-maintained values and convert only those intended to be configurable.
+5. **BR-04 — Application-designed documents:** implement the supplied quotation, proforma invoice, advance receipt, sales invoice, repair estimate and battery health report structures with printable/PDF output.
+6. **BR-05 — WhatsApp document sharing:** connect generated customer documents to an approved provider integration after provider choice and credentials are supplied.
+7. **BR-03 — UI refinement:** bring all administration and operational screens to the agreed consistent, polished visual standard.
 
-Do not begin another business module until this integration foundation is verified.
+Do not infer tax, warranty, battery-diagnostic, provider or approval rules where the requirements leave them unspecified. Do not undertake CI/CD, deployment, staging or production work as part of these increments.
