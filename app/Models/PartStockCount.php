@@ -11,4 +11,6 @@ class PartStockCount extends Model
     protected function casts(): array { return ['counted_at' => 'datetime', 'approved_at' => 'datetime']; }
     public function lines(): HasMany { return $this->hasMany(PartStockCountLine::class); }
     public function location(): BelongsTo { return $this->belongsTo(PartLocation::class, 'part_location_id'); }
+    public function countedBy(): BelongsTo { return $this->belongsTo(User::class, 'counted_by'); }
+    public function approvedBy(): BelongsTo { return $this->belongsTo(User::class, 'approved_by'); }
 }

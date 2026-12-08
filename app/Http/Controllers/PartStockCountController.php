@@ -20,21 +20,25 @@ class PartStockCountController extends Controller
             'part_location_id' => ['required', 'exists:part_locations,id'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);
-        $count = PartStockCount::create([
-            'count_number' => $numbers->next('part_stock_count', 'PSC-'),
-            'part_location_id' => $data['part_location_id'],
-            'status' => 'counting', 'counted_by' => $request->user()->id,
-            'notes' => $data['notes'] ?? null,
-        ]);
-        $balances = PartStockBalance::where('part_location_id', $count->part_location_id)->get();
-        foreach ($balances as $balance) {
-            $count->lines()->create([
-                'spare_part_id' => $balance->spare_part_id, 'part_bin_id' => $balance->part_bin_id,
-                'system_quantity' => $balance->quantity_on_hand,
-                'counted_quantity' => null, 'variance_quantity' => null,
+        $count = DB::transaction(function () use ($data, $numbers, $request, $audit) {
+            $count = PartStockCount::create([
+                'count_number' => $numbers->next('part_stock_count', 'PSC-'),
+                'part_location_id' => $data['part_location_id'],
+                'status' => 'counting', 'counted_by' => $request->user()->id,
+                'notes' => $data['notes'] ?? null,
             ]);
-        }
-        $audit->record('part_stock_count.created', $count, [], $count->toArray());
+            $balances = PartStockBalance::where('part_location_id', $count->part_location_id)->orderBy('spare_part_id')->orderBy('part_bin_id')->get();
+            foreach ($balances as $balance) {
+                $count->lines()->create([
+                    'spare_part_id' => $balance->spare_part_id, 'part_bin_id' => $balance->part_bin_id,
+                    'system_quantity' => $balance->quantity_on_hand,
+                    'counted_quantity' => null, 'variance_quantity' => null,
+                ]);
+            }
+            $audit->record('part_stock_count.created', $count, [], $count->toArray());
+            return $count;
+        });
+
         return back()->with('success', "Stock count {$count->count_number} opened.");
     }
 
@@ -42,28 +46,32 @@ class PartStockCountController extends Controller
     {
         abort_unless($request->user()->can('parts.stock-counts.manage'), 403);
         return \Inertia\Inertia::render('Parts/Operations/StockCount', [
-            'count' => $count->load(['location', 'lines.sparePart:id,sku,name']),
+            'count' => $count->load(['location', 'countedBy:id,name', 'approvedBy:id,name', 'lines.sparePart:id,sku,name']),
         ]);
     }
 
     public function recordLines(Request $request, PartStockCount $count)
     {
         abort_unless($request->user()->can('parts.stock-counts.manage'), 403);
-        abort_unless($count->status === 'counting', 422);
         $data = $request->validate([
             'lines' => ['required', 'array', 'min:1'],
             'lines.*.id' => ['required', 'integer'],
             'lines.*.counted_quantity' => ['required', 'numeric', 'min:0'],
             'lines.*.notes' => ['nullable', 'string', 'max:500'],
         ]);
-        DB::transaction(function () use ($count, $data) {
+        DB::transaction(function () use ($count, $data, $request) {
+            $lockedCount = PartStockCount::query()->lockForUpdate()->findOrFail($count->id);
+            abort_unless($lockedCount->status === 'counting', 422);
             foreach ($data['lines'] as $row) {
-                $line = $count->lines()->lockForUpdate()->findOrFail($row['id']);
+                $line = $lockedCount->lines()->lockForUpdate()->findOrFail($row['id']);
                 $line->update([
                     'counted_quantity' => $row['counted_quantity'],
-                    'variance_quantity' => (float) $row['counted_quantity'] - (float) $line->system_quantity,
+                    'variance_quantity' => round((float) $row['counted_quantity'] - (float) $line->system_quantity, 3),
                     'notes' => $row['notes'] ?? null,
                 ]);
+            }
+            if (! $lockedCount->lines()->whereNull('counted_quantity')->exists()) {
+                $lockedCount->update(['counted_at' => now()]);
             }
         });
         return back()->with('success', 'Physical count quantities saved.');
