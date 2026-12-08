@@ -7,6 +7,7 @@ use App\Models\InvoiceCatalogueItem;
 use App\Models\PaymentMethod;
 use App\Models\QuotationCatalogueItem;
 use App\Models\ServiceCategory;
+use App\Models\ServiceAppointmentSource;
 use App\Models\ServiceEstimateCatalogueItem;
 use App\Models\StockLocation;
 use App\Models\Vehicle;
@@ -29,7 +30,8 @@ class MasterDataController extends Controller
             'paymentMethods' => PaymentMethod::orderBy('name')->get(),
             'quotationItems' => QuotationCatalogueItem::orderBy('name')->get(),
             'invoiceItems' => InvoiceCatalogueItem::orderBy('name')->get(),
-            'serviceEstimateItems' => ServiceEstimateCatalogueItem::orderBy('name')->get(),\n            'appointmentSources' => ServiceAppointmentSource::orderBy('name')->get(),
+            'serviceEstimateItems' => ServiceEstimateCatalogueItem::orderBy('name')->get(),
+            'appointmentSources' => ServiceAppointmentSource::orderBy('name')->get(),
             'canManage' => $request->user()->can('settings.manage'),
         ]);
     }
