@@ -66,7 +66,7 @@ it('fails clearly when Meta credentials are not configured', function () {
     config(['customer-notifications.channels.whatsapp.access_token' => null]);
 
     expect(fn () => app(MetaWhatsAppCloudProvider::class)->send(metaWhatsAppNotification()))
-        ->toThrow(RuntimeException::class, 'Meta WhatsApp Cloud API');
+        ->toThrow(\RuntimeException::class, 'Meta WhatsApp Cloud API');
 });
 
 it('does not treat a non-success Meta response as a sent message', function () {

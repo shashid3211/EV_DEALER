@@ -2,9 +2,9 @@
 
 use App\Jobs\DeliverCustomerNotification;
 use App\Models\Customer;
-use App\Models\CustomerNotificationPreference;
+use App\Models\CustomerNotificationPreference;\nuse App\Models\CustomerNotificationLog;
 use App\Models\NotificationTemplate;
-use App\Services\CustomerNotificationService;
+use App\Services\CustomerNotificationService;\nuse App\Services\CustomerNotificationDeliveryService;\nuse App\Services\CustomerNotificationProviderManager;
 use Illuminate\Support\Facades\Queue;
 use Illuminate\Validation\ValidationException;
 
