@@ -1,4 +1,5 @@
 import { Link, useForm } from '@inertiajs/react';
+import { FormEvent } from 'react';
 import { AppLayout } from '@/layouts/app-layout';
 import { StatusBadge } from '@/components/app/status-badge';
 import { ArrowLeft, ReceiptText } from 'lucide-react';
@@ -19,7 +20,7 @@ export default function Page({ invoice: i, paymentMethods, canCollectPayment }: 
     (method: any) => String(method.id) === receipt.data.payment_method_id,
   );
 
-  const submitReceipt = (event: React.FormEvent) => {
+  const submitReceipt = (event: FormEvent) => {
     event.preventDefault();
     receipt.post(`/sales/invoices/${i.id}/receipts`, {
       onSuccess: () => receipt.reset('transaction_reference'),
