@@ -5,7 +5,7 @@ use App\Http\Controllers\VehicleDeliveryController;
 use App\Http\Controllers\VehiclePdiController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth'])->group(function () {\n    Route::get('/settings/pdi-templates', [PdiTemplateController::class, 'index'])->middleware('can:settings.manage')->name('settings.pdi-templates.index');\n    Route::post('/settings/pdi-templates', [PdiTemplateController::class, 'store'])->middleware('can:settings.manage')->name('settings.pdi-templates.store');\n    Route::post('/settings/pdi-templates/{template}/versions', [PdiTemplateController::class, 'createVersion'])->middleware('can:settings.manage')->name('settings.pdi-templates.versions.store');\n    Route::patch('/settings/pdi-templates/{template}/deactivate', [PdiTemplateController::class, 'deactivate'])->middleware('can:settings.manage')->name('settings.pdi-templates.deactivate');
     Route::get('/delivery/pdi', [VehiclePdiController::class, 'index'])->middleware('can:delivery.pdi.view')->name('pdi.index');
     Route::post('/delivery/pdi', [VehiclePdiController::class, 'store'])->middleware('can:delivery.pdi.manage')->name('pdi.store');
     Route::get('/delivery/pdi/{pdi}', [VehiclePdiController::class, 'show'])->middleware('can:delivery.pdi.view')->name('pdi.show');
