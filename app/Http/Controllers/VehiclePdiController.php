@@ -22,7 +22,7 @@ class VehiclePdiController extends Controller
     public function index(Request $request): Response
     {
         abort_unless($request->user()->can('delivery.pdi.view'), 403);
-        $records = VehiclePdi::with(['vehicle.variant.vehicleModel.brand', 'salesOrder', 'template'])
+        $records = VehiclePdi::with(['vehicle.variant.vehicleModel.brand', 'salesOrder.customer', 'template'])
             ->latest()->paginate(25)->withQueryString();
 
         $eligibleOrders = SalesOrder::query()
