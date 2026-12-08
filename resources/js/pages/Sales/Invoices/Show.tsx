@@ -39,7 +39,10 @@ export default function Page({ invoice: i, paymentMethods, canCollectPayment }: 
             <h1 className="text-2xl font-semibold">{i.invoice_number}</h1>
             <p className="mt-1 text-sm text-slate-500">Vehicle sales invoice · {i.invoice_date}</p>
           </div>
-          <StatusBadge status={i.status} />
+          <div className="flex items-center gap-2">
+            <a href={`/sales/invoices/${i.id}/pdf`} className="rounded-lg border px-3 py-2 text-sm font-medium hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">Download PDF</a>
+            <StatusBadge status={i.status} />
+          </div>
         </header>
 
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
