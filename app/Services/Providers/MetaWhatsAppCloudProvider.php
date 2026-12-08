@@ -179,5 +179,4 @@ class MetaWhatsAppCloudProvider implements CustomerMessageProvider
 
         return $mediaId;
     }
-
 }
