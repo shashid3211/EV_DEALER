@@ -121,8 +121,12 @@ class SalesInvoiceController extends Controller
         $data = $request->validate([
             'amount' => ['required', 'numeric', 'gt:0'],
             'payment_date' => ['required', 'date'],
-            'payment_method_id' => ['required', 'integer', 'exists:payment_methods,id'],
-            'transaction_reference' => ['nullable', 'string', 'max:120'],
+            'payment_method_id' => ['required', 'integer', Rule::exists('payment_methods', 'id')->where('is_active', true)],
+            'transaction_reference' => [
+                'nullable', 'string', 'max:120',
+                Rule::requiredIf(fn () => PaymentMethod::query()->whereKey($request->input('payment_method_id'))
+                    ->where('is_active', true)->value('requires_reference')),
+            ],
         ]);
 
         DB::transaction(function () use ($request, $salesInvoice, $data, $numbers, $audit) {
