@@ -44,6 +44,7 @@ class MetaWhatsAppCloudProvider implements CustomerMessageProvider
 
         $locale = str_replace('_', '-', (string) (data_get($notification->metadata ?? [], 'locale') ?: $template->locale ?: 'en'));
         $document = data_get($notification->metadata ?? [], 'document');
+        $bodyText = trim($notification->body.((is_array($document) && ! empty($document['caption'])) ? "\n".$document['caption'] : ''));
         $documentMediaId = is_array($document) ? $this->uploadPdf($document, $phoneNumberId, $accessToken, $graphVersion, $settings) : null;
         $components = [];
 
@@ -60,7 +61,6 @@ class MetaWhatsAppCloudProvider implements CustomerMessageProvider
             ];
         }
 
-        $components[] = [
         $payload = [
             'messaging_product' => 'whatsapp',
             'recipient_type' => 'individual',
@@ -73,7 +73,7 @@ class MetaWhatsAppCloudProvider implements CustomerMessageProvider
                     'type' => 'body',
                     'parameters' => [[
                         'type' => 'text',
-                        'text' => $notification->body,
+                        'text' => $bodyText,
                     ]],
                 ]]),
             ],
