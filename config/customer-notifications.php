@@ -13,10 +13,11 @@ return [
             'reference_json_path' => env('CUSTOMER_SMS_REFERENCE_PATH', 'id'),
         ],
         'whatsapp' => [
-            'endpoint' => env('CUSTOMER_WHATSAPP_ENDPOINT'),
-            'token' => env('CUSTOMER_WHATSAPP_TOKEN'),
-            'timeout' => (int) env('CUSTOMER_WHATSAPP_TIMEOUT', 15),
-            'reference_json_path' => env('CUSTOMER_WHATSAPP_REFERENCE_PATH', 'id'),
+            'provider' => 'meta_cloud_api',
+            'phone_number_id' => env('META_WHATSAPP_PHONE_NUMBER_ID'),
+            'access_token' => env('META_WHATSAPP_ACCESS_TOKEN'),
+            'graph_version' => env('META_WHATSAPP_GRAPH_VERSION'),
+            'timeout' => (int) env('META_WHATSAPP_TIMEOUT', 20),
         ],
     ],
     'retry' => [
