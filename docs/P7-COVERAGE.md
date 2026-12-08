@@ -3,7 +3,7 @@
 ## Source included
 - Administrator-managed service estimate catalogue for reusable labour and other estimate lines, with unique code, description, default unit rate, active/inactive lifecycle, settings UI, permission-protected CRUD and audit events. Feature-test source covers create/update/deactivate and denied access.
 - Parts are deliberately excluded from this catalogue: workshop spare parts must continue to use the P9 spare-parts catalogue and stock ledger.
-- Appointment create/list/cancel with document numbering and audit.
+- Appointment create/list/cancel with document numbering and audit. Appointment intake sources (phone, walk-in, website, WhatsApp) are seeded as editable master records; active sources are supplied to the appointment form and validated server-side. Additional dealership-defined sources can be added, renamed or deactivated; existing appointment source codes remain stored as historical text values.
 - Vehicle reception and job card creation; duplicate appointment job-card protection.
 - Customer complaints, odometer and battery state-of-charge capture.
 - Diagnosis findings with system area and severity.
